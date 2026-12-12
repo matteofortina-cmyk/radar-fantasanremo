@@ -6,7 +6,7 @@ on:
     - cron: "41 7 * * *"
   push:   # TEMPORANEO: prova sul branch di lavoro, da togliere prima del merge
     branches: [claude/project-thread-of3uhi]
-    paths: ["scripts/scan_social.py", ".github/workflows/social.yml"]
+    paths: ["scripts/scan_social.py", ".github/workflows/social.yml", "site/data/config.json"]
   workflow_dispatch: {}   # pulsante "Run workflow" per lanciarlo a mano
 
 permissions:
