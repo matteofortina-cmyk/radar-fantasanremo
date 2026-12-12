@@ -123,6 +123,7 @@ R.PIATTAFORME = {
 /* testo breve da mostrare accanto all'icona, ricavato dal link */
 R.handle = (tipo, url) => {
   const u = String(url || "");
+  if (/\/channel\//.test(u)) return "canale";
   const m = u.match(/(?:youtube\.com|tiktok\.com|instagram\.com)\/(@?[\w.\-]+)/i);
   if (m) return m[1].startsWith("@") ? m[1] : "@" + m[1];
   if (tipo === "spotify") return "profilo artista";

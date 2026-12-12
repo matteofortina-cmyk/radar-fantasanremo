@@ -1,4 +1,4 @@
-name: Scansione social (Spotify)
+name: Scansione social (Spotify, YouTube)
 
 on:
   schedule:
@@ -28,7 +28,9 @@ jobs:
         run: |
           pip install -q playwright
           python -m playwright install --with-deps chromium
-      - name: Ascoltatori mensili Spotify
+      - name: Ascoltatori mensili Spotify e iscritti YouTube
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: python scripts/scan_social.py
       - name: Salva i dati aggiornati
         run: |

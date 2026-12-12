@@ -81,8 +81,8 @@
 
   const days = Object.values(fol)[0]?.length || 0;
   document.getElementById("fol-sub").textContent = days > 1
-    ? `Base: 12 dicembre 2026 (giorno dopo l'annuncio del cast) · ${days} rilevazioni · * esordiente a Sanremo`
-    : "Base: 12 dicembre 2026 (giorno dopo l'annuncio del cast) · la crescita compare dalla prossima rilevazione · * esordiente a Sanremo";
+    ? `Base: 12 dicembre 2026 (giorno dopo l'annuncio del cast) · ${days} rilevazioni · * esordiente a Sanremo · ** esordiente dai Giovani`
+    : "Base: 12 dicembre 2026 (giorno dopo l'annuncio del cast) · la crescita compare dalla prossima rilevazione · * esordiente a Sanremo · ** esordiente dai Giovani";
 
   let sortK = withPct.length ? "pct" : "base", dir = -1;
   const render = () => {
@@ -90,7 +90,7 @@
     const sorted = rows.slice().sort((x, y) => sortK === "nome" ? dir * x.nome.localeCompare(y.nome, "it") : dir * (val(x) - val(y)));
     document.getElementById("rows").innerHTML = sorted.map(r => `
       <tr onclick="location.href='artista.html?id=${r.a.id}'">
-        <td><div class="artist-name">${R.esc(r.nome)}${r.a.esordiente ? `<span class="star" title="Prima volta a Sanremo tra i Big">*</span>` : ""}</div><div class="artist-song">${R.esc(r.a.brano)}</div></td>
+        <td><div class="artist-name">${R.esc(r.nome)}${r.a.esordiente ? `<span class="star" title="${r.a.giovani ? "Esordiente tra i Big, arriva da Sanremo Giovani" : "Prima volta a Sanremo tra i Big"}">${r.a.giovani ? "**" : "*"}</span>` : ""}</div><div class="artist-song">${R.esc(r.a.brano)}</div></td>
         <td class="r hide-sm">${R.n(r.base)}</td>
         <td class="r">${R.n(r.now)}</td>
         <td class="r ${R.cls(r.delta)}">${R.signed(r.delta)}</td>

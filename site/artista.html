@@ -53,7 +53,7 @@
     <div class="hero">
       <div class="panel">
         <div class="brand">${R.esc(cfg.edizione)} · Big in gara</div>
-        <h1>${R.esc(a.nome)}${a.esordiente ? `<span class="star">*</span>` : ""}</h1>${a.esordiente ? `<div class="debut">* Esordiente: prima volta a Sanremo tra i Big</div>` : ""}
+        <h1>${R.esc(a.nome)}${a.esordiente ? `<span class="star">${a.giovani ? "**" : "*"}</span>` : ""}</h1>${a.esordiente ? `<div class="debut">${a.giovani ? `** Esordiente tra i Big, arriva da Sanremo Giovani: ${R.esc(a.giovani)}` : "* Esordiente: prima volta a Sanremo tra i Big"}</div>` : ""}
         <div class="song">${song}</div>
         <div class="socials">${links}</div>
       </div>

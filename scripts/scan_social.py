@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Radar FantaSanremo - numeri degli altri social (per ora Spotify).
+"""Radar FantaSanremo - numeri degli altri social: Spotify (ascoltatori mensili) e YouTube (iscritti).
+
+YouTube: API ufficiale YouTube Data v3 (channels.list, part=statistics) con la chiave nel secret
+YT_API_KEY. Senza chiave la parte YouTube viene saltata. Gli iscritti che l'API restituisce
+sono arrotondati da YouTube a 3 cifre significative (es. 1.230.000).
 
 Per ogni artista con "profili.spotify" in site/data/config.json legge gli ascoltatori mensili
 dalla pagina pubblica dell'artista su open.spotify.com e aggiorna site/data/social.json:
@@ -13,9 +17,11 @@ non restituisce più nemmeno i follower degli artisti. La pagina pubblica invece
 Una pagina alla volta, con una pausa tra l'una e l'altra.
 """
 import json
+import os
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -100,6 +106,59 @@ def read_static(sid):
     return parse_rounded(m.group(1)) if m else None
 
 
+def youtube_ref(url: str):
+    """Ritorna ("forHandle", "@nome") oppure ("id", "UC...")."""
+    m = re.search(r"youtube\.com/(@[\w.\-]+)", url or "")
+    if m:
+        return "forHandle", m.group(1)
+    m = re.search(r"youtube\.com/channel/(UC[\w\-]{22})", url or "")
+    return ("id", m.group(1)) if m else (None, None)
+
+
+def read_youtube(key: str, url: str):
+    kind, ref = youtube_ref(url)
+    if not kind:
+        return None, "link non valido"
+    q = urllib.parse.urlencode({"part": "statistics", kind: ref, "key": key})
+    try:
+        with urllib.request.urlopen(f"https://www.googleapis.com/youtube/v3/channels?{q}", timeout=30) as r:
+            data = json.loads(r.read())
+    except Exception as e:  # noqa: BLE001
+        return None, f"errore API ({e})"
+    items = data.get("items") or []
+    if not items:
+        return None, "canale non trovato"
+    st = items[0]["statistics"]
+    if st.get("hiddenSubscriberCount"):
+        return None, "iscritti nascosti"
+    return int(st["subscriberCount"]), "ok"
+
+
+def scan_youtube(cfg, social, today):
+    key = os.environ.get("YT_API_KEY")
+    if not key:
+        print("YouTube: nessuna chiave YT_API_KEY, salto")
+        return
+    yt, esito = social.setdefault("youtube", {}), {}
+    for a in cfg["artisti"]:
+        url = (a.get("profili") or {}).get("youtube")
+        if not url:
+            continue
+        val, how = read_youtube(key, url)
+        esito[a["id"]] = how
+        if val is None:
+            print(f"  {a['id']}: {how}")
+            continue
+        rows = yt.setdefault(a["id"], [])
+        if rows and rows[-1][0] == today:
+            rows[-1][1] = val
+        else:
+            rows.append([today, val])
+        print(f"  {a['id']}: {val:,} iscritti".replace(",", "."))
+    social.setdefault("_esito", {})["youtube"] = {
+        "aggiornato": datetime.now(timezone.utc).isoformat(timespec="seconds"), "artisti": esito}
+
+
 def main():
     cfg = load(DATA / "config.json", None)
     social = load(DATA / "social.json", {})
@@ -135,6 +194,7 @@ def main():
         "aggiornato": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "artisti": esito,
     }
+    scan_youtube(cfg, social, today)
     save(DATA / "social.json", social)
 
 
