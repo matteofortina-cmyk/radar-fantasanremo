@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Radar FantaSanremo 2027 · Not So Fanta</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="brand">Not So Fanta · Radar</div>
+      <h1>FantaSanremo 2027</h1>
+    </div>
+    <div class="updated" id="updated"></div>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section>
+    <div class="section-head">
+      <h2>Crescita follower Instagram</h2>
+      <span class="sub" id="fol-sub"></span>
+    </div>
+    <div class="panel table-scroll">
+      <table>
+        <thead><tr>
+          <th data-k="nome">Artista</th>
+          <th data-k="base" class="r hide-sm">12 dic</th>
+          <th data-k="now" class="r">Attuali</th>
+          <th data-k="delta" class="r">Δ</th>
+          <th data-k="pct" class="r">Δ %</th>
+          <th class="hide-sm">Andamento</th>
+          <th data-k="posts" class="r">Post Fanta</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Buzz FantaSanremo</h2>
+      <div class="tabs" id="tabs">
+        <button data-t="artisti" class="on">Post degli artisti</button>
+        <button data-t="ufficiale">Citazioni da @fantasanremo</button>
+      </div>
+    </div>
+    <div class="panel feed" id="feed"></div>
+  </section>
+
+  <div id="foot"></div>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+(async () => {
+  const { cfg, post, cit, fol, meta } = await R.load();
+  if (!cfg) { document.querySelector(".wrap").innerHTML = "<p>Dati non disponibili.</p>"; return; }
+  const artists = cfg.artisti;
+  const byId = Object.fromEntries(artists.map(a => [a.id, a]));
+  const live = post.filter(p => !p.rimosso);
+  const postsBy = {};
+  live.forEach(p => postsBy[p.artista] = (postsBy[p.artista] || 0) + 1);
+
+  const rows = artists.map(a => ({ a, nome: a.nome, ...R.stats(a, fol), posts: postsBy[a.id] || 0 }));
+  const withPct = rows.filter(r => r.pct != null);
+  const totDelta = withPct.reduce((s, r) => s + r.delta, 0);
+  const avgPct = withPct.length ? withPct.reduce((s, r) => s + r.pct, 0) / withPct.length : null;
+  const top = withPct.slice().sort((x, y) => y.pct - x.pct)[0];
+
+  document.getElementById("updated").textContent = "Aggiornato " + R.date(meta.ultimo_aggiornamento);
+  document.getElementById("kpis").innerHTML = [
+    ["Artisti monitorati", artists.length, `${meta.account_ok ?? "–"}/${meta.account_totali ?? "–"} account letti`],
+    ["Post FantaSanremo", live.length, `+ ${cit.filter(p => !p.rimosso).length} citazioni ufficiali`],
+    ["Crescita media", avgPct == null ? "–" : R.pct(avgPct), avgPct == null ? "dal 12 dicembre, in attesa di dati" : `${R.signed(totDelta)} follower totali`],
+    ["Più in crescita", top ? R.esc(top.nome) : "–", top ? R.pct(top.pct) + " dal 12 dic" : "in attesa di dati"],
+  ].map(([l, v, h]) => `<div class="kpi"><div class="label">${l}</div><div class="num-big">${v}</div><div class="hint">${h}</div></div>`).join("");
+
+  const days = Object.values(fol)[0]?.length || 0;
+  document.getElementById("fol-sub").textContent = days > 1
+    ? `Base: 12 dicembre 2026 (giorno dopo l'annuncio del cast) · ${days} rilevazioni`
+    : "Base: 12 dicembre 2026 (giorno dopo l'annuncio del cast) · la crescita compare dalla prossima rilevazione";
+
+  let sortK = withPct.length ? "pct" : "base", dir = -1;
+  const render = () => {
+    const val = r => r[sortK] ?? (dir < 0 ? -Infinity : Infinity);
+    const sorted = rows.slice().sort((x, y) => sortK === "nome" ? dir * x.nome.localeCompare(y.nome, "it") : dir * (val(x) - val(y)));
+    document.getElementById("rows").innerHTML = sorted.map(r => `
+      <tr onclick="location.href='artista.html?id=${r.a.id}'">
+        <td><div class="artist-name">${R.esc(r.nome)}</div><div class="artist-song">${R.esc(r.a.brano)}</div></td>
+        <td class="r hide-sm">${R.n(r.base)}</td>
+        <td class="r">${R.n(r.now)}</td>
+        <td class="r ${R.cls(r.delta)}">${R.signed(r.delta)}</td>
+        <td class="r ${R.cls(r.pct)}">${R.pct(r.pct)}</td>
+        <td class="hide-sm">${R.sparkline(r.s)}</td>
+        <td class="r">${r.posts || "–"}</td>
+      </tr>`).join("");
+    document.querySelectorAll("th[data-k]").forEach(th => th.classList.toggle("sorted", th.dataset.k === sortK));
+  };
+  document.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => {
+    if (sortK === th.dataset.k) dir *= -1; else { sortK = th.dataset.k; dir = th.dataset.k === "nome" ? 1 : -1; }
+    render();
+  });
+  render();
+
+  const feeds = {
+    artisti: () => live.length ? live.slice(0, 40).map(p => R.postItem(p, byId)).join("")
+      : `<div class="empty">Nessun artista ha ancora citato il FantaSanremo nelle didascalie dei post. Promesse e menzioni arrivano di solito nelle settimane prima del Festival: il radar controlla ogni 3 ore.</div>`,
+    ufficiale: () => cit.length ? cit.slice(0, 40).map(p => R.postItem(p, byId, { official: true })).join("")
+      : `<div class="empty">Nessuna citazione degli artisti in gara dall'account ufficiale.</div>`,
+  };
+  const feedEl = document.getElementById("feed");
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+    feedEl.innerHTML = feeds[b.dataset.t]();
+  });
+  feedEl.innerHTML = feeds.artisti();
+  document.getElementById("foot").innerHTML = R.footer(meta);
+})();
+</script>
+</body>
+</html>

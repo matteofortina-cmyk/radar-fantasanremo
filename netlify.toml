@@ -1,0 +1,15 @@
+[build]
+  publish = "site"
+  command = ""
+  # Pubblica solo se cambia la dashboard: i commit che toccano solo site/data vengono saltati (0 crediti).
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)site/data'"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300"
