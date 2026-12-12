@@ -5,13 +5,181 @@
     "2026-12-12",
     2496681
    ]
+  ],
+  "salmo": [
+   [
+    "2026-12-12",
+    2379881
+   ]
+  ],
+  "loredana-berte": [
+   [
+    "2026-12-12",
+    1241186
+   ]
+  ],
+  "centomilacarie": [
+   [
+    "2026-12-12",
+    774774
+   ]
+  ],
+  "gaia": [
+   [
+    "2026-12-12",
+    1353261
+   ]
+  ],
+  "tamango": [
+   [
+    "2026-12-12",
+    118953
+   ]
+  ],
+  "annalisa": [
+   [
+    "2026-12-12",
+    3088999
+   ]
+  ],
+  "fresh-mula": [
+   [
+    "2026-12-12",
+    201999
+   ]
+  ],
+  "paola-e-chiara": [
+   [
+    "2026-12-12",
+    325752
+   ]
+  ],
+  "alfa": [
+   [
+    "2026-12-12",
+    2911916
+   ]
+  ],
+  "sarah-toscano": [
+   [
+    "2026-12-12",
+    701776
+   ]
+  ],
+  "ghali": [
+   [
+    "2026-12-12",
+    3469883
+   ]
+  ],
+  "california": [
+   [
+    "2026-12-12",
+    59579
+   ]
+  ],
+  "tananai": [
+   [
+    "2026-12-12",
+    2027869
+   ]
+  ],
+  "emma-nolde": [
+   [
+    "2026-12-12",
+    137849
+   ]
+  ],
+  "settembre": [
+   [
+    "2026-12-12",
+    616935
+   ]
+  ],
+  "jalisse": [
+   [
+    "2026-12-12",
+    24013
+   ]
+  ],
+  "rose-villain": [
+   [
+    "2026-12-12",
+    2348134
+   ]
+  ],
+  "22simba": [
+   [
+    "2026-12-12",
+    1791903
+   ]
+  ],
+  "the-kolors": [
+   [
+    "2026-12-12",
+    1764849
+   ]
+  ],
+  "diodato": [
+   [
+    "2026-12-12",
+    311407
+   ]
+  ],
+  "lumiero": [
+   [
+    "2026-12-12",
+    31558
+   ]
+  ],
+  "achille-lauro": [
+   [
+    "2026-12-12",
+    3671750
+   ]
+  ],
+  "primogenito": [
+   [
+    "2026-12-12",
+    87935
+   ]
+  ],
+  "santamarea": [
+   [
+    "2026-12-12",
+    65318
+   ]
   ]
  },
  "_esito": {
   "spotify": {
-   "aggiornato": "2026-12-12T15:28:16+00:00",
+   "aggiornato": "2026-12-12T15:52:01+00:00",
    "artisti": {
-    "emma": "esatto"
+    "salmo": "esatto",
+    "emma": "esatto",
+    "loredana-berte": "esatto",
+    "centomilacarie": "esatto",
+    "gaia": "esatto",
+    "tamango": "esatto",
+    "annalisa": "esatto",
+    "fresh-mula": "esatto",
+    "paola-e-chiara": "esatto",
+    "alfa": "esatto",
+    "sarah-toscano": "esatto",
+    "ghali": "esatto",
+    "california": "esatto",
+    "tananai": "esatto",
+    "emma-nolde": "esatto",
+    "settembre": "esatto",
+    "jalisse": "esatto",
+    "rose-villain": "esatto",
+    "22simba": "esatto",
+    "the-kolors": "esatto",
+    "diodato": "esatto",
+    "lumiero": "esatto",
+    "achille-lauro": "esatto",
+    "primogenito": "esatto",
+    "santamarea": "esatto"
    }
   }
  }
