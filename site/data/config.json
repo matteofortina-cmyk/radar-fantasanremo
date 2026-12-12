@@ -4,7 +4,7 @@
   "account_ufficiale": "fantasanremo",
   "artisti": [
     {"id": "salmo", "nome": "Salmo", "brano": "Non volevo", "testo_url": "", "account": [{"ig": "lebonwski"}], "parole": ["lebonwski", "salmo"]},
-    {"id": "emma", "nome": "Emma", "brano": "Sempre sempre", "testo_url": "", "account": [{"ig": "real_brown"}], "parole": ["real_brown", "emma marrone", "#emma"]},
+    {"id": "emma", "nome": "Emma", "brano": "Sempre sempre", "testo_url": "", "account": [{"ig": "real_brown"}], "profili": {"spotify": "https://open.spotify.com/artist/0gzwXezN4IUHAwLufA6YcX"}, "parole": ["real_brown", "emma marrone", "#emma"]},
     {"id": "loredana-berte", "nome": "Loredana Bertè", "brano": "Primafila", "testo_url": "", "account": [{"ig": "loredanaberteofficial"}], "parole": ["loredanaberteofficial", "berte", "#loredanaberte"]},
     {"id": "centomilacarie", "nome": "centomilacarie", "brano": "Felici con poco", "testo_url": "", "account": [{"ig": "centomilacarie"}], "parole": ["centomilacarie"]},
     {"id": "gaia", "nome": "Gaia", "brano": "Bonita", "testo_url": "", "account": [{"ig": "gaiaofficial"}], "parole": ["gaiaofficial", "gaia gozzi", "#gaia"]},

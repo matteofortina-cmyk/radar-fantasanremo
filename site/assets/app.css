@@ -77,6 +77,20 @@ a.tag:hover { color: var(--ink); }
 .note { color: var(--faint); font-size: 12px; padding: 0 14px 12px; }
 .placeholder { padding: 18px; color: var(--faint); font-size: 14px; border: 1px dashed var(--line); border-radius: var(--radius); }
 
+/* righe social nella pagina artista */
+.socials { display: grid; gap: 6px; margin-top: 16px; }
+.soc { display: grid; grid-template-columns: 22px 1fr auto 14px; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); text-decoration: none; font-size: 14px; }
+.soc:hover { border-color: #3a3a3a; }
+.soc-ico { color: var(--c); display: flex; }
+.soc-ico svg { width: 20px; height: 20px; }
+.soc-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.soc-handle { color: var(--mute); font-weight: 400; }
+.soc-val { color: var(--mute); font-size: 13px; text-align: right; white-space: nowrap; }
+.soc-val b { color: var(--ink); font-weight: 600; }
+.soc-val .up, .soc-val .down, .soc-val .flat { margin-left: 4px; }
+.soc-go { color: var(--faint); font-size: 12px; }
+.soc:hover .soc-go { color: var(--acc); }
+
 footer { color: var(--faint); font-size: 12px; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px; }
 
 @media (max-width: 760px) {
@@ -84,4 +98,6 @@ footer { color: var(--faint); font-size: 12px; margin-top: 48px; border-top: 1px
   .hero { grid-template-columns: 1fr; }
   h1 { font-size: 28px; }
   .hide-sm { display: none; }
+  .soc { grid-template-columns: 22px 1fr 14px; }
+  .soc-val { grid-column: 2; text-align: left; }
 }

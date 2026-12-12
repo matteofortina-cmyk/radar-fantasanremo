@@ -11,11 +11,11 @@ R.load = async () => {
     const remote = location.protocol.startsWith("http") && !location.hostname.match(/^(localhost|127\.)/) ? await tryFetch(R.DATA_REMOTE + name) : undefined;
     return remote ?? (await tryFetch(p + "?v=" + Date.now())) ?? fallback;
   };
-  const [cfg, post, cit, fol, meta] = await Promise.all([
+  const [cfg, post, cit, fol, meta, soc] = await Promise.all([
     get("data/config.json", null), get("data/post.json", []), get("data/citazioni.json", []),
-    get("data/follower.json", {}), get("data/meta.json", {}),
+    get("data/follower.json", {}), get("data/meta.json", {}), get("data/social.json", {}),
   ]);
-  return { cfg, post, cit, fol, meta };
+  return { cfg, post, cit, fol, meta, soc };
 };
 
 R.esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -65,10 +65,10 @@ R.sparkline = (s, w = 96, h = 26) => {
   return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 };
 
-R.lineChart = s => {
+R.lineChart = (s, opts = {}) => {
   const W = 1000, H = 300, L = 70, Rm = 18, T = 16, B = 32;
   if (s.length < 2) {
-    return `<div class="placeholder">Il grafico si popola dal secondo giorno di rilevazioni. Per ora c'è solo il punto di partenza del ${R.day(s[0]?.[0] || "2026-12-12")}.</div>`;
+    return `<div class="placeholder">Il grafico si popola dal secondo giorno di rilevazioni. ${s.length ? `Per ora c'è solo il punto di partenza del ${R.day(s[0][0])}.` : (opts.vuoto || "")}</div>`;
   }
   const vals = s.map(x => x[1]); let min = Math.min(...vals), max = Math.max(...vals);
   const pad = (max - min) * 0.12 || max * 0.01; min -= pad; max += pad;
@@ -81,7 +81,7 @@ R.lineChart = s => {
   const path = s.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join(" ");
   const area = `${path} L${x(s.length - 1).toFixed(1)},${H - B} L${L},${H - B} Z`;
   const dots = s.map((p, i) => `<circle cx="${x(i)}" cy="${y(p[1])}" r="3" fill="#e8b04a"><title>${R.day(p[0])}: ${R.n(p[1])}</title></circle>`).join("");
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Andamento follower">${grid}${xl}<path d="${area}" fill="rgba(232,176,74,.10)"/><path d="${path}" fill="none" stroke="#e8b04a" stroke-width="2"/>${dots}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.label || "Andamento follower"}">${grid}${xl}<path d="${area}" fill="rgba(232,176,74,.10)"/><path d="${path}" fill="none" stroke="#e8b04a" stroke-width="2"/>${dots}</svg>`;
 };
 
 R.postItem = (p, artistsById, opts = {}) => {
@@ -103,3 +103,39 @@ R.nameRx = names => {
 };
 
 R.footer = meta => `<footer>Radar FantaSanremo · Not So Fanta · dati Instagram aggiornati ogni 3 ore · ultimo aggiornamento ${R.date(meta.ultimo_aggiornamento)}. Le menzioni sono rilevate solo nelle didascalie dei post (non storie né commenti).</footer>`;
+
+/* ---- Altri social (Spotify, YouTube, TikTok, …) ----
+   In config.json ogni artista può avere "profili": { "spotify": "<link>", "youtube": "<link>", ... }.
+   I numeri arrivano da social.json: { "<piattaforma>": { "<id artista>": [[data, valore], ...] } }. */
+R.ICONS = {
+  instagram: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>`,
+  spotify: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.8 9.3c3.6-1.1 7.6-.8 10.6.9M7.4 12.4c3-.9 6.3-.6 8.8.8M7.9 15.3c2.4-.7 4.9-.5 6.9.6" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+  youtube: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5.2-3z" fill="#111"/></svg>`,
+  tiktok: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+  link: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+};
+R.PIATTAFORME = {
+  instagram: { nome: "Instagram", metrica: "follower", colore: "#e1306c" },
+  spotify: { nome: "Spotify", metrica: "ascoltatori mensili", colore: "#1ed760" },
+  youtube: { nome: "YouTube", metrica: "iscritti", colore: "#ff3d3d" },
+  tiktok: { nome: "TikTok", metrica: "follower", colore: "#f2f0eb" },
+};
+/* testo breve da mostrare accanto all'icona, ricavato dal link */
+R.handle = (tipo, url) => {
+  const u = String(url || "");
+  const m = u.match(/(?:youtube\.com|tiktok\.com|instagram\.com)\/(@?[\w.\-]+)/i);
+  if (m) return m[1].startsWith("@") ? m[1] : "@" + m[1];
+  if (tipo === "spotify") return "profilo artista";
+  return u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+};
+R.socialSeries = (soc, tipo, id) => (soc?.[tipo]?.[id] || []).filter(r => r[1] != null);
+R.socialRow = ({ tipo, url, etichetta, valore, delta, pct }) => {
+  const p = R.PIATTAFORME[tipo] || { nome: tipo, metrica: "" };
+  const num = valore == null
+    ? `<span class="soc-val flat">dato in arrivo</span>`
+    : `<span class="soc-val"><b>${R.compact(valore)}</b> ${p.metrica}${pct != null ? ` <span class="${R.cls(pct)}">${R.pct(pct)}</span>` : ""}</span>`;
+  return `<a class="soc" href="${R.esc(url)}" target="_blank" rel="noopener" style="--c:${p.colore || "var(--mute)"}">
+    <span class="soc-ico">${R.ICONS[tipo] || R.ICONS.link}</span>
+    <span class="soc-name">${R.esc(p.nome)}${etichetta ? " " + R.esc(etichetta) : ""} <span class="soc-handle">${R.esc(R.handle(tipo, url))}</span></span>
+    ${num}<span class="soc-go">↗</span></a>`;
+};
