@@ -25,6 +25,9 @@ const FESTIVAL = { da: "2027-02-16", a: "2027-02-20" };
    Con "Estendi asse X" compaiono tutte le date del calendario. */
 const CORTO_INTERMEDIE = ["2026-12-26", "2027-01-09", "2027-01-23", "2027-02-01"];
 const CORTO_DAL = "2027-02-09";
+/* "Solo periodo Sanremo": la settimana prima e quella del Festival, una colonna al giorno */
+const SANREMO_DAL = "2027-02-09";
+let soloSanremo = false;
 
 const DX = 1.0, DZ = 1.5;          // passo della griglia (colonne, righe)
 const W = 0.2, GAP = 0.13;         // larghezza candela e distanza dal centro del nodo
@@ -140,7 +143,7 @@ const visCorto = c => !futura(c) || CORTO_INTERMEDIE.includes(date[c]) || date[c
 function layout(ext) {
   let k = 0; const xs = [], vs = [];
   for (let c = 0; c < NC; c++) {
-    const v = ext || visCorto(c);
+    const v = soloSanremo ? date[c] >= SANREMO_DAL : ext || visCorto(c);
     xs[c] = v ? k * DX : (k - 0.5) * DX; vs[c] = v ? 1 : 0; if (v) k++;
   }
   return { xs, vs, n: k };
@@ -186,7 +189,7 @@ function pavimento(t) {
     festO.position.set((xa + xb) / 2, 0, z0 - 0.9);
   }
   dateLbl.forEach((o, c) => { o.position.x = cs[c].x; o.element.style.opacity = cs[c].v < 0.05 ? 0 : cs[c].v; });
-  oggi.position.x = cs[lastCol].x;
+  oggi.position.x = cs[lastCol].x; oggi.visible = cs[lastCol].v > 0.5;
 }
 
 /* linea "oggi" sotto l'ultima rilevazione, pulsante */
@@ -291,27 +294,29 @@ function setFocus(ai) {
 }
 
 /* linea dorata della crescita (media dei social) quando un artista è isolato */
-const crescita = artisti.map((_, ai) => {
-  const primi = PIATTAFORME.map((_, pi) => valore[pi][ai].find(v => v != null && v > 0) ?? null);
-  return date.map((_, c) => {
-    if (futura(c)) return null;
-    const g = PIATTAFORME.map((_, pi) => { const v = valore[pi][ai][c], f = primi[pi]; return v != null && f ? v / f - 1 : null; }).filter(x => x != null);
-    return g.length ? g.reduce((a, b) => a + b, 0) / g.length : null;
+/* crescita media rispetto alla prima colonna visibile (cambia con "Solo periodo Sanremo") */
+function crescitaVisibile(ai, cols) {
+  const basi = PIATTAFORME.map((_, pi) => { for (const c of cols) { const v = valore[pi][ai][c]; if (v) return v; } return null; });
+  return cols.map(c => {
+    const g = PIATTAFORME.map((_, pi) => { const v = valore[pi][ai][c], f = basi[pi]; return v != null && f ? v / f - 1 : null; }).filter(x => x != null);
+    return g.length ? g.reduce((x, y) => x + y, 0) / g.length : null;
   });
-});
+}
 const ORO = 0xe8b04a;
 const linea = new T.Group(); scene.add(linea);
 const lineaMat = new T.MeshBasicMaterial({ color: ORO });
 const baseMat = new T.LineDashedMaterial({ color: ORO, dashSize: 0.18, gapSize: 0.14, transparent: true, opacity: 0.45 });
 const puntiMat = new T.PointsMaterial({ color: 0xffd98a, size: 6, sizeAttenuation: false });
-const lineaEl = document.createElement("div"); lineaEl.className = "bz-growth";
+const lineaEl = document.createElement("div"); lineaEl.className = "bz-growth"; lineaEl.style.display = "none";
 const lineaLbl = new CSS2DObject(lineaEl); lineaLbl.center.set(0, 0.5);
 let lineaDirty = false;
 function lineaCrescita(t) {
   linea.children.slice().forEach(o => { linea.remove(o); o.geometry?.dispose(); });
   if (focus == null) { lineaEl.style.display = "none"; return; }
-  const ai = focus, { z, lift } = rowZ(ai, t), g = crescita[ai];
-  const cols = date.map((_, c) => c).filter(c => g[c] != null && colXT(c, t).v > 0.5);
+  const ai = focus, { z, lift } = rowZ(ai, t);
+  const vis = date.map((_, c) => c).filter(c => !futura(c) && colXT(c, t).v > 0.5);
+  const gv = crescitaVisibile(ai, vis), g = []; vis.forEach((c, i) => g[c] = gv[i]);
+  const cols = vis.filter(c => g[c] != null);
   if (!cols.length) { lineaEl.style.display = "none"; return; }
   let hmax = 0;
   cols.forEach(c => { const st = colT(c, t); PIATTAFORME.forEach((_, pi) => { const v = valore[pi][ai][c]; if (v) hmax = Math.max(hmax, hLog(pi, v) * (1 - st) + hLin(pi, v) * st); }); });
@@ -371,14 +376,18 @@ let half0 = 0, halfT = 0, ht0 = -1e9, tgF = 0, tgT = 0;
 const halfFor = n => Math.max(n * 0.66 + 4, 16);
 const targetX = n => (n - 1) * DX / 2 - 1.5;
 function halfCur(t) { const k = ease(clamp01((t - ht0) / 1300)); return half0 + (halfT - half0) * k; }
-document.getElementById("ext").onchange = e => {
-  const t = now(); lay = layout(e.target.checked);
+function cambiaAsse() {
+  const t = now(); lay = layout(extEl.checked);
   colX.forEach((a, c) => { const cur = colXT(c, t); a.xf = cur.x; a.vf = cur.v; a.xt = lay.xs[c]; a.vt = lay.vs[c]; a.t0 = t; a.dur = 1300; });
   half0 = halfCur(t); halfT = halfFor(lay.n); ht0 = t;
   tgF = controls.target.x; tgT = targetX(lay.n);
-  busyUntil = Math.max(busyUntil, t + 1400);
+  busyUntil = Math.max(busyUntil, t + 1400); lineaDirty = true;
+  extEl.closest("label").classList.toggle("off", soloSanremo);
   sottotitolo(); salvaStato();
-};
+}
+extEl.onchange = cambiaAsse;
+const sanrEl = document.getElementById("sanr");
+sanrEl.onchange = () => { soloSanremo = sanrEl.checked; cambiaAsse(); };
 
 /* ordinamento */
 const sortEl = document.getElementById("sort");
@@ -410,7 +419,7 @@ const STATO = "bz-buzz-stato";
 function salvaStato() {
   try {
     sessionStorage.setItem(STATO, JSON.stringify({
-      scala: scaleEl.checked, esteso: extEl.checked, ordine: Number(sortEl.value), zoom: zoomEl.checked,
+      scala: scaleEl.checked, esteso: extEl.checked, sanremo: sanrEl.checked, ordine: Number(sortEl.value), zoom: zoomEl.checked,
       spenti: meshes.map((m, pi) => m.visible ? null : PIATTAFORME[pi].k).filter(Boolean),
       artista: focus != null ? artisti[focus].id : null,
     }));
@@ -419,10 +428,12 @@ function salvaStato() {
 {
   let st = {}; try { st = JSON.parse(sessionStorage.getItem(STATO)) || {}; } catch { }
   if (st.scala) { scaleEl.checked = true; colA.forEach(a => { a.from = a.to = 1; }); }
-  if (st.esteso) { extEl.checked = true; lay = layout(true); colX.forEach((a, c) => { a.xf = a.xt = lay.xs[c]; a.vf = a.vt = lay.vs[c]; }); }
+  if (st.esteso) extEl.checked = true;
+  if (st.sanremo) { sanrEl.checked = soloSanremo = true; extEl.closest("label").classList.add("off"); }
+  if (st.esteso || st.sanremo) { lay = layout(extEl.checked); colX.forEach((a, c) => { a.xf = a.xt = lay.xs[c]; a.vf = a.vt = lay.vs[c]; }); }
   if (st.ordine) { sortEl.value = st.ordine; rank = ordine(st.ordine); rowA.forEach((a, ai) => { a.from = a.to = rank[ai]; }); }
   sortLbl.forEach(x => x.classList.toggle("on", Number(x.dataset.v) === Number(sortEl.value)));
-  if (st.zoom) zoomEl.checked = true;
+  if (st.zoom === false) zoomEl.checked = false;
   (st.spenti || []).forEach(k => { const pi = PIATTAFORME.findIndex(p => p.k === k); if (pi >= 0) { meshes[pi].visible = false; document.querySelector(`.bz-chip[data-p="${pi}"]`).classList.add("off"); } });
   const fi = artisti.findIndex(a => a.id === st.artista);
   if (fi >= 0) { focus = fi; lineaDirty = true; }
@@ -431,7 +442,7 @@ function salvaStato() {
 function sottotitolo() {
   const reale = document.getElementById("scale").checked;
   document.getElementById("sub").textContent =
-    `${NA} artisti · ${lastCol + 1} rilevazioni · asse ${document.getElementById("ext").checked ? `esteso, tutte le ${NC} date` : "corto, alcune date intermedie"} fino al Festival · ultimo dato ${dayLabel(ultimo)} · ` +
+    `${NA} artisti · ${lastCol + 1} rilevazioni · ${soloSanremo ? "solo periodo Sanremo (dal 9 feb)" : `asse ${extEl.checked ? `esteso, tutte le ${NC} date` : "corto, alcune date intermedie"} fino al Festival`} · ultimo dato ${dayLabel(ultimo)} · ` +
     (reale ? "scala reale: altezza proporzionale al valore" : "scala logaritmica: più compatta, le differenze grandi si leggono meglio") +
     " · ogni piattaforma ha la sua scala · * esordiente";
 }
