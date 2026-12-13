@@ -143,7 +143,7 @@ R.socialRow = ({ tipo, url, etichetta, valore, delta, pct }) => {
 };
 
 /* ---- Navigazione tra le schede ---- */
-R.SCHEDE = [["index.html", "Radar"], ["buzz.html", "Buzz 3D"], ["quote.html", "Quote"], ["artisti.html", "Artisti"]];
+R.SCHEDE = [["index.html", "Radar"], ["buzz.html", "Skyline 3D"], ["quote.html", "Quote"], ["artisti.html", "Artisti"]];
 R.nav = cur => `<nav class="nav">${R.SCHEDE.map(([h, t]) => `<a href="${h}"${h === cur ? ` class="on"` : ""}>${t}</a>`).join("")}</nav>`;
 
 /* ---- Crescita social di tutti gli artisti (per il box centrale della pagina artista) ---- */

@@ -1,4 +1,4 @@
-/* Buzz radar 3D · Radar FantaSanremo 2027
+/* Skyline 3D (ex Buzz radar) · Radar FantaSanremo 2027
    Asse X: rilevazioni (date), asse Z: artisti, altezza: pubblico per piattaforma.
    Ogni nodo ha 4 candele: Spotify, Instagram, YouTube, TikTok. */
 import * as T from "./vendor/three.bundle.js";
