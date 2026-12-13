@@ -253,7 +253,7 @@
  },
  "_esito": {
   "spotify": {
-   "aggiornato": "2026-12-13T11:07:38+00:00",
+   "aggiornato": "2026-12-13T11:34:37+00:00",
    "artisti": {
     "salmo": "esatto",
     "emma": "esatto",
@@ -283,7 +283,37 @@
    }
   },
   "youtube": {
-   "aggiornato": "2026-12-13T11:07:41+00:00",
+   "aggiornato": "2026-12-13T11:34:40+00:00",
+   "artisti": {
+    "salmo": "ok",
+    "emma": "ok",
+    "loredana-berte": "ok",
+    "centomilacarie": "ok",
+    "gaia": "ok",
+    "tamango": "ok",
+    "annalisa": "ok",
+    "fresh-mula": "ok",
+    "paola-e-chiara": "ok",
+    "alfa": "ok",
+    "sarah-toscano": "ok",
+    "ghali": "ok",
+    "california": "ok",
+    "tananai": "ok",
+    "emma-nolde": "ok",
+    "settembre": "ok",
+    "jalisse": "ok",
+    "rose-villain": "ok",
+    "22simba": "ok",
+    "the-kolors": "ok",
+    "diodato": "ok",
+    "lumiero": "ok",
+    "achille-lauro": "ok",
+    "primogenito": "ok",
+    "santamarea": "ok"
+   }
+  },
+  "tiktok": {
+   "aggiornato": "2026-12-13T11:36:16+00:00",
    "artisti": {
     "salmo": "ok",
     "emma": "ok",
@@ -389,7 +419,7 @@
   "california": [
    [
     "2026-12-13",
-    626
+    627
    ]
   ],
   "tananai": [
@@ -461,7 +491,159 @@
   "santamarea": [
    [
     "2026-12-13",
-    1360
+    1370
+   ]
+  ]
+ },
+ "tiktok": {
+  "salmo": [
+   [
+    "2026-12-13",
+    176600
+   ]
+  ],
+  "emma": [
+   [
+    "2026-12-13",
+    1100000
+   ]
+  ],
+  "loredana-berte": [
+   [
+    "2026-12-13",
+    314200
+   ]
+  ],
+  "centomilacarie": [
+   [
+    "2026-12-13",
+    37300
+   ]
+  ],
+  "gaia": [
+   [
+    "2026-12-13",
+    918500
+   ]
+  ],
+  "tamango": [
+   [
+    "2026-12-13",
+    7769
+   ]
+  ],
+  "annalisa": [
+   [
+    "2026-12-13",
+    1100000
+   ]
+  ],
+  "fresh-mula": [
+   [
+    "2026-12-13",
+    73000
+   ]
+  ],
+  "paola-e-chiara": [
+   [
+    "2026-12-13",
+    126400
+   ]
+  ],
+  "alfa": [
+   [
+    "2026-12-13",
+    2300000
+   ]
+  ],
+  "sarah-toscano": [
+   [
+    "2026-12-13",
+    637800
+   ]
+  ],
+  "ghali": [
+   [
+    "2026-12-13",
+    1700000
+   ]
+  ],
+  "california": [
+   [
+    "2026-12-13",
+    99
+   ]
+  ],
+  "tananai": [
+   [
+    "2026-12-13",
+    437300
+   ]
+  ],
+  "emma-nolde": [
+   [
+    "2026-12-13",
+    5093
+   ]
+  ],
+  "settembre": [
+   [
+    "2026-12-13",
+    1200000
+   ]
+  ],
+  "jalisse": [
+   [
+    "2026-12-13",
+    7282
+   ]
+  ],
+  "rose-villain": [
+   [
+    "2026-12-13",
+    735100
+   ]
+  ],
+  "22simba": [
+   [
+    "2026-12-13",
+    143100
+   ]
+  ],
+  "the-kolors": [
+   [
+    "2026-12-13",
+    715200
+   ]
+  ],
+  "diodato": [
+   [
+    "2026-12-13",
+    47600
+   ]
+  ],
+  "lumiero": [
+   [
+    "2026-12-13",
+    29800
+   ]
+  ],
+  "achille-lauro": [
+   [
+    "2026-12-13",
+    506800
+   ]
+  ],
+  "primogenito": [
+   [
+    "2026-12-13",
+    123100
+   ]
+  ],
+  "santamarea": [
+   [
+    "2026-12-13",
+    1232
    ]
   ]
  }
