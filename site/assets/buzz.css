@@ -76,3 +76,7 @@ body.buzz { background: #000; overflow: hidden; }
 .bz-demo a { color: inherit; margin-left: 8px; }
 .bz-date { width: 0; height: 0; }
 .bz-date span { position: absolute; right: 0; top: 0; transform-origin: 100% 0; transform: rotate(-38deg); }
+.bz-switch small { color: #5f6b72; font-size: 11px; }
+.bz-growth { font: 500 12px Inter, sans-serif; color: rgba(232,176,74,.85); white-space: nowrap; pointer-events: none;
+  background: rgba(0,0,0,.6); padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(232,176,74,.25); }
+.bz-growth b { font: 700 15px "League Spartan", Inter, sans-serif; color: var(--acc); margin-right: 4px; }

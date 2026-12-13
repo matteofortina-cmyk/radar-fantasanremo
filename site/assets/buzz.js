@@ -274,7 +274,7 @@ function coloriFocus() {
     for (let ai = 0; ai < NA; ai++) for (let c = 0; c < NC; c++) {
       const i = ai * NC + c;
       tmp.copy(m.userData.base);
-      if (focus != null && focus !== ai) tmp.multiplyScalar(0.1);
+      if (focus != null && focus !== ai) tmp.multiplyScalar(0.07);
       if (hover && hover.m === m && hover.i === i) tmp.lerp(new T.Color(1, 1, 1), 0.45);
       m.setColorAt(i, tmp);
     }
@@ -285,14 +285,85 @@ function coloriFocus() {
     o.element.classList.toggle("focus", focus === ai);
   });
 }
-function setFocus(ai) { focus = ai; coloriFocus(); }
+function setFocus(ai) {
+  const prima = focus; focus = ai; coloriFocus(); lineaDirty = true; salvaStato();
+  if (zoomEl.checked) zoomArtista(prima, ai);
+}
+
+/* linea dorata della crescita (media dei social) quando un artista è isolato */
+const crescita = artisti.map((_, ai) => {
+  const primi = PIATTAFORME.map((_, pi) => valore[pi][ai].find(v => v != null && v > 0) ?? null);
+  return date.map((_, c) => {
+    if (futura(c)) return null;
+    const g = PIATTAFORME.map((_, pi) => { const v = valore[pi][ai][c], f = primi[pi]; return v != null && f ? v / f - 1 : null; }).filter(x => x != null);
+    return g.length ? g.reduce((a, b) => a + b, 0) / g.length : null;
+  });
+});
+const ORO = 0xe8b04a;
+const linea = new T.Group(); scene.add(linea);
+const lineaMat = new T.MeshBasicMaterial({ color: ORO });
+const baseMat = new T.LineDashedMaterial({ color: ORO, dashSize: 0.18, gapSize: 0.14, transparent: true, opacity: 0.45 });
+const puntiMat = new T.PointsMaterial({ color: 0xffd98a, size: 6, sizeAttenuation: false });
+const lineaEl = document.createElement("div"); lineaEl.className = "bz-growth";
+const lineaLbl = new CSS2DObject(lineaEl); lineaLbl.center.set(0, 0.5);
+let lineaDirty = false;
+function lineaCrescita(t) {
+  linea.children.slice().forEach(o => { linea.remove(o); o.geometry?.dispose(); });
+  if (focus == null) { lineaEl.style.display = "none"; return; }
+  const ai = focus, { z, lift } = rowZ(ai, t), g = crescita[ai];
+  const cols = date.map((_, c) => c).filter(c => g[c] != null && colXT(c, t).v > 0.5);
+  if (!cols.length) { lineaEl.style.display = "none"; return; }
+  let hmax = 0;
+  cols.forEach(c => { const st = colT(c, t); PIATTAFORME.forEach((_, pi) => { const v = valore[pi][ai][c]; if (v) hmax = Math.max(hmax, hLog(pi, v) * (1 - st) + hLin(pi, v) * st); }); });
+  const y0 = hmax + 0.8 + lift, maxG = Math.max(0.02, ...cols.map(c => Math.abs(g[c]))), amp = 1.8 / maxG;
+  const pts = cols.map(c => new T.Vector3(colXT(c, t).x, y0 + g[c] * amp, z));
+  const xa = pts[0].x - 0.3, xb = pts[pts.length - 1].x + 0.3;
+  const base = new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(xa, y0, z), new T.Vector3(xb, y0, z)]), baseMat);
+  base.computeLineDistances(); linea.add(base);
+  if (pts.length > 1) {
+    const curve = new T.CatmullRomCurve3(pts, false, "centripetal");
+    linea.add(new T.Mesh(new T.TubeGeometry(curve, Math.max(16, pts.length * 10), 0.035, 6, false), lineaMat));
+  }
+  linea.add(new T.Points(new T.BufferGeometry().setFromPoints(pts), puntiMat));
+  const last = pts[pts.length - 1], gl = g[cols[cols.length - 1]];
+  lineaLbl.position.set(last.x + 0.35, last.y, z);
+  lineaEl.style.display = "";
+  lineaEl.innerHTML = cols.length > 1
+    ? `<b>${R.pct(gl * 100)}</b> crescita media dei social dal ${dayLabel(date[cols[0]])}`
+    : `la linea di crescita parte dalla prossima rilevazione`;
+}
+scene.add(lineaLbl);
+
+/* zoom sull'artista isolato (modalità di prova) */
+let camAnim = null, vistaPrima = null;
+function animCam(pos, tgt, zoom, dur = 900) {
+  camAnim = { p0: camera.position.clone(), t0: controls.target.clone(), z0: camera.zoom, p1: pos, t1: tgt, z1: zoom, ts: now(), dur };
+}
+function zoomArtista(prima, ai) {
+  if (ai == null) {
+    if (vistaPrima) { animCam(vistaPrima.pos, vistaPrima.tgt, vistaPrima.zoom); vistaPrima = null; }
+    return;
+  }
+  if (prima == null) {
+    if (camera.zoom >= 1.8) return;                     // già abbastanza vicino: niente animazione
+    vistaPrima = { pos: camera.position.clone(), tgt: controls.target.clone(), zoom: camera.zoom };
+  } else if (!vistaPrima) return;
+  const t = now(), xs = date.map((_, c) => c).filter(c => !futura(c) && colXT(c, t).v > 0.5).map(c => colXT(c, t).x);
+  const tgt = new T.Vector3((Math.min(...xs) + Math.max(...xs)) / 2 + 1.2, 1.6, rowA[ai].to * DZ);
+  const off = camera.position.clone().sub(controls.target);
+  const riga = Math.max(...xs) - Math.min(...xs) + 4, zoom = Math.min(2, 2 * halfCur(t) / (riga * 1.15));
+  if (prima == null && zoom < camera.zoom * 1.15) { vistaPrima = null; return; }   // la riga non starebbe: niente zoom
+  animCam(tgt.clone().add(off), tgt, Math.max(zoom, camera.zoom), 1000);
+}
 
 /* scala reale / log: onda che parte da sinistra */
-document.getElementById("scale").onchange = e => {
+const scaleEl = document.getElementById("scale"), extEl = document.getElementById("ext"), zoomEl = document.getElementById("zoom");
+zoomEl.onchange = () => { if (!zoomEl.checked && vistaPrima) { animCam(vistaPrima.pos, vistaPrima.tgt, vistaPrima.zoom); vistaPrima = null; } salvaStato(); };
+scaleEl.onchange = e => {
   const to = e.target.checked ? 1 : 0, t = now();
   colA.forEach((a, c) => { a.from = colT(c, t); a.to = to; a.t0 = t + c * 35; a.dur = 1100; });
   busyUntil = Math.max(busyUntil, t + NC * 35 + 1200);
-  sottotitolo();
+  sottotitolo(); salvaStato();
 };
 
 /* asse X esteso / corto: le colonne scorrono e si aprono */
@@ -306,7 +377,7 @@ document.getElementById("ext").onchange = e => {
   half0 = halfCur(t); halfT = halfFor(lay.n); ht0 = t;
   tgF = controls.target.x; tgT = targetX(lay.n);
   busyUntil = Math.max(busyUntil, t + 1400);
-  sottotitolo();
+  sottotitolo(); salvaStato();
 };
 
 /* ordinamento */
@@ -322,17 +393,40 @@ function applicaOrdine() {
   });
   rank = nuovo;
   busyUntil = Math.max(busyUntil, t + NA * 28 + 900 + NA * 25 + 100);
+  salvaStato();
 }
 sortEl.oninput = applicaOrdine;
 sortLbl.forEach(s => s.onclick = () => { sortEl.value = s.dataset.v; applicaOrdine(); });
-sortLbl.forEach(s => s.classList.toggle("on", Number(s.dataset.v) === 0));
 
 /* legenda: accende/spegne le piattaforme */
 document.getElementById("legend").innerHTML = PIATTAFORME.map((p, pi) =>
   `<button class="bz-chip" data-p="${pi}" style="--c:${p.col}"><i></i>${p.nome} <small>${p.metrica}</small></button>`).join("");
 document.querySelectorAll(".bz-chip").forEach(b => b.onclick = () => {
-  const m = meshes[b.dataset.p]; m.visible = !m.visible; b.classList.toggle("off", !m.visible);
+  const m = meshes[b.dataset.p]; m.visible = !m.visible; b.classList.toggle("off", !m.visible); salvaStato();
 });
+
+/* le scelte restano quando si ricarica la pagina o si passa tra dati reali e simulati */
+const STATO = "bz-buzz-stato";
+function salvaStato() {
+  try {
+    sessionStorage.setItem(STATO, JSON.stringify({
+      scala: scaleEl.checked, esteso: extEl.checked, ordine: Number(sortEl.value), zoom: zoomEl.checked,
+      spenti: meshes.map((m, pi) => m.visible ? null : PIATTAFORME[pi].k).filter(Boolean),
+      artista: focus != null ? artisti[focus].id : null,
+    }));
+  } catch { /* storage non disponibile: pazienza */ }
+}
+{
+  let st = {}; try { st = JSON.parse(sessionStorage.getItem(STATO)) || {}; } catch { }
+  if (st.scala) { scaleEl.checked = true; colA.forEach(a => { a.from = a.to = 1; }); }
+  if (st.esteso) { extEl.checked = true; lay = layout(true); colX.forEach((a, c) => { a.xf = a.xt = lay.xs[c]; a.vf = a.vt = lay.vs[c]; }); }
+  if (st.ordine) { sortEl.value = st.ordine; rank = ordine(st.ordine); rowA.forEach((a, ai) => { a.from = a.to = rank[ai]; }); }
+  sortLbl.forEach(x => x.classList.toggle("on", Number(x.dataset.v) === Number(sortEl.value)));
+  if (st.zoom) zoomEl.checked = true;
+  (st.spenti || []).forEach(k => { const pi = PIATTAFORME.findIndex(p => p.k === k); if (pi >= 0) { meshes[pi].visible = false; document.querySelector(`.bz-chip[data-p="${pi}"]`).classList.add("off"); } });
+  const fi = artisti.findIndex(a => a.id === st.artista);
+  if (fi >= 0) { focus = fi; lineaDirty = true; }
+}
 
 function sottotitolo() {
   const reale = document.getElementById("scale").checked;
@@ -418,7 +512,7 @@ document.getElementById("reset").onclick = () => {
     camera.zoom = z0 + (1 - z0) * k; camera.updateProjectionMatrix();
     if (k < 1) requestAnimationFrame(step);
   };
-  step(); setFocus(null);
+  step(); vistaPrima = null; setFocus(null);
 };
 
 /* ---------- ciclo ---------- */
@@ -430,6 +524,14 @@ function loop() {
     const k = ease(clamp01((t - ht0) / 1300)), dx = tgF + (tgT - tgF) * k - controls.target.x;
     controls.target.x += dx; camera.position.x += dx;
   }
+  if (camAnim) {
+    const k = ease(clamp01((t - camAnim.ts) / camAnim.dur));
+    camera.position.lerpVectors(camAnim.p0, camAnim.p1, k); controls.target.lerpVectors(camAnim.t0, camAnim.t1, k);
+    camera.zoom = camAnim.z0 + (camAnim.z1 - camAnim.z0) * k; camera.updateProjectionMatrix();
+    if (k >= 1) camAnim = null;
+  }
+  if (focus != null && (t < busyUntil || lineaDirty)) { lineaCrescita(t); lineaDirty = false; }
+  else if (focus == null && lineaDirty) { lineaCrescita(t); lineaDirty = false; }
   if (t < busyUntil) { aggiorna(); bounds = false; }
   else if (!bounds) { aggiorna(); meshes.forEach(m => { m.computeBoundingSphere(); m.computeBoundingBox?.(); }); bounds = true; }
   oggi.material.opacity = 0.06 + 0.05 * (0.5 + 0.5 * Math.sin(t / 700));
@@ -440,6 +542,8 @@ function loop() {
   requestAnimationFrame(loop);
 }
 aggiorna();
+coloriFocus();
+sottotitolo();
 loop();
 
 /* ---------- dati simulati (solo anteprima: #demo) ---------- */
