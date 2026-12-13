@@ -7,13 +7,13 @@
 <title>Artista · Radar FantaSanremo 2027</title>
 <link rel="stylesheet" href="assets/app.css">
 </head>
-<body>
+<body class="pg-art">
 <div class="wrap" id="app"></div>
 <script src="assets/app.js"></script>
 <script>
 (async () => {
   const app = document.getElementById("app");
-  const { cfg, post, cit, fol, meta } = await R.load();
+  const { cfg, post, cit, fol, meta, soc, quo } = await R.load();
   const id = new URLSearchParams(location.search).get("id");
   const a = cfg?.artisti.find(x => x.id === id);
   if (!a) { app.innerHTML = `<a class="back" href="./">← Tutti gli artisti</a><p>Artista non trovato.</p>`; return; }
@@ -26,34 +26,51 @@
   const song = a.testo_url
     ? `<a href="${R.esc(a.testo_url)}" target="_blank" rel="noopener">«${R.esc(a.brano)}» · leggi il testo ↗</a>`
     : `«${R.esc(a.brano)}» <span style="color:var(--faint)">· testo non ancora pubblicato</span>`;
-  const links = a.account.map(acc => `<a class="tag acc" href="https://www.instagram.com/${R.esc(acc.ig)}/" target="_blank" rel="noopener">Instagram${acc.etichetta ? " " + R.esc(acc.etichetta) : ""} @${R.esc(acc.ig)} ↗</a>`).join("")
-    + (a.social || []).map(s => `<a class="tag" href="${R.esc(s.url)}" target="_blank" rel="noopener">${R.esc(s.nome)} ↗</a>`).join("");
+  // social: una riga per account Instagram + i profili extra in config ("profili": { "spotify": "<link>", ... })
+  const igRows = a.account.map(acc => {
+    const r = (fol[acc.ig] || []).filter(x => x[1] != null);
+    const v0 = r[0]?.[1], v1 = r[r.length - 1]?.[1];
+    return { tipo: "instagram", url: `https://www.instagram.com/${acc.ig}/`, etichetta: a.account.length > 1 ? acc.etichetta : "",
+      valore: v1, pct: r.length > 1 && v0 ? (v1 - v0) / v0 * 100 : null };
+  });
+  const extraRows = Object.entries(a.profili || {}).filter(([, url]) => url).map(([tipo, url]) => {
+    const r = R.socialSeries(soc, tipo, a.id);
+    const v0 = r[0]?.[1], v1 = r[r.length - 1]?.[1];
+    return { tipo, url, valore: v1, pct: r.length > 1 && v0 ? (v1 - v0) / v0 * 100 : null };
+  });
+  const links = [...igRows, ...extraRows].map(R.socialRow).join("");
+  const spot = R.socialSeries(soc, "spotify", a.id);
+  const spotSection = a.profili?.spotify ? `
+    <section>
+      <div class="section-head"><h2>Ascoltatori mensili Spotify</h2><span class="sub">${spot.length ? `dal ${R.day(spot[0][0])} · una rilevazione al giorno` : "rilevazione in arrivo"}</span></div>
+      <div class="panel chart">${R.lineChart(spot, { label: "Andamento ascoltatori mensili Spotify", vuoto: "La prima rilevazione arriva con la prossima scansione." })}</div>
+    </section>` : "";
   const multi = a.account.length > 1
     ? `<div class="note">Follower sommati dei ${a.account.length} account: ${a.account.map(acc => "@" + R.esc(acc.ig)).join(" + ")}.</div>` : "";
 
   app.innerHTML = `
-    <a class="back" href="./">← Tutti gli artisti</a>
+    <header class="top top-art"><a class="back" href="./">← Tutti gli artisti</a>${R.nav("")}</header>
     <div class="hero">
       <div class="panel">
         <div class="brand">${R.esc(cfg.edizione)} · Big in gara</div>
-        <h1>${R.esc(a.nome)}</h1>
+        <h1>${R.esc(a.nome)}${a.esordiente ? `<span class="star">*</span>` : ""}</h1>${a.esordiente ? `<div class="debut">* Esordiente: prima volta a Sanremo tra i Big</div>` : ""}
         <div class="song">${song}</div>
-        <div class="links">${links}</div>
+        <div class="socials">${links}</div>
       </div>
-      <div class="panel">
-        <div class="stats">
-          <div><div class="label">12 dic</div><div class="num-big">${R.compact(st.base)}</div></div>
-          <div><div class="label">Attuali</div><div class="num-big">${R.compact(st.now)}</div></div>
-          <div><div class="label">Crescita</div><div class="num-big ${R.cls(st.pct)}">${R.pct(st.pct)}</div></div>
-        </div>
-        <div class="sub" style="margin-top:10px">${st.delta == null ? "La crescita compare dalla prossima rilevazione." : `${R.signed(st.delta)} follower dal ${R.day(st.baseDay)} al ${R.day(st.nowDay)}`}</div>
-      </div>
+      <div class="panel">${R.socialRecap(R.crescita(cfg, fol, soc), a.id, cfg.artisti.length)}</div>
+      <div class="panel">${R.quoteBox(quo, cfg, a)}</div>
     </div>
 
     <section>
       <div class="section-head"><h2>Follower Instagram</h2><span class="sub">una rilevazione al giorno</span></div>
+      <div class="stats ig-stats">
+        <div><div class="label">12 dic</div><div class="num-big">${R.compact(st.base)}</div></div>
+        <div><div class="label">Attuali</div><div class="num-big">${R.compact(st.now)}</div></div>
+        <div><div class="label">Crescita</div><div class="num-big ${R.cls(st.pct)}">${R.pct(st.pct)}</div><div class="sub">${st.delta == null ? "dalla prossima rilevazione" : `${R.signed(st.delta)} dal ${R.day(st.baseDay)}`}</div></div>
+      </div>
       <div class="panel chart">${R.lineChart(st.s)}${multi}</div>
     </section>
+    ${spotSection}
 
     <section>
       <div class="section-head"><h2>Post che citano il FantaSanremo</h2><span class="sub">${mine.length} trovati</span></div>
@@ -66,8 +83,8 @@
     </section>
 
     <section>
-      <div class="section-head"><h2>Storico e quotazioni</h2><span class="sub">in arrivo</span></div>
-      <div class="placeholder">Partecipazioni a Sanremo e al FantaSanremo, punteggi delle edizioni passate e quotazioni: si aggiungeranno nella fase 2.</div>
+      <div class="section-head"><h2>Storico</h2><span class="sub">in arrivo</span></div>
+      <div class="placeholder">Partecipazioni a Sanremo e al FantaSanremo, punteggi delle edizioni passate: si aggiungeranno nella fase 2.</div>
     </section>
     ${R.footer(meta)}`;
 })();

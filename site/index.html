@@ -14,7 +14,10 @@
       <div class="brand">Not So Fanta · Radar</div>
       <h1>FantaSanremo 2027</h1>
     </div>
-    <div class="updated" id="updated"></div>
+    <div class="top-r">
+      <div id="nav"></div>
+      <div class="updated" id="updated"></div>
+    </div>
   </header>
 
   <div class="kpis" id="kpis"></div>
@@ -57,6 +60,7 @@
 <script src="assets/app.js"></script>
 <script>
 (async () => {
+  document.getElementById("nav").outerHTML = R.nav("index.html");
   const { cfg, post, cit, fol, meta } = await R.load();
   if (!cfg) { document.querySelector(".wrap").innerHTML = "<p>Dati non disponibili.</p>"; return; }
   const artists = cfg.artisti;
@@ -81,8 +85,8 @@
 
   const days = Object.values(fol)[0]?.length || 0;
   document.getElementById("fol-sub").textContent = days > 1
-    ? `Base: 12 dicembre 2026 (giorno dopo l'annuncio del cast) · ${days} rilevazioni`
-    : "Base: 12 dicembre 2026 (giorno dopo l'annuncio del cast) · la crescita compare dalla prossima rilevazione";
+    ? `Base: 12 dicembre 2026 (giorno dopo l'annuncio del cast) · ${days} rilevazioni · * esordiente a Sanremo`
+    : "Base: 12 dicembre 2026 (giorno dopo l'annuncio del cast) · la crescita compare dalla prossima rilevazione · * esordiente a Sanremo";
 
   let sortK = withPct.length ? "pct" : "base", dir = -1;
   const render = () => {
@@ -90,7 +94,7 @@
     const sorted = rows.slice().sort((x, y) => sortK === "nome" ? dir * x.nome.localeCompare(y.nome, "it") : dir * (val(x) - val(y)));
     document.getElementById("rows").innerHTML = sorted.map(r => `
       <tr onclick="location.href='artista.html?id=${r.a.id}'">
-        <td><div class="artist-name">${R.esc(r.nome)}</div><div class="artist-song">${R.esc(r.a.brano)}</div></td>
+        <td><div class="artist-name">${R.esc(r.nome)}${r.a.esordiente ? `<span class="star" title="Prima volta a Sanremo tra i Big">*</span>` : ""}</div><div class="artist-song">${R.esc(r.a.brano)}</div></td>
         <td class="r hide-sm">${R.n(r.base)}</td>
         <td class="r">${R.n(r.now)}</td>
         <td class="r ${R.cls(r.delta)}">${R.signed(r.delta)}</td>

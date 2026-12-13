@@ -1,0 +1,43 @@
+name: Scansione social (Spotify, YouTube, TikTok)
+
+on:
+  schedule:
+    # una volta al giorno, 07:41 UTC (gli ascoltatori mensili Spotify cambiano una volta al giorno)
+    - cron: "41 7 * * *"
+  workflow_dispatch: {}   # pulsante "Run workflow" per lanciarlo a mano
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scan   # stesso gruppo della scansione Instagram: mai due commit di dati insieme
+  cancel-in-progress: false
+
+jobs:
+  social:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installa Chromium headless
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium
+      - name: Spotify, YouTube e TikTok
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: python scripts/scan_social.py
+      - name: Salva i dati aggiornati
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add site/data/social.json
+          if git diff --cached --quiet; then
+            echo "Nessuna novità"
+          else
+            git commit -m "Dati social $(date -u +'%Y-%m-%d %H:%M') UTC [skip netlify]"
+            git pull --rebase
+            git push
+          fi

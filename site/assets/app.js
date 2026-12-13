@@ -11,11 +11,12 @@ R.load = async () => {
     const remote = location.protocol.startsWith("http") && !location.hostname.match(/^(localhost|127\.)/) ? await tryFetch(R.DATA_REMOTE + name) : undefined;
     return remote ?? (await tryFetch(p + "?v=" + Date.now())) ?? fallback;
   };
-  const [cfg, post, cit, fol, meta] = await Promise.all([
+  const [cfg, post, cit, fol, meta, soc, quo] = await Promise.all([
     get("data/config.json", null), get("data/post.json", []), get("data/citazioni.json", []),
-    get("data/follower.json", {}), get("data/meta.json", {}),
+    get("data/follower.json", {}), get("data/meta.json", {}), get("data/social.json", {}),
+    get("data/quote.json", {}),
   ]);
-  return { cfg, post, cit, fol, meta };
+  return { cfg, post, cit, fol, meta, soc, quo };
 };
 
 R.esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -65,10 +66,10 @@ R.sparkline = (s, w = 96, h = 26) => {
   return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 };
 
-R.lineChart = s => {
+R.lineChart = (s, opts = {}) => {
   const W = 1000, H = 300, L = 70, Rm = 18, T = 16, B = 32;
   if (s.length < 2) {
-    return `<div class="placeholder">Il grafico si popola dal secondo giorno di rilevazioni. Per ora c'è solo il punto di partenza del ${R.day(s[0]?.[0] || "2026-12-12")}.</div>`;
+    return `<div class="placeholder">Il grafico si popola dal secondo giorno di rilevazioni. ${s.length ? `Per ora c'è solo il punto di partenza del ${R.day(s[0][0])}.` : (opts.vuoto || "")}</div>`;
   }
   const vals = s.map(x => x[1]); let min = Math.min(...vals), max = Math.max(...vals);
   const pad = (max - min) * 0.12 || max * 0.01; min -= pad; max += pad;
@@ -81,7 +82,7 @@ R.lineChart = s => {
   const path = s.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join(" ");
   const area = `${path} L${x(s.length - 1).toFixed(1)},${H - B} L${L},${H - B} Z`;
   const dots = s.map((p, i) => `<circle cx="${x(i)}" cy="${y(p[1])}" r="3" fill="#e8b04a"><title>${R.day(p[0])}: ${R.n(p[1])}</title></circle>`).join("");
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Andamento follower">${grid}${xl}<path d="${area}" fill="rgba(232,176,74,.10)"/><path d="${path}" fill="none" stroke="#e8b04a" stroke-width="2"/>${dots}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.label || "Andamento follower"}">${grid}${xl}<path d="${area}" fill="rgba(232,176,74,.10)"/><path d="${path}" fill="none" stroke="#e8b04a" stroke-width="2"/>${dots}</svg>`;
 };
 
 R.postItem = (p, artistsById, opts = {}) => {
@@ -103,3 +104,155 @@ R.nameRx = names => {
 };
 
 R.footer = meta => `<footer>Radar FantaSanremo · Not So Fanta · dati Instagram aggiornati ogni 3 ore · ultimo aggiornamento ${R.date(meta.ultimo_aggiornamento)}. Le menzioni sono rilevate solo nelle didascalie dei post (non storie né commenti).</footer>`;
+
+/* ---- Altri social (Spotify, YouTube, TikTok, …) ----
+   In config.json ogni artista può avere "profili": { "spotify": "<link>", "youtube": "<link>", ... }.
+   I numeri arrivano da social.json: { "<piattaforma>": { "<id artista>": [[data, valore], ...] } }. */
+R.ICONS = {
+  instagram: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>`,
+  spotify: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.8 9.3c3.6-1.1 7.6-.8 10.6.9M7.4 12.4c3-.9 6.3-.6 8.8.8M7.9 15.3c2.4-.7 4.9-.5 6.9.6" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+  youtube: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5.2-3z" fill="#111"/></svg>`,
+  tiktok: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+  link: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+};
+R.PIATTAFORME = {
+  instagram: { nome: "Instagram", metrica: "follower", colore: "#e1306c" },
+  spotify: { nome: "Spotify", metrica: "ascoltatori mensili", colore: "#1ed760" },
+  youtube: { nome: "YouTube", metrica: "iscritti", colore: "#ff3d3d" },
+  tiktok: { nome: "TikTok", metrica: "follower", colore: "#f2f0eb" },
+};
+/* testo breve da mostrare accanto all'icona, ricavato dal link */
+R.handle = (tipo, url) => {
+  const u = String(url || "");
+  if (/\/channel\//.test(u)) return "canale";
+  const m = u.match(/(?:youtube\.com|tiktok\.com|instagram\.com)\/(@?[\w.\-]+)/i);
+  if (m) return m[1].startsWith("@") ? m[1] : "@" + m[1];
+  if (tipo === "spotify") return "profilo artista";
+  return u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+};
+R.socialSeries = (soc, tipo, id) => (soc?.[tipo]?.[id] || []).filter(r => r[1] != null);
+R.socialRow = ({ tipo, url, etichetta, valore, delta, pct }) => {
+  const p = R.PIATTAFORME[tipo] || { nome: tipo, metrica: "" };
+  const num = valore == null
+    ? `<span class="soc-val flat">dato in arrivo</span>`
+    : `<span class="soc-val"><b>${R.compact(valore)}</b> ${p.metrica}${pct != null ? ` <span class="${R.cls(pct)}">${R.pct(pct)}</span>` : ""}</span>`;
+  return `<a class="soc" href="${R.esc(url)}" target="_blank" rel="noopener" style="--c:${p.colore || "var(--mute)"}">
+    <span class="soc-ico">${R.ICONS[tipo] || R.ICONS.link}</span>
+    <span class="soc-name">${R.esc(p.nome)}${etichetta ? " " + R.esc(etichetta) : ""} <span class="soc-handle">${R.esc(R.handle(tipo, url))}</span></span>
+    ${num}<span class="soc-go">↗</span></a>`;
+};
+
+/* ---- Navigazione tra le schede ---- */
+R.SCHEDE = [["index.html", "Radar"], ["buzz.html", "Skyline 3D"], ["quote.html", "Quote"], ["artisti.html", "Artisti"]];
+R.nav = cur => `<nav class="nav">${R.SCHEDE.map(([h, t]) => `<a href="${h}"${h === cur ? ` class="on"` : ""}>${t}</a>`).join("")}</nav>`;
+
+/* ---- Crescita social di tutti gli artisti (per il box centrale della pagina artista) ---- */
+R.crescita = (cfg, fol, soc) => {
+  const out = {};
+  const calc = s => {
+    if (!s.length) return null;
+    const v0 = s[0][1], v1 = s[s.length - 1][1], last = s[s.length - 1][0];
+    const lim = new Date(new Date(last + "T12:00:00") - 7 * 864e5).toISOString().slice(0, 10);
+    const p7 = s.find(r => r[0] >= lim) || s[0];
+    return { v0, v1, d0: s[0][0], d1: last, delta: s.length > 1 ? v1 - v0 : null, pct: s.length > 1 && v0 ? (v1 - v0) / v0 * 100 : null,
+      d7: s[0][0] < lim ? v1 - p7[1] : null };
+  };
+  for (const tipo of Object.keys(R.PIATTAFORME)) {
+    out[tipo] = {};
+    for (const a of cfg.artisti) out[tipo][a.id] = calc(tipo === "instagram" ? R.series(a, fol) : R.socialSeries(soc, tipo, a.id));
+  }
+  return out;
+};
+R.socialRecap = (cr, id, n) => {
+  const righe = Object.keys(R.PIATTAFORME).map(tipo => {
+    const c = cr[tipo]?.[id];
+    if (!c) return "";
+    const p = R.PIATTAFORME[tipo];
+    const tutti = Object.values(cr[tipo]).filter(x => x?.pct != null).map(x => x.pct);
+    const pos = c.pct == null ? null : tutti.filter(x => x > c.pct).length + 1;
+    return `<div class="rc" style="--c:${p.colore}">
+      <span class="soc-ico">${R.ICONS[tipo]}</span>
+      <div class="rc-main"><b class="${R.cls(c.delta)}">${R.signed(c.delta)}</b> <span>${p.metrica}</span>
+        <div class="rc-sub">${c.d7 != null ? `ultimi 7 giorni ${R.signed(c.d7)}` : `dal ${R.day(c.d0)}`}</div></div>
+      <div class="rc-r"><b class="${R.cls(c.pct)}">${R.pct(c.pct)}</b><div class="rc-sub">${pos ? `${pos}° su ${tutti.length}` : "in attesa"}</div></div>
+    </div>`;
+  }).join("");
+  const pcts = Object.keys(R.PIATTAFORME).map(t => cr[t]?.[id]?.pct).filter(x => x != null);
+  const media = pcts.length ? Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length * 10) / 10 || 0 : null;
+  const medie = Object.keys(cr.instagram).map(aid => {
+    const v = Object.keys(R.PIATTAFORME).map(t => cr[t]?.[aid]?.pct).filter(x => x != null);
+    return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+  }).filter(x => x != null);
+  const pos = media == null ? null : medie.filter(x => x > media).length + 1;
+  return `<div class="recap">
+    <div class="odds-top">
+      <div><div class="label">Crescita media social</div><div class="num-big ${R.cls(media)}">${R.pct(media)}</div><div class="sub">media delle piattaforme dal 12 dic</div></div>
+      <div class="odds-pos"><div class="label">Posizione</div><div class="num-big">${pos ? pos + "°" : "–"}</div><div class="sub">su ${medie.length || n}</div></div>
+    </div>
+    <div class="rc-list">${righe}</div>
+    <div class="odds-src">Variazione dalla prima rilevazione · posizione = classifica per crescita % tra i 25 Big</div>
+  </div>`;
+};
+
+/* ---- Quote (data/quote.json, letto dai siti dei bookmaker a giri) ----
+   I bookmaker compaiono solo con la sigla. La rilevazione "riferimento" non si mostra:
+   serve solo per le frecce (verde giù = quota scesa = più probabile, rossa su = meno probabile).
+   Media = media delle quote; posizione = classifica per quota media (più bassa = più probabile). */
+R.quoteMedia = q => { const v = Object.values(q || {}).filter(x => x > 0); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+R.quota = v => v == null ? "–" : Number(v).toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+R.freccia = (ora, rif, giorno) => {
+  if (ora == null || rif == null || Math.abs(ora - rif) < 0.005) return "";
+  const giu = ora < rif;
+  return `<span class="trend ${giu ? "t-down" : "t-up"}" title="${giu ? "Quota scesa" : "Quota salita"} rispetto al ${R.day(giorno)} (${R.quota(rif)}): ${giu ? "più" : "meno"} probabile">${giu ? "↓" : "↑"}</span>`;
+};
+R.qRil = quo => {
+  const ril = quo?.rilevazioni || [];
+  const last = ril[ril.length - 1];
+  const rif = ril.find(r => r.data === quo.riferimento) || ril[0];
+  return { last, rif: rif !== last ? rif : null };
+};
+R.qInfo = (quo, mercato, id) => {
+  const { last, rif } = R.qRil(quo);
+  const tab = last?.quote?.[mercato];
+  const q = tab?.[id];
+  if (!q) return null;
+  const q0 = rif?.quote?.[mercato]?.[id] || {};
+  const media = R.quoteMedia(q), media0 = rif ? R.quoteMedia(q0) : null;
+  const medie = Object.values(tab).map(R.quoteMedia).filter(x => x != null);
+  const pos = medie.filter(x => x < media - 1e-9).length + 1;
+  const pari = medie.filter(x => Math.abs(x - media) < 1e-9).length > 1;
+  return { q, q0, media, media0, pos, pari, n: medie.length, last, rif };
+};
+R.qProb = m => m ? (100 / m).toLocaleString("it-IT", { maximumFractionDigits: 1 }) + "%" : "–";
+/* box quote: stesso box nella scheda Artisti e a destra nella pagina artista */
+R.quoteBox = (quo, cfg, a, opts = {}) => {
+  const v = R.qInfo(quo, "vincente", a.id);
+  const testa = opts.testa ? `<a class="qb-head" href="artista.html?id=${a.id}">
+      <div><div class="qb-nome">${R.esc(a.nome)}${a.esordiente ? `<span class="star">*</span>` : ""}</div><div class="artist-song">«${R.esc(a.brano)}»</div></div>
+      <span class="soc-go">↗</span></a>` : "";
+  if (!v) return `<div class="qbox">${testa}<div class="label">Quote vincente</div><div class="empty" style="padding:14px 0">Quote non ancora disponibili.</div></div>`;
+  const giorno = v.rif?.data;
+  const vals = Object.values(v.q), best = Math.min(...vals) === Math.max(...vals) ? null : Math.max(...vals);
+  const tiles = (quo.bookmaker || []).filter(b => v.q[b] != null).map(b =>
+    `<div class="qt${v.q[b] === best ? " best" : ""}"><span>${R.esc(b)}</span><b>${R.quota(v.q[b])}</b>${R.freccia(v.q[b], v.q0[b], giorno) || `<i class="trend"></i>`}</div>`).join("");
+  const nomi = Object.fromEntries(cfg.artisti.map(x => [x.id, x.nome]));
+  const pills = [];
+  const pod = R.qInfo(quo, "podio", a.id);
+  if (pod) pills.push(`<span class="pill" title="Quota media per piazzarsi tra i primi 3">Podio <b>${R.quota(pod.media)}</b>${R.freccia(pod.media, pod.media0, giorno)}</span>`);
+  const ult = R.qInfo(quo, "ultimo", a.id);
+  if (ult) pills.push(`<span class="pill" title="Quota per arrivare ultimo (${Object.keys(ult.q).join(", ")})">Ultimo <b>${R.quota(ult.media)}</b>${R.freccia(ult.media, ult.media0, giorno)}</span>`);
+  for (const t of v.last.testa_a_testa || []) {
+    if (t.a !== a.id && t.b !== a.id) continue;
+    const io = t.a === a.id, altro = io ? t.b : t.a;
+    pills.push(`<span class="pill" title="Testa a testa (${R.esc(t.bk)}): chi arriva più in alto in classifica">T/T vs ${R.esc(nomi[altro] || altro)} <b>${R.quota(io ? t.qa : t.qb)}</b> <small>${R.esc(t.bk)}</small></span>`);
+  }
+  return `<div class="qbox">${testa}
+    <div class="odds-top">
+      <div><div class="label">Quota media vincente</div><div class="num-big">${R.quota(v.media)}${R.freccia(v.media, v.media0, giorno)}</div><div class="sub">probabilità implicita ${R.qProb(v.media)}</div></div>
+      <div class="odds-pos"><div class="label">Favorito</div><div class="num-big">${v.pos}°${v.pari ? `<small>a pari</small>` : ""}</div><div class="sub">su ${v.n}</div></div>
+    </div>
+    <div class="qtiles">${tiles}</div>
+    ${pills.length ? `<div class="pills">${pills.join("")}</div>` : ""}
+    ${opts.fonte === false ? "" : `<div class="odds-src">Quote del ${R.day(v.last.data)}${v.last.ora ? `, ore ${R.esc(v.last.ora)}` : ""}${v.rif ? ` · frecce rispetto al ${R.day(v.rif.data)}` : ""}</div>`}
+  </div>`;
+};
