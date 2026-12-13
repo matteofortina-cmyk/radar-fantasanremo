@@ -11,11 +11,12 @@ R.load = async () => {
     const remote = location.protocol.startsWith("http") && !location.hostname.match(/^(localhost|127\.)/) ? await tryFetch(R.DATA_REMOTE + name) : undefined;
     return remote ?? (await tryFetch(p + "?v=" + Date.now())) ?? fallback;
   };
-  const [cfg, post, cit, fol, meta, soc] = await Promise.all([
+  const [cfg, post, cit, fol, meta, soc, quo] = await Promise.all([
     get("data/config.json", null), get("data/post.json", []), get("data/citazioni.json", []),
     get("data/follower.json", {}), get("data/meta.json", {}), get("data/social.json", {}),
+    get("data/quote.json", {}),
   ]);
-  return { cfg, post, cit, fol, meta, soc };
+  return { cfg, post, cit, fol, meta, soc, quo };
 };
 
 R.esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -139,4 +140,36 @@ R.socialRow = ({ tipo, url, etichetta, valore, delta, pct }) => {
     <span class="soc-ico">${R.ICONS[tipo] || R.ICONS.link}</span>
     <span class="soc-name">${R.esc(p.nome)}${etichetta ? " " + R.esc(etichetta) : ""} <span class="soc-handle">${R.esc(R.handle(tipo, url))}</span></span>
     ${num}<span class="soc-go">↗</span></a>`;
+};
+
+/* Quote vincente (data/quote.json, caricato a mano).
+   Media = media delle quote dei bookmaker; posizione = classifica per quota media (più bassa = più favorito). */
+R.quoteMedia = q => { const v = Object.values(q || {}).filter(x => x > 0); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+R.quota = v => v == null ? "–" : Number(v).toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+R.quotePanel = (quo, id) => {
+  const ril = quo?.rilevazioni || [];
+  const last = ril[ril.length - 1], first = ril[0];
+  const q = last?.quote?.[id];
+  if (!q) return `<div class="odds"><div class="label">Quote vincente</div><div class="empty" style="padding:14px 0">Quote non ancora disponibili.</div></div>`;
+  const media = R.quoteMedia(q);
+  const medie = Object.values(last.quote).map(R.quoteMedia).filter(x => x != null);
+  const pos = medie.filter(x => x < media - 1e-9).length + 1;
+  const pari = medie.filter(x => Math.abs(x - media) < 1e-9).length > 1;
+  const vals = Object.values(q), best = Math.min(...vals) === Math.max(...vals) ? null : Math.max(...vals);
+  const m0 = first !== last ? R.quoteMedia(first.quote?.[id]) : null;
+  const trend = m0 == null ? "" : (() => {
+    const d = media - m0; if (Math.abs(d) < 0.005) return `<span class="flat">stabile dal ${R.day(first.data)}</span>`;
+    return `<span class="${d < 0 ? "up" : "down"}">${d < 0 ? "▼" : "▲"} da ${R.quota(m0)} il ${R.day(first.data)}</span>`;
+  })();
+  const rows = (quo.bookmaker || []).filter(b => q[b.id] != null).map(b =>
+    `<div class="odd${q[b.id] === best ? " best" : ""}"><span>${R.esc(b.nome)}</span><b>${R.quota(q[b.id])}</b></div>`).join("");
+  return `<div class="odds">
+    <div class="odds-top">
+      <div><div class="label">Quota media vincente</div><div class="num-big">${R.quota(media)}</div></div>
+      <div class="odds-pos"><div class="label">Favorito</div><div class="num-big">${pos}°${pari ? `<small>a pari</small>` : ""}</div><div class="sub">su ${medie.length}</div></div>
+    </div>
+    ${trend ? `<div class="sub odds-trend">${trend}</div>` : ""}
+    <div class="odds-list">${rows}</div>
+    <div class="odds-src">Rilevazione del ${R.day(last.data)}${last.ora ? `, ore ${R.esc(last.ora)}` : ""} · fonte <a href="${R.esc(last.url)}" target="_blank" rel="noopener">${R.esc(last.fonte)}</a> · in ambra la quota più alta</div>
+  </div>`;
 };

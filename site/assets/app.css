@@ -95,6 +95,24 @@ a.tag:hover { color: var(--ink); }
 .soc-go { color: var(--faint); font-size: 12px; }
 .soc:hover .soc-go { color: var(--acc); }
 
+/* quote vincente (pannello destro pagina artista) */
+.odds .label { font-size: 11px; color: var(--mute); text-transform: uppercase; letter-spacing: .06em; }
+.odds-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.odds-top .num-big { font-size: 34px; font-weight: 700; color: var(--acc); line-height: 1.1; margin-top: 2px; }
+.odds-pos { text-align: right; }
+.odds-pos .num-big { color: var(--ink); }
+.odds-pos small { font-size: 12px; color: var(--mute); font-family: Inter, sans-serif; font-weight: 400; margin-left: 4px; }
+.odds-trend { margin-top: 4px; }
+.odds-list { display: grid; gap: 6px; margin-top: 16px; }
+.odd { display: flex; justify-content: space-between; padding: 8px 12px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); font-size: 14px; }
+.odd span { color: var(--mute); }
+.odd b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.odd.best { border-color: rgba(232,176,74,.4); }
+.odd.best b { color: var(--acc); }
+.odds-src { color: var(--faint); font-size: 12px; margin-top: 12px; }
+.odds-src a { color: var(--mute); }
+.ig-stats { margin: 0 0 10px; padding: 0 2px; }
+
 footer { color: var(--faint); font-size: 12px; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px; }
 
 @media (max-width: 760px) {

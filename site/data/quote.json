@@ -1,0 +1,33 @@
+{
+ "mercato": "Vincente Festival di Sanremo 2027",
+ "bookmaker": [{"id": "sisal-snai", "nome": "Sisal · Snai"}, {"id": "eurobet", "nome": "Eurobet"}, {"id": "betflag", "nome": "BetFlag"}, {"id": "netwin", "nome": "Netwin"}],
+ "rilevazioni": [
+  {"data": "2026-12-12", "ora": "17:00", "fonte": "All Music Italia", "url": "https://www.allmusicitalia.it/sanremo/quote-sanremo-2027-favoriti.html", "quote": {
+   "achille-lauro": {"sisal-snai": 5, "eurobet": 4, "betflag": 4.5, "netwin": 4},
+   "settembre": {"sisal-snai": 6, "eurobet": 6, "betflag": 6, "netwin": 6},
+   "salmo": {"sisal-snai": 6, "eurobet": 8, "betflag": 7, "netwin": 6},
+   "annalisa": {"sisal-snai": 7.5, "eurobet": 9, "betflag": 8.5, "netwin": 7.5},
+   "alfa": {"sisal-snai": 9, "eurobet": 8, "betflag": 8.5, "netwin": 8},
+   "22simba": {"sisal-snai": 9, "eurobet": 11, "betflag": 11, "netwin": 9},
+   "ghali": {"sisal-snai": 12, "eurobet": 11, "betflag": 11, "netwin": 11},
+   "tananai": {"sisal-snai": 16, "eurobet": 8, "betflag": 13, "netwin": 8},
+   "emma": {"sisal-snai": 20, "eurobet": 16, "betflag": 21, "netwin": 16},
+   "diodato": {"sisal-snai": 33, "eurobet": 13, "betflag": 21, "netwin": 13},
+   "tamango": {"sisal-snai": 25, "eurobet": 26, "betflag": 36, "netwin": 25},
+   "the-kolors": {"sisal-snai": 50, "eurobet": 21, "betflag": 26, "netwin": 20},
+   "centomilacarie": {"sisal-snai": 33, "eurobet": 26, "betflag": 36, "netwin": 32.5},
+   "jalisse": {"sisal-snai": 33, "eurobet": 36, "betflag": 36, "netwin": 32},
+   "fresh-mula": {"sisal-snai": 50, "eurobet": 21, "betflag": 51, "netwin": 21},
+   "lumiero": {"sisal-snai": 50, "eurobet": 21, "betflag": 51, "netwin": 21},
+   "emma-nolde": {"sisal-snai": 50, "eurobet": 26, "betflag": 51, "netwin": 26},
+   "sarah-toscano": {"sisal-snai": 33, "eurobet": 51, "betflag": 51, "netwin": 32},
+   "loredana-berte": {"sisal-snai": 50, "eurobet": 51, "betflag": 51, "netwin": 50},
+   "gaia": {"sisal-snai": 66, "eurobet": 51, "betflag": 51, "netwin": 50},
+   "santamarea": {"sisal-snai": 100, "eurobet": 51, "betflag": 51, "netwin": 50},
+   "primogenito": {"sisal-snai": 100, "eurobet": 51, "betflag": 51, "netwin": 50},
+   "rose-villain": {"sisal-snai": 100, "eurobet": 71, "betflag": 51, "netwin": 70},
+   "paola-e-chiara": {"sisal-snai": 100, "eurobet": 51, "betflag": 101, "netwin": 50},
+   "california": {"sisal-snai": 100, "eurobet": 71, "betflag": 101, "netwin": 100}
+  }}
+ ]
+}
