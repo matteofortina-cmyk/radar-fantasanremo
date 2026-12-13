@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Radar FantaSanremo - numeri degli altri social: Spotify (ascoltatori mensili) e YouTube (iscritti).
+"""Radar FantaSanremo - numeri degli altri social: Spotify (ascoltatori mensili), YouTube (iscritti), TikTok (follower).
+
+TikTok: nessuna API pubblica per gli account altrui. Si legge la pagina pubblica del profilo con
+Chromium headless: i dati del profilo sono nel JSON incorporato (campo followerCount, numero esatto).
 
 YouTube: API ufficiale YouTube Data v3 (channels.list, part=statistics) con la chiave nel secret
 YT_API_KEY. Senza chiave la parte YouTube viene saltata. Gli iscritti che l'API restituisce
@@ -159,6 +162,56 @@ def scan_youtube(cfg, social, today):
         "aggiornato": datetime.now(timezone.utc).isoformat(timespec="seconds"), "artisti": esito}
 
 
+RX_TT = re.compile(r'"followerCount"\s*:\s*(\d+)')
+
+
+def scan_tiktok(cfg, social, today):
+    targets = {}
+    for a in cfg["artisti"]:
+        m = re.search(r"tiktok\.com/@([\w.\-]+)", (a.get("profili") or {}).get("tiktok", ""))
+        if m:
+            targets[a["id"]] = m.group(1)
+    if not targets:
+        return
+    print(f"TikTok: {len(targets)} artisti con link")
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("Playwright non installato: salto TikTok", file=sys.stderr)
+        return
+    tt, esito = social.setdefault("tiktok", {}), {}
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(locale="it-IT")
+        for aid, handle in targets.items():
+            val = None
+            try:
+                page.goto(f"https://www.tiktok.com/@{handle}", wait_until="domcontentloaded", timeout=45000)
+                for _ in range(10):  # il JSON del profilo può arrivare dopo il primo caricamento
+                    m = RX_TT.search(page.content())
+                    if m:
+                        val = int(m.group(1))
+                        break
+                    page.wait_for_timeout(1500)
+            except Exception as e:  # noqa: BLE001
+                print(f"  {aid}: pagina non letta ({type(e).__name__})", file=sys.stderr)
+            if val is None:
+                esito[aid] = "errore"
+                print(f"  {aid}: non letto")
+            else:
+                esito[aid] = "ok"
+                rows = tt.setdefault(aid, [])
+                if rows and rows[-1][0] == today:
+                    rows[-1][1] = val
+                else:
+                    rows.append([today, val])
+                print(f"  {aid}: {val:,} follower TikTok".replace(",", "."))
+            time.sleep(PAUSA)
+        browser.close()
+    social.setdefault("_esito", {})["tiktok"] = {
+        "aggiornato": datetime.now(timezone.utc).isoformat(timespec="seconds"), "artisti": esito}
+
+
 def main():
     cfg = load(DATA / "config.json", None)
     social = load(DATA / "social.json", {})
@@ -195,6 +248,7 @@ def main():
         "artisti": esito,
     }
     scan_youtube(cfg, social, today)
+    scan_tiktok(cfg, social, today)
     save(DATA / "social.json", social)
 
 
