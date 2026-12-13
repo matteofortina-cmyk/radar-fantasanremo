@@ -105,3 +105,8 @@ footer { color: var(--faint); font-size: 12px; margin-top: 48px; border-top: 1px
   .soc { grid-template-columns: 22px 1fr 14px; }
   .soc-val { grid-column: 2; text-align: left; }
 }
+
+/* link al Buzz radar */
+.top-r { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.nav-buzz { color: var(--acc); text-decoration: none; font-size: 14px; font-weight: 600; }
+.nav-buzz:hover { text-decoration: underline; }

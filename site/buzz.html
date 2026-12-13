@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Buzz radar · Radar FantaSanremo 2027</title>
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/buzz.css">
+</head>
+<body class="buzz">
+<div class="bz-stage" id="stage">
+  <div class="bz-hud bz-top">
+    <div class="bz-title">
+      <a class="bz-back" href="./">← Radar</a>
+      <div class="brand">Not So Fanta · Buzz radar</div>
+      <h1>Il pubblico dei 25 Big</h1>
+      <div class="bz-sub" id="sub">Caricamento dati…</div>
+    </div>
+    <div class="bz-controls">
+      <div class="bz-legend" id="legend"></div>
+      <div class="bz-row">
+        <label class="bz-switch" title="Passa dalla scala logaritmica (compatta) a quella reale (proporzionale)">
+          <input type="checkbox" id="scale"><span class="bz-knob"></span><span>Scala reale</span>
+        </label>
+        <div class="bz-sort" title="Ordine degli artisti">
+          <span data-v="-1">Volume totale</span>
+          <input type="range" id="sort" min="-1" max="1" step="1" value="0">
+          <span data-v="1">Crescita</span>
+          <div class="bz-sort-mid" data-v="0">A–Z</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bz-hud bz-bottom">
+    <span>Trascina per ruotare · rotella per lo zoom · tasto destro per spostare · clic su un nome per isolare l'artista</span>
+    <button id="reset" class="bz-btn">Ripristina vista</button>
+  </div>
+  <div class="bz-tip" id="tip"></div>
+  <div class="bz-demo" id="demo" hidden></div>
+</div>
+<script src="assets/app.js"></script>
+<script type="module" src="assets/buzz.js"></script>
+</body>
+</html>
