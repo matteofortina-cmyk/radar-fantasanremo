@@ -82,3 +82,6 @@ body.buzz { background: #000; overflow: hidden; }
 .bz-growth b { font: 700 15px "League Spartan", Inter, sans-serif; color: var(--acc); margin-right: 4px; }
 .bz-switch.off { opacity: .35; pointer-events: none; }
 .bz-controls .bz-row { flex-wrap: wrap; justify-content: flex-end; row-gap: 10px; }
+
+.bz-nav { margin-bottom: 14px; background: rgba(255,255,255,.03); border-color: rgba(255,255,255,.09); }
+.bz-nav a.on { background: rgba(255,255,255,.06); }

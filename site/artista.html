@@ -7,7 +7,7 @@
 <title>Artista · Radar FantaSanremo 2027</title>
 <link rel="stylesheet" href="assets/app.css">
 </head>
-<body>
+<body class="pg-art">
 <div class="wrap" id="app"></div>
 <script src="assets/app.js"></script>
 <script>
@@ -49,7 +49,7 @@
     ? `<div class="note">Follower sommati dei ${a.account.length} account: ${a.account.map(acc => "@" + R.esc(acc.ig)).join(" + ")}.</div>` : "";
 
   app.innerHTML = `
-    <a class="back" href="./">← Tutti gli artisti</a>
+    <header class="top top-art"><a class="back" href="./">← Tutti gli artisti</a>${R.nav("")}</header>
     <div class="hero">
       <div class="panel">
         <div class="brand">${R.esc(cfg.edizione)} · Big in gara</div>
@@ -57,7 +57,8 @@
         <div class="song">${song}</div>
         <div class="socials">${links}</div>
       </div>
-      <div class="panel">${R.quotePanel(quo, a.id)}</div>
+      <div class="panel">${R.socialRecap(R.crescita(cfg, fol, soc), a.id, cfg.artisti.length)}</div>
+      <div class="panel">${R.quoteBox(quo, cfg, a)}</div>
     </div>
 
     <section>

@@ -12,7 +12,7 @@
 <div class="bz-stage" id="stage">
   <div class="bz-hud bz-top">
     <div class="bz-title">
-      <a class="bz-back" href="./">← Radar</a>
+      <nav class="nav bz-nav"><a href="index.html">Radar</a><a href="buzz.html" class="on">Buzz 3D</a><a href="quote.html">Quote</a><a href="artisti.html">Artisti</a></nav>
       <div class="brand">Not So Fanta · Buzz radar</div>
       <h1>Il pubblico dei 25 Big</h1>
       <div class="bz-sub" id="sub">Caricamento dati…</div>
@@ -29,9 +29,11 @@
         <label class="bz-switch" title="Mostra tutte le date fino al Festival">
           <input type="checkbox" id="ext"><span class="bz-knob"></span><span>Estendi asse X</span>
         </label>
-        <label class="bz-switch bz-test" title="Prova: quando isoli un artista la vista si avvicina">
+        <!-- Interruttore "Zoom sull'artista" tolto il 13/12 (zoom sempre attivo). Per ripristinarlo basta togliere il commento:
+        <label class="bz-switch" title="Quando isoli un artista la vista si avvicina">
           <input type="checkbox" id="zoom" checked><span class="bz-knob"></span><span>Zoom sull'artista</span>
         </label>
+        -->
         <div class="bz-sort" title="Ordine degli artisti">
           <span data-v="-1">Volume totale</span>
           <input type="range" id="sort" min="-1" max="1" step="1" value="0">

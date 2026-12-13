@@ -142,10 +142,62 @@ R.socialRow = ({ tipo, url, etichetta, valore, delta, pct }) => {
     ${num}<span class="soc-go">↗</span></a>`;
 };
 
-/* Quote vincente (data/quote.json, letto dai siti dei bookmaker e caricato a giri).
+/* ---- Navigazione tra le schede ---- */
+R.SCHEDE = [["index.html", "Radar"], ["buzz.html", "Buzz 3D"], ["quote.html", "Quote"], ["artisti.html", "Artisti"]];
+R.nav = cur => `<nav class="nav">${R.SCHEDE.map(([h, t]) => `<a href="${h}"${h === cur ? ` class="on"` : ""}>${t}</a>`).join("")}</nav>`;
+
+/* ---- Crescita social di tutti gli artisti (per il box centrale della pagina artista) ---- */
+R.crescita = (cfg, fol, soc) => {
+  const out = {};
+  const calc = s => {
+    if (!s.length) return null;
+    const v0 = s[0][1], v1 = s[s.length - 1][1], last = s[s.length - 1][0];
+    const lim = new Date(new Date(last + "T12:00:00") - 7 * 864e5).toISOString().slice(0, 10);
+    const p7 = s.find(r => r[0] >= lim) || s[0];
+    return { v0, v1, d0: s[0][0], d1: last, delta: s.length > 1 ? v1 - v0 : null, pct: s.length > 1 && v0 ? (v1 - v0) / v0 * 100 : null,
+      d7: s[0][0] < lim ? v1 - p7[1] : null };
+  };
+  for (const tipo of Object.keys(R.PIATTAFORME)) {
+    out[tipo] = {};
+    for (const a of cfg.artisti) out[tipo][a.id] = calc(tipo === "instagram" ? R.series(a, fol) : R.socialSeries(soc, tipo, a.id));
+  }
+  return out;
+};
+R.socialRecap = (cr, id, n) => {
+  const righe = Object.keys(R.PIATTAFORME).map(tipo => {
+    const c = cr[tipo]?.[id];
+    if (!c) return "";
+    const p = R.PIATTAFORME[tipo];
+    const tutti = Object.values(cr[tipo]).filter(x => x?.pct != null).map(x => x.pct);
+    const pos = c.pct == null ? null : tutti.filter(x => x > c.pct).length + 1;
+    return `<div class="rc" style="--c:${p.colore}">
+      <span class="soc-ico">${R.ICONS[tipo]}</span>
+      <div class="rc-main"><b class="${R.cls(c.delta)}">${R.signed(c.delta)}</b> <span>${p.metrica}</span>
+        <div class="rc-sub">${c.d7 != null ? `ultimi 7 giorni ${R.signed(c.d7)}` : `dal ${R.day(c.d0)}`}</div></div>
+      <div class="rc-r"><b class="${R.cls(c.pct)}">${R.pct(c.pct)}</b><div class="rc-sub">${pos ? `${pos}° su ${tutti.length}` : "in attesa"}</div></div>
+    </div>`;
+  }).join("");
+  const pcts = Object.keys(R.PIATTAFORME).map(t => cr[t]?.[id]?.pct).filter(x => x != null);
+  const media = pcts.length ? Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length * 10) / 10 || 0 : null;
+  const medie = Object.keys(cr.instagram).map(aid => {
+    const v = Object.keys(R.PIATTAFORME).map(t => cr[t]?.[aid]?.pct).filter(x => x != null);
+    return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+  }).filter(x => x != null);
+  const pos = media == null ? null : medie.filter(x => x > media).length + 1;
+  return `<div class="recap">
+    <div class="odds-top">
+      <div><div class="label">Crescita media social</div><div class="num-big ${R.cls(media)}">${R.pct(media)}</div><div class="sub">media delle piattaforme dal 12 dic</div></div>
+      <div class="odds-pos"><div class="label">Posizione</div><div class="num-big">${pos ? pos + "°" : "–"}</div><div class="sub">su ${medie.length || n}</div></div>
+    </div>
+    <div class="rc-list">${righe}</div>
+    <div class="odds-src">Variazione dalla prima rilevazione · posizione = classifica per crescita % tra i 25 Big</div>
+  </div>`;
+};
+
+/* ---- Quote (data/quote.json, letto dai siti dei bookmaker a giri) ----
    I bookmaker compaiono solo con la sigla. La rilevazione "riferimento" non si mostra:
    serve solo per le frecce (verde giù = quota scesa = più probabile, rossa su = meno probabile).
-   Media = media delle quote; posizione = classifica per quota media (più bassa = più favorito). */
+   Media = media delle quote; posizione = classifica per quota media (più bassa = più probabile). */
 R.quoteMedia = q => { const v = Object.values(q || {}).filter(x => x > 0); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
 R.quota = v => v == null ? "–" : Number(v).toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 R.freccia = (ora, rif, giorno) => {
@@ -153,26 +205,54 @@ R.freccia = (ora, rif, giorno) => {
   const giu = ora < rif;
   return `<span class="trend ${giu ? "t-down" : "t-up"}" title="${giu ? "Quota scesa" : "Quota salita"} rispetto al ${R.day(giorno)} (${R.quota(rif)}): ${giu ? "più" : "meno"} probabile">${giu ? "↓" : "↑"}</span>`;
 };
-R.quotePanel = (quo, id) => {
+R.qRil = quo => {
   const ril = quo?.rilevazioni || [];
   const last = ril[ril.length - 1];
   const rif = ril.find(r => r.data === quo.riferimento) || ril[0];
-  const q = last?.quote?.[id];
-  if (!q) return `<div class="odds"><div class="label">Quote vincente</div><div class="empty" style="padding:14px 0">Quote non ancora disponibili.</div></div>`;
-  const q0 = rif !== last ? rif.quote?.[id] || {} : {};
-  const media = R.quoteMedia(q), media0 = rif !== last ? R.quoteMedia(q0) : null;
-  const medie = Object.values(last.quote).map(R.quoteMedia).filter(x => x != null);
+  return { last, rif: rif !== last ? rif : null };
+};
+R.qInfo = (quo, mercato, id) => {
+  const { last, rif } = R.qRil(quo);
+  const tab = last?.quote?.[mercato];
+  const q = tab?.[id];
+  if (!q) return null;
+  const q0 = rif?.quote?.[mercato]?.[id] || {};
+  const media = R.quoteMedia(q), media0 = rif ? R.quoteMedia(q0) : null;
+  const medie = Object.values(tab).map(R.quoteMedia).filter(x => x != null);
   const pos = medie.filter(x => x < media - 1e-9).length + 1;
   const pari = medie.filter(x => Math.abs(x - media) < 1e-9).length > 1;
-  const vals = Object.values(q), best = Math.min(...vals) === Math.max(...vals) ? null : Math.max(...vals);
-  const rows = (quo.bookmaker || []).filter(b => q[b] != null).map(b =>
-    `<div class="odd${q[b] === best ? " best" : ""}"><span>${R.esc(b)}</span><b>${R.quota(q[b])}${R.freccia(q[b], q0[b], rif.data) || `<span class="trend"></span>`}</b></div>`).join("");
-  return `<div class="odds">
+  return { q, q0, media, media0, pos, pari, n: medie.length, last, rif };
+};
+R.qProb = m => m ? (100 / m).toLocaleString("it-IT", { maximumFractionDigits: 1 }) + "%" : "–";
+/* box quote: stesso box nella scheda Artisti e a destra nella pagina artista */
+R.quoteBox = (quo, cfg, a, opts = {}) => {
+  const v = R.qInfo(quo, "vincente", a.id);
+  const testa = opts.testa ? `<a class="qb-head" href="artista.html?id=${a.id}">
+      <div><div class="qb-nome">${R.esc(a.nome)}${a.esordiente ? `<span class="star">*</span>` : ""}</div><div class="artist-song">«${R.esc(a.brano)}»</div></div>
+      <span class="soc-go">↗</span></a>` : "";
+  if (!v) return `<div class="qbox">${testa}<div class="label">Quote vincente</div><div class="empty" style="padding:14px 0">Quote non ancora disponibili.</div></div>`;
+  const giorno = v.rif?.data;
+  const vals = Object.values(v.q), best = Math.min(...vals) === Math.max(...vals) ? null : Math.max(...vals);
+  const tiles = (quo.bookmaker || []).filter(b => v.q[b] != null).map(b =>
+    `<div class="qt${v.q[b] === best ? " best" : ""}"><span>${R.esc(b)}</span><b>${R.quota(v.q[b])}</b>${R.freccia(v.q[b], v.q0[b], giorno) || `<i class="trend"></i>`}</div>`).join("");
+  const nomi = Object.fromEntries(cfg.artisti.map(x => [x.id, x.nome]));
+  const pills = [];
+  const pod = R.qInfo(quo, "podio", a.id);
+  if (pod) pills.push(`<span class="pill" title="Quota media per piazzarsi tra i primi 3">Podio <b>${R.quota(pod.media)}</b>${R.freccia(pod.media, pod.media0, giorno)}</span>`);
+  const ult = R.qInfo(quo, "ultimo", a.id);
+  if (ult) pills.push(`<span class="pill" title="Quota per arrivare ultimo (${Object.keys(ult.q).join(", ")})">Ultimo <b>${R.quota(ult.media)}</b>${R.freccia(ult.media, ult.media0, giorno)}</span>`);
+  for (const t of v.last.testa_a_testa || []) {
+    if (t.a !== a.id && t.b !== a.id) continue;
+    const io = t.a === a.id, altro = io ? t.b : t.a;
+    pills.push(`<span class="pill" title="Testa a testa (${R.esc(t.bk)}): chi arriva più in alto in classifica">T/T vs ${R.esc(nomi[altro] || altro)} <b>${R.quota(io ? t.qa : t.qb)}</b> <small>${R.esc(t.bk)}</small></span>`);
+  }
+  return `<div class="qbox">${testa}
     <div class="odds-top">
-      <div><div class="label">Quota media vincente</div><div class="num-big">${R.quota(media)}${R.freccia(media, media0, rif.data)}</div><div class="sub">probabilità implicita ${(100 / media).toLocaleString("it-IT", { maximumFractionDigits: 1 })}%</div></div>
-      <div class="odds-pos"><div class="label">Favorito</div><div class="num-big">${pos}°${pari ? `<small>a pari</small>` : ""}</div><div class="sub">su ${medie.length}</div></div>
+      <div><div class="label">Quota media vincente</div><div class="num-big">${R.quota(v.media)}${R.freccia(v.media, v.media0, giorno)}</div><div class="sub">probabilità implicita ${R.qProb(v.media)}</div></div>
+      <div class="odds-pos"><div class="label">Favorito</div><div class="num-big">${v.pos}°${v.pari ? `<small>a pari</small>` : ""}</div><div class="sub">su ${v.n}</div></div>
     </div>
-    <div class="odds-list">${rows}</div>
-    <div class="odds-src">Quote del ${R.day(last.data)}${last.ora ? `, ore ${R.esc(last.ora)}` : ""}${rif !== last ? ` · frecce rispetto al ${R.day(rif.data)}` : ""} · in ambra la quota più alta</div>
+    <div class="qtiles">${tiles}</div>
+    ${pills.length ? `<div class="pills">${pills.join("")}</div>` : ""}
+    ${opts.fonte === false ? "" : `<div class="odds-src">Quote del ${R.day(v.last.data)}${v.last.ora ? `, ore ${R.esc(v.last.ora)}` : ""}${v.rif ? ` · frecce rispetto al ${R.day(v.rif.data)}` : ""}</div>`}
   </div>`;
 };

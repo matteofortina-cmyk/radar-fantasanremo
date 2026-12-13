@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Artisti · Radar FantaSanremo 2027</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="pg-wide">
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="brand">Not So Fanta · Artisti</div>
+      <h1>I 25 Big</h1>
+    </div>
+    <div class="top-r">
+      <div id="nav"></div>
+      <div class="updated" id="updated"></div>
+    </div>
+  </header>
+  <input class="search" id="q" type="search" placeholder="Cerca artista o brano… (es. Lauro, Settembre)" autocomplete="off">
+  <div class="sub" id="count" style="margin-top:10px"></div>
+  <div class="cards" id="cards"></div>
+  <div id="foot"></div>
+</div>
+<script src="assets/app.js"></script>
+<script>
+(async () => {
+  document.getElementById("nav").outerHTML = R.nav("artisti.html");
+  const { cfg, quo } = await R.load();
+  if (!cfg) return;
+  const { last } = R.qRil(quo);
+  if (last) document.getElementById("updated").textContent = `Quote del ${R.day(last.data)}${last.ora ? `, ore ${last.ora}` : ""}`;
+  // ordine: dal più favorito (quota media vincente più bassa)
+  const lista = cfg.artisti.map(a => ({ a, m: R.qInfo(quo, "vincente", a.id)?.media ?? Infinity }))
+    .sort((x, y) => x.m - y.m || x.a.nome.localeCompare(y.a.nome, "it"));
+  const norm = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const render = q => {
+    const f = lista.filter(({ a }) => !q || norm(a.nome + " " + a.brano).includes(norm(q)));
+    document.getElementById("count").textContent = f.length ? `${f.length} artisti · ordinati dal più favorito · * esordiente a Sanremo` : "";
+    document.getElementById("cards").innerHTML = f.length ? f.map(({ a }) => R.quoteBox(quo, cfg, a, { testa: true, fonte: false })).join("")
+      : `<div class="empty">Nessun artista trovato.</div>`;
+  };
+  document.getElementById("q").oninput = e => render(e.target.value.trim());
+  render("");
+  document.getElementById("foot").innerHTML = `<footer>Radar FantaSanremo · Not So Fanta · quote rilevate a giri periodici, bookmaker indicati con una sigla (E, SS, SN, L). Più avanti nei box arriveranno anche i voti della sala stampa dopo gli ascolti.</footer>`;
+})();
+</script>
+</body>
+</html>

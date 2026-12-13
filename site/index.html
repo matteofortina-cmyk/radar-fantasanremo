@@ -15,7 +15,7 @@
       <h1>FantaSanremo 2027</h1>
     </div>
     <div class="top-r">
-      <a class="nav-buzz" href="buzz.html">Buzz radar 3D →</a>
+      <div id="nav"></div>
       <div class="updated" id="updated"></div>
     </div>
   </header>
@@ -60,6 +60,7 @@
 <script src="assets/app.js"></script>
 <script>
 (async () => {
+  document.getElementById("nav").outerHTML = R.nav("index.html");
   const { cfg, post, cit, fol, meta } = await R.load();
   if (!cfg) { document.querySelector(".wrap").innerHTML = "<p>Dati non disponibili.</p>"; return; }
   const artists = cfg.artisti;

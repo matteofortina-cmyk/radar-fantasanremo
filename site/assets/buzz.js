@@ -339,7 +339,7 @@ function lineaCrescita(t) {
 }
 scene.add(lineaLbl);
 
-/* zoom sull'artista isolato (modalità di prova) */
+/* zoom sull'artista isolato (sempre attivo) */
 let camAnim = null, vistaPrima = null;
 function animCam(pos, tgt, zoom, dur = 900) {
   camAnim = { p0: camera.position.clone(), t0: controls.target.clone(), z0: camera.zoom, p1: pos, t1: tgt, z1: zoom, ts: now(), dur };
@@ -362,8 +362,10 @@ function zoomArtista(prima, ai) {
 }
 
 /* scala reale / log: onda che parte da sinistra */
-const scaleEl = document.getElementById("scale"), extEl = document.getElementById("ext"), zoomEl = document.getElementById("zoom");
-zoomEl.onchange = () => { if (!zoomEl.checked && vistaPrima) { animCam(vistaPrima.pos, vistaPrima.tgt, vistaPrima.zoom); vistaPrima = null; } salvaStato(); };
+const scaleEl = document.getElementById("scale"), extEl = document.getElementById("ext");
+// zoom sull'artista sempre attivo: se in buzz.html si ripristina l'interruttore #zoom, torna a comandarlo lui
+const zoomEl = document.getElementById("zoom") || { checked: true };
+if (zoomEl.tagName) zoomEl.onchange = () => { if (!zoomEl.checked && vistaPrima) { animCam(vistaPrima.pos, vistaPrima.tgt, vistaPrima.zoom); vistaPrima = null; } salvaStato(); };
 scaleEl.onchange = e => {
   const to = e.target.checked ? 1 : 0, t = now();
   colA.forEach((a, c) => { a.from = colT(c, t); a.to = to; a.t0 = t + c * 35; a.dur = 1100; });
@@ -433,7 +435,7 @@ function salvaStato() {
   if (st.esteso || st.sanremo) { lay = layout(extEl.checked); colX.forEach((a, c) => { a.xf = a.xt = lay.xs[c]; a.vf = a.vt = lay.vs[c]; }); }
   if (st.ordine) { sortEl.value = st.ordine; rank = ordine(st.ordine); rowA.forEach((a, ai) => { a.from = a.to = rank[ai]; }); }
   sortLbl.forEach(x => x.classList.toggle("on", Number(x.dataset.v) === Number(sortEl.value)));
-  if (st.zoom === false) zoomEl.checked = false;
+  if (st.zoom === false && zoomEl.tagName) zoomEl.checked = false;
   (st.spenti || []).forEach(k => { const pi = PIATTAFORME.findIndex(p => p.k === k); if (pi >= 0) { meshes[pi].visible = false; document.querySelector(`.bz-chip[data-p="${pi}"]`).classList.add("off"); } });
   const fi = artisti.findIndex(a => a.id === st.artista);
   if (fi >= 0) { focus = fi; lineaDirty = true; }
