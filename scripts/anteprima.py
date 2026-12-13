@@ -25,5 +25,6 @@ for f in list(out.glob("*.html")):
     h = f.read_text().replace("artista.html?id=", "artista.html#").replace('href="./"', 'href="index.html"')
     h = h.replace('<script src="assets/app.js"></script>', '<script src="assets/data.js"></script>\n<script src="assets/app.js"></script>', 1)
     h = h.replace('new URLSearchParams(location.search).get("id")', '(new URLSearchParams(location.search).get("id") || location.hash.slice(1))')
+    h = re.sub(r"(</title>)", r'\1\n<meta name="claude:search" content="Anteprima della dashboard Radar FantaSanremo 2027: schede Radar (follower Instagram e post), Buzz 3D, Quote dei bookmaker e Artisti, più la pagina di ogni artista. Tema scuro con accento ambra.">', h, count=1)
     f.write_text(h)
 print("anteprima in", out)
