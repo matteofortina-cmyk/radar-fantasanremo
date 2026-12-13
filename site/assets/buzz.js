@@ -21,8 +21,12 @@ const CALENDARIO = [
 ];
 const EXTRA = [];                                     // es. { d: "2027-01-20", nome: "Testi" }
 const FESTIVAL = { da: "2027-02-16", a: "2027-02-20" };
+/* Asse X corto (predefinito): tutte le rilevazioni già fatte, poche date intermedie e il tratto finale.
+   Con "Estendi asse X" compaiono tutte le date del calendario. */
+const CORTO_INTERMEDIE = ["2026-12-26", "2027-01-09", "2027-01-23", "2027-02-01"];
+const CORTO_DAL = "2027-02-09";
 
-const DX = 1.0, DZ = 1.0;          // passo della griglia
+const DX = 1.0, DZ = 1.5;          // passo della griglia (colonne, righe)
 const W = 0.2, GAP = 0.13;         // larghezza candela e distanza dal centro del nodo
 const H_MAX = 4, H_MIN = 0.1;    // altezza massima e minima (scala log)
 const OFF = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, z]) => [x * GAP, z * GAP]);
@@ -48,6 +52,8 @@ const NA = artisti.length;
 // serie[p][a] = [[data, valore], ...]
 const serie = PIATTAFORME.map(p => artisti.map(a =>
   (p.k === "instagram" ? R.series(a, fol) : R.socialSeries(soc, p.k, a.id)).slice().sort((x, y) => x[0] < y[0] ? -1 : 1)));
+// YouTube e TikTok si leggono dal 13/12: nel grafico il 12/12 prende il valore del 13 (evita il salto da zero)
+serie.forEach(ps => ps.forEach(s => { if (s.length && s[0][0] === "2026-12-13") s.unshift(["2026-12-12", s[0][1]]); }));
 if (demo) simula();
 
 let ultimo = "0000";
@@ -112,7 +118,7 @@ const scene = new T.Scene();
 const FR = 22;
 const camera = new T.OrthographicCamera(-FR, FR, FR, -FR, -500, 500);
 const CX = (NC - 1) * DX / 2, CZ = (NA - 1) * DZ / 2;
-const target0 = new T.Vector3(CX - 1.5, 1.4, CZ + 1);
+const target0 = new T.Vector3(0, 1.4, CZ + 1);
 const camDir = new T.Vector3(-0.42, 0.72, 1).normalize();
 camera.position.copy(target0).addScaledVector(camDir, 80);
 camera.zoom = 1;
@@ -129,41 +135,63 @@ const bloom = new UnrealBloomPass(new T.Vector2(256, 256), 0.3, 0.45, 0.6);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
-/* pavimento: griglia sottile */
-{
-  const pts = [];
-  const x0 = -0.5 * DX, x1 = (NC - 0.5) * DX, z0 = -0.5 * DZ, z1 = (NA - 0.5) * DZ;
-  for (let a = 0; a <= NA; a++) pts.push(x0, 0, z0 + a * DZ, x1, 0, z0 + a * DZ);
-  for (let c = 0; c <= NC; c++) pts.push(x0 + c * DX, 0, z0, x0 + c * DX, 0, z1);
-  const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(pts, 3));
-  scene.add(new T.LineSegments(g, new T.LineBasicMaterial({ color: 0x15232b, transparent: true, opacity: 0.9 })));
-  // bordo più marcato
-  const b = new T.BufferGeometry().setFromPoints([[x0, z0], [x1, z0], [x1, z1], [x0, z1], [x0, z0]].map(([x, z]) => new T.Vector3(x, 0, z)));
-  scene.add(new T.Line(b, new T.LineBasicMaterial({ color: 0x24404d })));
-  // fascia del Festival
-  const fc = date.map((d, i) => d >= FESTIVAL.da && d <= FESTIVAL.a ? i : -1).filter(i => i >= 0);
-  if (fc.length) {
-    const xa = (fc[0] - 0.5) * DX, xb = (fc[fc.length - 1] + 0.5) * DX;
-    const plane = new T.Mesh(new T.PlaneGeometry(xb - xa, z1 - z0), new T.MeshBasicMaterial({ color: 0xe8b04a, transparent: true, opacity: 0.035, depthWrite: false }));
-    plane.rotation.x = -Math.PI / 2; plane.position.set((xa + xb) / 2, 0.001, (z0 + z1) / 2);
-    scene.add(plane);
-    const e = new T.BufferGeometry().setFromPoints([[xa, z0], [xa, z1], [xb, z1], [xb, z0]].map(([x, z]) => new T.Vector3(x, 0.002, z)));
-    scene.add(new T.LineLoop(e, new T.LineBasicMaterial({ color: 0x8a6a2c })));
-    const el = document.createElement("div"); el.className = "bz-zone"; el.textContent = "Festival";
-    const o = new CSS2DObject(el); o.position.set((xa + xb) / 2, 0, z0 - 0.9); scene.add(o);
+/* ---------- asse X: corto / esteso ---------- */
+const visCorto = c => !futura(c) || CORTO_INTERMEDIE.includes(date[c]) || date[c] >= CORTO_DAL;
+function layout(ext) {
+  let k = 0; const xs = [], vs = [];
+  for (let c = 0; c < NC; c++) {
+    const v = ext || visCorto(c);
+    xs[c] = v ? k * DX : (k - 0.5) * DX; vs[c] = v ? 1 : 0; if (v) k++;
   }
-  // nodi futuri: puntini
+  return { xs, vs, n: k };
+}
+let lay = layout(false);
+const colX = date.map((_, c) => ({ xf: lay.xs[c], xt: lay.xs[c], vf: lay.vs[c], vt: lay.vs[c], t0: 0, dur: 1 }));
+function colXT(c, t) {
+  const a = colX[c], k = ease(clamp01((t - a.t0) / a.dur));
+  return { x: a.xf + (a.xt - a.xf) * k, v: a.vf + (a.vt - a.vf) * k };
+}
+
+/* pavimento: griglia sottile, ricostruita quando l'asse X cambia */
+const z0 = -0.5 * DZ, z1 = (NA - 0.5) * DZ;
+const gridL = new T.LineSegments(new T.BufferGeometry(), new T.LineBasicMaterial({ color: 0x15232b, transparent: true, opacity: 0.9 }));
+const borderL = new T.LineLoop(new T.BufferGeometry(), new T.LineBasicMaterial({ color: 0x24404d }));
+const ghost = new T.Points(new T.BufferGeometry(), new T.PointsMaterial({ color: 0x2c4350, size: 2, sizeAttenuation: false }));
+const fcols = date.map((d, i) => d >= FESTIVAL.da && d <= FESTIVAL.a ? i : -1).filter(i => i >= 0);
+const festP = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ color: 0xe8b04a, transparent: true, opacity: 0.035, depthWrite: false }));
+festP.rotation.x = -Math.PI / 2;
+const festL = new T.LineLoop(new T.BufferGeometry(), new T.LineBasicMaterial({ color: 0x8a6a2c }));
+const festEl = document.createElement("div"); festEl.className = "bz-zone"; festEl.textContent = "Festival";
+const festO = new CSS2DObject(festEl);
+scene.add(gridL, borderL, ghost);
+if (fcols.length) scene.add(festP, festL, festO);
+const setPts = (obj, pts) => { obj.geometry.dispose(); obj.geometry = new T.BufferGeometry(); obj.geometry.setAttribute("position", new T.Float32BufferAttribute(pts, 3)); };
+function pavimento(t) {
+  const cs = date.map((_, c) => colXT(c, t));
+  const x0 = -0.5 * DX;
+  let x1 = x0; cs.forEach(({ x, v }) => { if (v > 0.001) x1 = Math.max(x1, x + 0.5 * DX * v); });
+  const g = [];
+  for (let a = 0; a <= NA; a++) g.push(x0, 0, z0 + a * DZ, x1, 0, z0 + a * DZ);
+  cs.forEach(({ x, v }) => { if (v > 0.5) g.push(x - 0.5 * DX * v, 0, z0, x - 0.5 * DX * v, 0, z1); });
+  setPts(gridL, g);
+  setPts(borderL, [x0, 0, z0, x1, 0, z0, x1, 0, z1, x0, 0, z1]);
   const fp = [];
-  for (let c = 0; c < NC; c++) if (futura(c)) for (let a = 0; a < NA; a++) fp.push(c * DX, 0.01, a * DZ);
-  if (fp.length) {
-    const g2 = new T.BufferGeometry(); g2.setAttribute("position", new T.Float32BufferAttribute(fp, 3));
-    scene.add(new T.Points(g2, new T.PointsMaterial({ color: 0x2c4350, size: 2, sizeAttenuation: false })));
+  cs.forEach(({ x, v }, c) => { if (futura(c) && v > 0.3) for (let a = 0; a < NA; a++) fp.push(x, 0.01, a * DZ); });
+  setPts(ghost, fp);
+  if (fcols.length) {
+    const A = cs[fcols[0]], B = cs[fcols[fcols.length - 1]];
+    const xa = A.x - 0.5 * DX * A.v, xb = B.x + 0.5 * DX * B.v;
+    festP.scale.set(Math.max(xb - xa, 0.001), z1 - z0, 1); festP.position.set((xa + xb) / 2, 0.001, (z0 + z1) / 2);
+    setPts(festL, [xa, 0.002, z0, xa, 0.002, z1, xb, 0.002, z1, xb, 0.002, z0]);
+    festO.position.set((xa + xb) / 2, 0, z0 - 0.9);
   }
+  dateLbl.forEach((o, c) => { o.position.x = cs[c].x; o.element.style.opacity = cs[c].v < 0.05 ? 0 : cs[c].v; });
+  oggi.position.x = cs[lastCol].x;
 }
 
 /* linea "oggi" sotto l'ultima rilevazione, pulsante */
 const oggi = new T.Mesh(new T.PlaneGeometry(0.9 * DX, NA * DZ), new T.MeshBasicMaterial({ color: 0x5fc8e0, transparent: true, opacity: 0.08, depthWrite: false, blending: T.AdditiveBlending }));
-oggi.rotation.x = -Math.PI / 2; oggi.position.set(lastCol * DX, 0.003, CZ);
+oggi.rotation.x = -Math.PI / 2; oggi.position.set(0, 0.003, CZ);
 scene.add(oggi);
 
 /* candele */
@@ -191,7 +219,7 @@ const artistLbl = artisti.map((a, ai) => {
   const o = new CSS2DObject(el); o.center.set(1, 0.5); scene.add(o);
   return o;
 });
-date.forEach((d, c) => {
+const dateLbl = date.map((d, c) => {
   const el = document.createElement("div");
   el.className = "bz-date" + (c === lastCol ? " now" : futura(c) ? " future" : "") + (d >= FESTIVAL.da && d <= FESTIVAL.a ? " fest" : "");
   const ex = EXTRA.find(e => e.d === d);
@@ -199,6 +227,7 @@ date.forEach((d, c) => {
   el.appendChild(sp);
   const o = new CSS2DObject(el); o.position.set(c * DX, 0, (NA - 0.5) * DZ + 0.6); o.center.set(0.5, 0);
   scene.add(o);
+  return o;
 });
 
 /* ---------- stato e animazioni ---------- */
@@ -222,23 +251,22 @@ function aggiorna() {
   for (let ai = 0; ai < NA; ai++) {
     const { z, lift } = rowZ(ai, t);
     artistLbl[ai].position.set(-0.75 * DX, lift, z);
-    const g = ease(grow(ai, 0));
     for (let c = 0; c < NC; c++) {
-      const gc = ease(grow(ai, c)), st = colT(c, t);
+      const gc = ease(grow(ai, c)), st = colT(c, t), { x: cx, v: cv } = colXT(c, t);
       for (let pi = 0; pi < 4; pi++) {
         const v = valore[pi][ai][c], i = ai * NC + c;
-        if (v == null || v <= 0) { S.set(0, 0, 0); P.set(0, -10, 0); }
+        if (v == null || v <= 0 || cv < 0.001) { S.set(0, 0, 0); P.set(0, -10, 0); }
         else {
-          const h = (hLog(pi, v) * (1 - st) + hLin(pi, v) * st) * gc;
-          S.set(W, Math.max(h, 0.0001), W);
-          P.set(c * DX + OFF[pi][0], lift, z + OFF[pi][1]);
+          const h = (hLog(pi, v) * (1 - st) + hLin(pi, v) * st) * gc * cv;
+          S.set(W * cv, Math.max(h, 0.0001), W * cv);
+          P.set(cx + OFF[pi][0] * cv, lift, z + OFF[pi][1]);
         }
         M.compose(P, Q, S); meshes[pi].setMatrixAt(i, M);
       }
     }
-    void g;
   }
   meshes.forEach(m => { m.instanceMatrix.needsUpdate = true; });
+  pavimento(t);
 }
 function coloriFocus() {
   const tmp = new T.Color();
@@ -264,6 +292,20 @@ document.getElementById("scale").onchange = e => {
   const to = e.target.checked ? 1 : 0, t = now();
   colA.forEach((a, c) => { a.from = colT(c, t); a.to = to; a.t0 = t + c * 35; a.dur = 1100; });
   busyUntil = Math.max(busyUntil, t + NC * 35 + 1200);
+  sottotitolo();
+};
+
+/* asse X esteso / corto: le colonne scorrono e si aprono */
+let half0 = 0, halfT = 0, ht0 = -1e9, tgF = 0, tgT = 0;
+const halfFor = n => Math.max(n * 0.66 + 4, 16);
+const targetX = n => (n - 1) * DX / 2 - 1.5;
+function halfCur(t) { const k = ease(clamp01((t - ht0) / 1300)); return half0 + (halfT - half0) * k; }
+document.getElementById("ext").onchange = e => {
+  const t = now(); lay = layout(e.target.checked);
+  colX.forEach((a, c) => { const cur = colXT(c, t); a.xf = cur.x; a.vf = cur.v; a.xt = lay.xs[c]; a.vt = lay.vs[c]; a.t0 = t; a.dur = 1300; });
+  half0 = halfCur(t); halfT = halfFor(lay.n); ht0 = t;
+  tgF = controls.target.x; tgT = targetX(lay.n);
+  busyUntil = Math.max(busyUntil, t + 1400);
   sottotitolo();
 };
 
@@ -295,7 +337,7 @@ document.querySelectorAll(".bz-chip").forEach(b => b.onclick = () => {
 function sottotitolo() {
   const reale = document.getElementById("scale").checked;
   document.getElementById("sub").textContent =
-    `${NA} artisti · ${lastCol + 1} rilevazioni su ${NC} fino al Festival · ultimo dato ${dayLabel(ultimo)} · ` +
+    `${NA} artisti · ${lastCol + 1} rilevazioni · asse ${document.getElementById("ext").checked ? `esteso, tutte le ${NC} date` : "corto, alcune date intermedie"} fino al Festival · ultimo dato ${dayLabel(ultimo)} · ` +
     (reale ? "scala reale: altezza proporzionale al valore" : "scala logaritmica: più compatta, le differenze grandi si leggono meglio") +
     " · ogni piattaforma ha la sua scala · * esordiente";
 }
@@ -348,19 +390,27 @@ function pick() {
 }
 
 /* ---------- vista ---------- */
-function ridimensiona() {
-  const w = stage.clientWidth, h = stage.clientHeight, asp = w / h;
-  const half = Math.max(NC * 0.66, (NA * 1.25) * asp / 2);
+function inquadra(half) {
+  const asp = stage.clientWidth / stage.clientHeight;
+  half = Math.max(half, NA * DZ * 0.5 * asp);
   camera.left = -half; camera.right = half; camera.top = half / asp; camera.bottom = -half / asp;
   camera.updateProjectionMatrix();
+}
+function ridimensiona() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  inquadra(halfCur(now()));
   renderer.setSize(w, h); composer.setSize(w, h); labelR.setSize(w, h);
   bloom.resolution.set(w / 2, h / 2);
 }
+half0 = halfT = halfFor(lay.n);
+target0.x = targetX(lay.n);
+camera.position.copy(target0).addScaledVector(camDir, 80); controls.target.copy(target0); controls.update();
 addEventListener("resize", ridimensiona);
 ridimensiona();
 controls.saveState();
 document.getElementById("reset").onclick = () => {
   const p0 = camera.position.clone(), t0 = controls.target.clone(), z0 = camera.zoom, ts = now();
+  target0.x = targetX(lay.n);
   const p1 = target0.clone().addScaledVector(camDir, 80);
   const step = () => {
     const k = ease(clamp01((now() - ts) / 900));
@@ -375,6 +425,11 @@ document.getElementById("reset").onclick = () => {
 let bounds = false;
 function loop() {
   const t = now();
+  if (t < ht0 + 1350) {
+    inquadra(halfCur(t));
+    const k = ease(clamp01((t - ht0) / 1300)), dx = tgF + (tgT - tgF) * k - controls.target.x;
+    controls.target.x += dx; camera.position.x += dx;
+  }
   if (t < busyUntil) { aggiorna(); bounds = false; }
   else if (!bounds) { aggiorna(); meshes.forEach(m => { m.computeBoundingSphere(); m.computeBoundingBox?.(); }); bounds = true; }
   oggi.material.opacity = 0.06 + 0.05 * (0.5 + 0.5 * Math.sin(t / 700));
