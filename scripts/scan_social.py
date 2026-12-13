@@ -32,7 +32,7 @@ DATA = ROOT / "site" / "data"
 ROME = ZoneInfo("Europe/Rome")
 RX_EXACT = re.compile(r"(\d{1,3}(?:\.\d{3})+|\d{1,3})\s+ascoltatori mensili")
 RX_ROUND = re.compile(r"([\d.,]+)\s*(Mln|mila|k|K|M)?\s+ascoltatori mensili")
-PAUSA = 3  # secondi tra una pagina e l'altra
+PAUSA = 3  # secondi di pausa tra una pagina Spotify e la successiva
 
 
 def load(path: Path, default):
