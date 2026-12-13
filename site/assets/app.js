@@ -142,34 +142,37 @@ R.socialRow = ({ tipo, url, etichetta, valore, delta, pct }) => {
     ${num}<span class="soc-go">↗</span></a>`;
 };
 
-/* Quote vincente (data/quote.json, caricato a mano).
-   Media = media delle quote dei bookmaker; posizione = classifica per quota media (più bassa = più favorito). */
+/* Quote vincente (data/quote.json, letto dai siti dei bookmaker e caricato a giri).
+   I bookmaker compaiono solo con la sigla. La rilevazione "riferimento" non si mostra:
+   serve solo per le frecce (verde giù = quota scesa = più probabile, rossa su = meno probabile).
+   Media = media delle quote; posizione = classifica per quota media (più bassa = più favorito). */
 R.quoteMedia = q => { const v = Object.values(q || {}).filter(x => x > 0); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
 R.quota = v => v == null ? "–" : Number(v).toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+R.freccia = (ora, rif, giorno) => {
+  if (ora == null || rif == null || Math.abs(ora - rif) < 0.005) return "";
+  const giu = ora < rif;
+  return `<span class="trend ${giu ? "t-down" : "t-up"}" title="${giu ? "Quota scesa" : "Quota salita"} rispetto al ${R.day(giorno)} (${R.quota(rif)}): ${giu ? "più" : "meno"} probabile">${giu ? "↓" : "↑"}</span>`;
+};
 R.quotePanel = (quo, id) => {
   const ril = quo?.rilevazioni || [];
-  const last = ril[ril.length - 1], first = ril[0];
+  const last = ril[ril.length - 1];
+  const rif = ril.find(r => r.data === quo.riferimento) || ril[0];
   const q = last?.quote?.[id];
   if (!q) return `<div class="odds"><div class="label">Quote vincente</div><div class="empty" style="padding:14px 0">Quote non ancora disponibili.</div></div>`;
-  const media = R.quoteMedia(q);
+  const q0 = rif !== last ? rif.quote?.[id] || {} : {};
+  const media = R.quoteMedia(q), media0 = rif !== last ? R.quoteMedia(q0) : null;
   const medie = Object.values(last.quote).map(R.quoteMedia).filter(x => x != null);
   const pos = medie.filter(x => x < media - 1e-9).length + 1;
   const pari = medie.filter(x => Math.abs(x - media) < 1e-9).length > 1;
   const vals = Object.values(q), best = Math.min(...vals) === Math.max(...vals) ? null : Math.max(...vals);
-  const m0 = first !== last ? R.quoteMedia(first.quote?.[id]) : null;
-  const trend = m0 == null ? "" : (() => {
-    const d = media - m0; if (Math.abs(d) < 0.005) return `<span class="flat">stabile dal ${R.day(first.data)}</span>`;
-    return `<span class="${d < 0 ? "up" : "down"}">${d < 0 ? "▼" : "▲"} da ${R.quota(m0)} il ${R.day(first.data)}</span>`;
-  })();
-  const rows = (quo.bookmaker || []).filter(b => q[b.id] != null).map(b =>
-    `<div class="odd${q[b.id] === best ? " best" : ""}"><span>${R.esc(b.nome)}</span><b>${R.quota(q[b.id])}</b></div>`).join("");
+  const rows = (quo.bookmaker || []).filter(b => q[b] != null).map(b =>
+    `<div class="odd${q[b] === best ? " best" : ""}"><span>${R.esc(b)}</span><b>${R.quota(q[b])}${R.freccia(q[b], q0[b], rif.data) || `<span class="trend"></span>`}</b></div>`).join("");
   return `<div class="odds">
     <div class="odds-top">
-      <div><div class="label">Quota media vincente</div><div class="num-big">${R.quota(media)}</div></div>
+      <div><div class="label">Quota media vincente</div><div class="num-big">${R.quota(media)}${R.freccia(media, media0, rif.data)}</div><div class="sub">probabilità implicita ${(100 / media).toLocaleString("it-IT", { maximumFractionDigits: 1 })}%</div></div>
       <div class="odds-pos"><div class="label">Favorito</div><div class="num-big">${pos}°${pari ? `<small>a pari</small>` : ""}</div><div class="sub">su ${medie.length}</div></div>
     </div>
-    ${trend ? `<div class="sub odds-trend">${trend}</div>` : ""}
     <div class="odds-list">${rows}</div>
-    <div class="odds-src">Rilevazione del ${R.day(last.data)}${last.ora ? `, ore ${R.esc(last.ora)}` : ""} · fonte <a href="${R.esc(last.url)}" target="_blank" rel="noopener">${R.esc(last.fonte)}</a> · in ambra la quota più alta</div>
+    <div class="odds-src">Quote del ${R.day(last.data)}${last.ora ? `, ore ${R.esc(last.ora)}` : ""}${rif !== last ? ` · frecce rispetto al ${R.day(rif.data)}` : ""} · in ambra la quota più alta</div>
   </div>`;
 };

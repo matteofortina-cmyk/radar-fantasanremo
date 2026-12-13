@@ -102,7 +102,6 @@ a.tag:hover { color: var(--ink); }
 .odds-pos { text-align: right; }
 .odds-pos .num-big { color: var(--ink); }
 .odds-pos small { font-size: 12px; color: var(--mute); font-family: Inter, sans-serif; font-weight: 400; margin-left: 4px; }
-.odds-trend { margin-top: 4px; }
 .odds-list { display: grid; gap: 6px; margin-top: 16px; }
 .odd { display: flex; justify-content: space-between; padding: 8px 12px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); font-size: 14px; }
 .odd span { color: var(--mute); }
@@ -111,6 +110,9 @@ a.tag:hover { color: var(--ink); }
 .odd.best b { color: var(--acc); }
 .odds-src { color: var(--faint); font-size: 12px; margin-top: 12px; }
 .odds-src a { color: var(--mute); }
+.trend { display: inline-block; width: 14px; margin-left: 6px; font-weight: 700; font-family: Inter, sans-serif; font-size: .95em; }
+.odds-top .trend { font-size: 22px; width: auto; }
+.odds .t-down { color: var(--up); } .odds .t-up { color: var(--down); }
 .ig-stats { margin: 0 0 10px; padding: 0 2px; }
 
 footer { color: var(--faint); font-size: 12px; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px; }
