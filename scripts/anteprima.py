@@ -37,5 +37,7 @@ for f in list(out.glob("*.html")):
     h = h.replace('<script src="assets/app.js"></script>', '<script src="assets/data.js"></script>\n<script src="assets/app.js"></script>', 1)
     h = h.replace('new URLSearchParams(location.search).get("id")', '(new URLSearchParams(location.search).get("id") || location.hash.slice(1))')
     h = re.sub(r"(</title>)", r'\1\n<meta name="claude:search" content="Anteprima della dashboard Radar FantaSanremo 2027: schede Radar (follower Instagram e post), Buzz 3D, Quote dei bookmaker e Artisti, più la pagina di ogni artista. Tema scuro con accento ambra.">', h, count=1)
+    if f.name == "index.html":  # solo anteprima: scorciatoia all'admin, che nel sito vero non è linkata
+        h = h.replace("</body>", '<a href="admin-storie.html" style="position:fixed;right:14px;bottom:14px;background:#e8b04a;color:#111;padding:8px 14px;border-radius:99px;font:600 13px Inter,sans-serif;text-decoration:none;z-index:40">Admin storie (solo anteprima) →</a>\n</body>', 1)
     f.write_text(h)
 print("anteprima in", out)
