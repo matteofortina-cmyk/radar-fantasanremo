@@ -84,7 +84,11 @@
   async function salva(modifica, nuove, via, messaggio, avanzamento) {
     if (DEMO) {
       nuove.forEach(n => demoFiles[n.file] = "data:image/jpeg;base64," + n.b64);
-      modifica(sto); return sto;
+      modifica(sto);
+      // anteprima: le immagini restano incorporate e il risultato vale anche per le altre pagine (finché la scheda è aperta)
+      sto.fili.forEach(f => f.immagini.forEach(im => { if (demoFiles[im.file]) im.file = demoFiles[im.file]; }));
+      try { sessionStorage.setItem("radar-storie-demo", JSON.stringify(sto)); } catch { }
+      return sto;
     }
     const blobs = [];
     for (const [k, n] of nuove.entries()) {

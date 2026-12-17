@@ -29,7 +29,7 @@ if ex.exists():
 
 app = out / "assets" / "app.js"
 s = app.read_text()
-s = re.sub(r"R\.load = async \(\) => \{.*?\n\};\n", "R.load = async () => window.RADAR_DATA; // anteprima: dati incorporati\n", s, count=1, flags=re.S)
+s = re.sub(r"R\.load = async \(\) => \{.*?\n\};\n", "R.load = async () => { const d = window.RADAR_DATA; try { const s = sessionStorage.getItem(\"radar-storie-demo\"); if (s) d.sto = JSON.parse(s); } catch {} return d; }; // anteprima: dati incorporati + storie provate nell\'admin\n", s, count=1, flags=re.S)
 app.write_text(s.replace("artista.html?id=", "artista.html#").replace('href="./"', 'href="index.html"'))
 
 for f in list(out.glob("*.html")):
