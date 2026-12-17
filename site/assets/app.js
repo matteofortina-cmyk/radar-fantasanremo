@@ -260,7 +260,7 @@ R.socialRecap = (cr, id, n) => {
 };
 
 /* ---- Quote (data/quote.json, letto dai siti dei bookmaker a giri) ----
-   I bookmaker compaiono solo con la sigla. La rilevazione "riferimento" non si mostra:
+   I bookmaker compaiono solo con la sigla. "riferimento" in quote.json: data fissa oppure "precedente". La rilevazione di riferimento non si mostra:
    serve solo per le frecce (verde giù = quota scesa = più probabile, rossa su = meno probabile).
    Media = media delle quote; posizione = classifica per quota media (più bassa = più probabile). */
 R.quoteMedia = q => { const v = Object.values(q || {}).filter(x => x > 0); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
@@ -273,7 +273,8 @@ R.freccia = (ora, rif, giorno) => {
 R.qRil = quo => {
   const ril = quo?.rilevazioni || [];
   const last = ril[ril.length - 1];
-  const rif = ril.find(r => r.data === quo.riferimento) || ril[0];
+  // riferimento per le frecce: una data fissa (es. "2026-12-13") oppure "precedente" = il giro prima dell'ultimo
+  const rif = quo?.riferimento === "precedente" ? ril[ril.length - 2] : ril.find(r => r.data === quo.riferimento) || ril[0];
   return { last, rif: rif !== last ? rif : null };
 };
 R.qInfo = (quo, mercato, id) => {
