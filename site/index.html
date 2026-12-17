@@ -48,6 +48,7 @@
       <h2>Buzz FantaSanremo</h2>
       <div class="tabs" id="tabs">
         <button data-t="artisti" class="on">Post degli artisti</button>
+        <button data-t="storie">Storie</button>
         <button data-t="ufficiale">Citazioni da @fantasanremo</button>
       </div>
     </div>
@@ -61,7 +62,7 @@
 <script>
 (async () => {
   document.getElementById("nav").outerHTML = R.nav("index.html");
-  const { cfg, post, cit, fol, meta } = await R.load();
+  const { cfg, post, cit, fol, meta, sto } = await R.load();
   if (!cfg) { document.querySelector(".wrap").innerHTML = "<p>Dati non disponibili.</p>"; return; }
   const artists = cfg.artisti;
   const byId = Object.fromEntries(artists.map(a => [a.id, a]));
@@ -113,6 +114,8 @@
   const feeds = {
     artisti: () => live.length ? live.slice(0, 40).map(p => R.postItem(p, byId)).join("")
       : `<div class="empty">Nessun artista ha ancora citato il FantaSanremo nelle didascalie dei post. Promesse e menzioni arrivano di solito nelle settimane prima del Festival: il radar controlla ogni 3 ore.</div>`,
+    storie: () => { const f = R.fili(sto); return f.length ? f.slice(0, 40).map(x => R.filoItem(x, byId)).join("")
+      : `<div class="empty">Nessuna storia ancora. Le storie Instagram in cui gli artisti parlano del FantaSanremo vengono raccolte a mano e compaiono qui.</div>`; },
     ufficiale: () => cit.length ? cit.slice(0, 40).map(p => R.postItem(p, byId, { official: true })).join("")
       : `<div class="empty">Nessuna citazione degli artisti in gara dall'account ufficiale.</div>`,
   };
@@ -122,6 +125,7 @@
     feedEl.innerHTML = feeds[b.dataset.t]();
   });
   feedEl.innerHTML = feeds.artisti();
+  R.visore(sto);
   document.getElementById("foot").innerHTML = R.footer(meta);
 })();
 </script>

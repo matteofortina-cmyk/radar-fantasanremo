@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin storie · Radar FantaSanremo 2027</title>
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  .wrap { max-width: 980px; }
+  .adm .panel { padding: 18px 20px; }
+  .adm label { display: block; font-size: 11px; color: var(--mute); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 5px; }
+  .adm input[type=text], .adm input[type=date], .adm input[type=password], .adm select, .adm textarea {
+    width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; color: var(--ink); font: inherit; font-size: 15px; padding: 9px 12px; }
+  .adm textarea { min-height: 64px; resize: vertical; }
+  .adm input:focus, .adm select:focus, .adm textarea:focus { outline: none; border-color: rgba(232,176,74,.6); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .field { margin-bottom: 14px; }
+  .btn { background: var(--acc); color: #111; border: 0; border-radius: 99px; font: inherit; font-weight: 600; font-size: 15px; padding: 10px 22px; cursor: pointer; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn.ghost { text-decoration: none; background: none; color: var(--mute); border: 1px solid var(--line); font-size: 13px; padding: 6px 14px; }
+  .btn.ghost:hover { color: var(--ink); }
+  .btn.danger { background: none; color: var(--down); border: 1px solid rgba(239,107,94,.4); font-size: 13px; padding: 6px 14px; }
+  .drop { border: 1.5px dashed #3a3a3a; border-radius: var(--radius); padding: 22px; text-align: center; color: var(--mute); cursor: pointer; }
+  .drop.over { border-color: var(--acc); color: var(--ink); }
+  .drop b { color: var(--acc); }
+  .picks { display: flex; gap: 12px; overflow-x: auto; padding: 12px 0 4px; }
+  .pick { flex: 0 0 168px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+  .pick img { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 6px; display: block; background: #0c0c0c; }
+  .pick .n { font-size: 12px; color: var(--acc); font-weight: 600; margin: 6px 0 4px; display: flex; justify-content: space-between; }
+  .pick .n button { background: none; border: 0; color: var(--mute); cursor: pointer; font-size: 15px; padding: 0 3px; }
+  .pick .n button:hover { color: var(--ink); }
+  .pick input { font-size: 13px !important; padding: 6px 8px !important; margin-top: 4px; }
+  .status { margin-top: 12px; font-size: 14px; color: var(--mute); min-height: 21px; }
+  .status.ok { color: var(--up); } .status.err { color: var(--down); }
+  .bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .demo { background: rgba(232,176,74,.12); border: 1px solid rgba(232,176,74,.35); color: var(--acc); border-radius: 10px; padding: 8px 12px; font-size: 13px; margin-bottom: 18px; }
+  .help { font-size: 14px; color: #cfccc5; }
+  .help ol { padding-left: 20px; margin: 8px 0 14px; } .help li { margin-bottom: 4px; }
+  .help code { background: var(--panel-2); padding: 1px 6px; border-radius: 5px; }
+  .ed .grid2 { margin: 10px 0; }
+  .ed-imgs { display: flex; gap: 10px; overflow-x: auto; padding: 6px 0; }
+  .ed-imgs .pick { flex-basis: 150px; }
+  .filo-act { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap adm" id="app"><p class="sub">Caricamento…</p></div>
+<script src="assets/app.js"></script>
+<script>
+(async () => {
+  const REPO = "matteofortina-cmyk/radar-fantasanremo";
+  const qs = new URLSearchParams(location.search);
+  const BRANCH = qs.get("branch") || "main";
+  const DEMO = !!window.RADAR_DATA || qs.has("demo") || location.hash === "#demo";
+  const KEY = "radar-storie-token";
+  const app = document.getElementById("app");
+  const oggi = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
+  const giornoDi = ms => new Date(ms).toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
+  const rnd = n => Math.random().toString(36).slice(2, 2 + n);
+
+  const { cfg, sto: stoIniziale } = await R.load();
+  if (!cfg) { app.innerHTML = "<p>Configurazione non disponibile.</p>"; return; }
+  const artisti = cfg.artisti.slice().sort((x, y) => x.nome.localeCompare(y.nome, "it"));
+  const byId = Object.fromEntries(cfg.artisti.map(a => [a.id, a]));
+  let sto = stoIniziale?.fili ? stoIniziale : { fili: [] };
+
+  /* ---------- GitHub: un solo commit per ogni salvataggio, con [skip netlify] ---------- */
+  const tok = () => localStorage.getItem(KEY);
+  const api = async (path, opt = {}) => {
+    const r = await fetch(`https://api.github.com/repos/${REPO}${path}`, { ...opt, cache: "no-store",
+      headers: { Authorization: `Bearer ${tok()}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opt.body ? { "Content-Type": "application/json" } : {}) } });
+    if (!r.ok) { const e = new Error(`GitHub ${r.status}: ${(await r.text()).slice(0, 200)}`); e.status = r.status; throw e; }
+    return r.status === 204 ? null : r.json();
+  };
+  const b64utf8 = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), c => c.charCodeAt(0)));
+  const utf8b64 = s => { const b = new TextEncoder().encode(s); let t = ""; for (let i = 0; i < b.length; i += 0x8000) t += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(t); };
+  const JSON_PATH = "site/data/storie.json";
+  const dump = d => JSON.stringify(d, null, 1) + "\n";
+
+  /* modifica = funzione che riceve storie.json aggiornato dal repository e lo cambia;
+     nuove = [{ file, b64 }] immagini da aggiungere; via = percorsi di immagini da togliere */
+  async function salva(modifica, nuove, via, messaggio, avanzamento) {
+    if (DEMO) {
+      nuove.forEach(n => demoFiles[n.file] = "data:image/jpeg;base64," + n.b64);
+      modifica(sto); return sto;
+    }
+    const blobs = [];
+    for (const [k, n] of nuove.entries()) {
+      avanzamento(`Carico l'immagine ${k + 1} di ${nuove.length}…`);
+      const b = await api("/git/blobs", { method: "POST", body: JSON.stringify({ content: n.b64, encoding: "base64" }) });
+      blobs.push({ path: "site/data/" + n.file, mode: "100644", type: "blob", sha: b.sha });
+    }
+    for (let tentativo = 1; tentativo <= 4; tentativo++) {
+      avanzamento("Salvo nel repository…");
+      const ref = await api(`/git/ref/heads/${BRANCH}`);
+      const head = ref.object.sha;
+      const commit = await api(`/git/commits/${head}`);
+      let dati = { fili: [] };
+      try { dati = JSON.parse(b64utf8((await api(`/contents/${JSON_PATH}?ref=${head}`)).content)); } catch (e) { if (e.status !== 404) throw e; }
+      dati.fili = dati.fili || [];
+      modifica(dati);
+      const tree = await api("/git/trees", { method: "POST", body: JSON.stringify({ base_tree: commit.tree.sha, tree: [
+        ...blobs,
+        { path: JSON_PATH, mode: "100644", type: "blob", content: dump(dati) },
+        ...via.map(f => ({ path: "site/data/" + f, mode: "100644", type: "blob", sha: null })),
+      ] }) });
+      const nuovo = await api("/git/commits", { method: "POST", body: JSON.stringify({ message: messaggio + " [skip netlify]", tree: tree.sha, parents: [head] }) });
+      try {
+        await api(`/git/refs/heads/${BRANCH}`, { method: "PATCH", body: JSON.stringify({ sha: nuovo.sha, force: false }) });
+        sto = dati; return dati;
+      } catch (e) {
+        if (e.status !== 422 || tentativo === 4) throw e; // 422: nel frattempo è arrivato un altro commit (es. la scansione), riprovo
+        await new Promise(r => setTimeout(r, 1500));
+      }
+    }
+  }
+
+  /* anteprima: niente GitHub, le immagini restano in memoria */
+  const demoFiles = {};
+  const origSrc = R.storiaSrc;
+  R.storiaSrc = f => demoFiles[f] || origSrc(f);
+
+  /* ---------- immagini: ridimensionate a max 1080 px di larghezza, JPEG ---------- */
+  async function comprimi(file) {
+    const url = URL.createObjectURL(file);
+    const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url; });
+    const k = Math.min(1, 1080 / img.naturalWidth, 2400 / img.naturalHeight);
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    const g = c.getContext("2d"); g.fillStyle = "#000"; g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    const dataUrl = c.toDataURL("image/jpeg", 0.85);
+    return { dataUrl, b64: dataUrl.split(",")[1] };
+  }
+
+  /* ---------- token ---------- */
+  function schermataToken(errore) {
+    app.innerHTML = `
+      <header class="top"><div><div class="brand">Radar FantaSanremo · area riservata</div><h1>Admin storie</h1></div></header>
+      <div class="panel help">
+        <p>Per pubblicare serve una chiave GitHub che può scrivere solo in questo progetto. Si crea una volta e resta salvata in questo browser (su un altro dispositivo va incollata di nuovo).</p>
+        <ol>
+          <li>Apri <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:var(--acc)">GitHub → nuovo token fine-grained ↗</a></li>
+          <li>Nome: <code>Admin storie radar</code> · Scadenza: fine marzo 2027</li>
+          <li>Repository access: <b>Only select repositories</b> → <code>radar-fantasanremo</code></li>
+          <li>Permissions → Repository → <b>Contents: Read and write</b> (nient'altro)</li>
+          <li>Genera, copia e incolla qui sotto</li>
+        </ol>
+        <div class="field"><label>Token</label><input type="password" id="tk" placeholder="github_pat_…" autocomplete="off"></div>
+        <div class="bar"><button class="btn" id="tk-ok">Salva e continua</button>${DEMO ? `<button class="btn ghost" id="tk-demo">Salta (anteprima)</button>` : ""}</div>
+        <div class="status ${errore ? "err" : ""}" id="tk-st">${errore || ""}</div>
+      </div>`;
+    document.getElementById("tk-ok").onclick = async () => {
+      const v = document.getElementById("tk").value.trim();
+      if (!v) return;
+      localStorage.setItem(KEY, v);
+      const st = document.getElementById("tk-st"); st.className = "status"; st.textContent = "Controllo…";
+      try {
+        const r = await api("");
+        if (!r.permissions?.push) throw new Error("il token può leggere ma non scrivere: serve Contents “Read and write”.");
+        principale();
+      } catch (e) { localStorage.removeItem(KEY); schermataToken("Token non valido: " + (e.status === 401 ? "GitHub non lo riconosce." : e.status === 404 ? "non vede il repository radar-fantasanremo." : e.message)); }
+    };
+    const d = document.getElementById("tk-demo"); if (d) d.onclick = () => { localStorage.setItem(KEY, "demo"); principale(); };
+  }
+
+  /* ---------- schermata principale ---------- */
+  let scelte = [];      // immagini in attesa: { dataUrl, b64, data, didascalia }
+  let filtro = "";
+
+  function principale() {
+    app.innerHTML = `
+      <header class="top">
+        <div><div class="brand">Radar FantaSanremo · area riservata</div><h1>Admin storie</h1></div>
+        <div class="bar"><a class="btn ghost" href="index.html" target="_blank">Dashboard ↗</a>${DEMO ? "" : `<button class="btn ghost" id="esci">Scollega token</button>`}</div>
+      </header>
+      ${DEMO ? `<div class="demo">Anteprima: puoi provare tutto, ma niente viene salvato davvero (le storie spariscono ricaricando la pagina).</div>` : BRANCH !== "main" ? `<div class="demo">Stai scrivendo sul branch di prova <b>${R.esc(BRANCH)}</b>, non sulla dashboard pubblica.</div>` : ""}
+
+      <section>
+        <div class="section-head"><h2>Aggiungi storie</h2><span class="sub">screenshot da Instagram, una o più immagini</span></div>
+        <div class="panel">
+          <div class="grid2">
+            <div><label>Artista</label><select id="f-art"><option value="">Scegli…</option>${artisti.map(a => `<option value="${a.id}">${R.esc(a.nome)}</option>`).join("")}</select></div>
+            <div><label>Filo</label><select id="f-filo" disabled><option value="">Nuovo filo</option></select></div>
+          </div>
+          <div id="f-nuovo">
+            <div class="grid2">
+              <div><label>Titolo (facoltativo)</label><input type="text" id="f-tit" placeholder="es. Sondaggio: partecipo al FantaSanremo?" maxlength="120"></div>
+              <div><label>Tipo</label><select id="f-tipo">${Object.entries(R.STORIE_TIPI).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></div>
+            </div>
+            <div class="field"><label>Nota (facoltativa)</label><textarea id="f-nota" maxlength="600" placeholder="Contesto breve, se serve"></textarea></div>
+          </div>
+          <div class="drop" id="drop"><b>Scegli le immagini</b> o trascinale qui · da computer puoi anche incollare con Ctrl+V / ⌘V
+            <input type="file" id="f-file" accept="image/*" multiple hidden></div>
+          <div class="picks" id="picks"></div>
+          <div class="bar" style="margin-top:10px"><button class="btn" id="pubblica" disabled>Pubblica</button><span class="sub" id="riassunto"></span></div>
+          <div class="status" id="st"></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head"><h2>Storie inserite</h2>
+          <select id="filtro" style="width:auto;min-width:200px"><option value="">Tutti gli artisti</option>${artisti.map(a => `<option value="${a.id}">${R.esc(a.nome)}</option>`).join("")}</select></div>
+        <div class="panel feed" id="elenco" style="padding:0"></div>
+      </section>`;
+
+    const $ = id => document.getElementById(id);
+    if ($("esci")) $("esci").onclick = () => { if (confirm("Scollegare il token da questo browser?")) { localStorage.removeItem(KEY); schermataToken(); } };
+
+    const aggiornaFili = () => {
+      const a = $("f-art").value, sel = $("f-filo");
+      const fili = R.fili(sto, a);
+      sel.disabled = !a;
+      sel.innerHTML = `<option value="">Nuovo filo</option>` + fili.map(f => `<option value="${R.esc(f.id)}">Aggiungi a: ${R.esc(f.titolo || "senza titolo")} (${R.filoGiorni(f).map(R.day).join(", ")})</option>`).join("");
+      $("f-nuovo").hidden = !!sel.value;
+      controlla();
+    };
+    $("f-art").onchange = aggiornaFili;
+    $("f-filo").onchange = () => { $("f-nuovo").hidden = !!$("f-filo").value; controlla(); };
+
+    const controlla = () => {
+      $("pubblica").disabled = !$("f-art").value || !scelte.length;
+      $("riassunto").textContent = scelte.length ? `${scelte.length} ${scelte.length === 1 ? "immagine pronta" : "immagini pronte"}` : "";
+    };
+    const disegnaScelte = () => {
+      $("picks").innerHTML = scelte.map((s, i) => `
+        <div class="pick" data-i="${i}">
+          <img src="${s.dataUrl}" alt="">
+          <div class="n"><span>${i + 1}/${scelte.length}</span><span><button data-a="su" title="Sposta prima">←</button><button data-a="giu" title="Sposta dopo">→</button><button data-a="via" title="Togli">✕</button></span></div>
+          <input type="date" value="${s.data}" data-k="data">
+          <input type="text" value="${R.esc(s.didascalia)}" data-k="didascalia" placeholder="Didascalia (es. la domanda)" maxlength="80">
+        </div>`).join("");
+      controlla();
+    };
+    $("picks").onclick = e => {
+      const b = e.target.closest("button"); if (!b) return;
+      const i = +b.closest(".pick").dataset.i;
+      if (b.dataset.a === "via") scelte.splice(i, 1);
+      if (b.dataset.a === "su" && i > 0) [scelte[i - 1], scelte[i]] = [scelte[i], scelte[i - 1]];
+      if (b.dataset.a === "giu" && i < scelte.length - 1) [scelte[i + 1], scelte[i]] = [scelte[i], scelte[i + 1]];
+      disegnaScelte();
+    };
+    $("picks").oninput = e => { const k = e.target.dataset.k; if (k) scelte[+e.target.closest(".pick").dataset.i][k] = e.target.value; };
+
+    const aggiungiFile = async files => {
+      const imgs = [...files].filter(f => f.type.startsWith("image/"));
+      if (!imgs.length) return;
+      $("st").className = "status"; $("st").textContent = "Preparo le immagini…";
+      // ordine per data del file: di solito è l'ordine in cui sono stati fatti gli screenshot
+      imgs.sort((x, y) => (x.lastModified || 0) - (y.lastModified || 0));
+      for (const f of imgs) {
+        try { scelte.push({ ...(await comprimi(f)), data: f.lastModified ? giornoDi(f.lastModified) : oggi(), didascalia: "" }); }
+        catch { $("st").className = "status err"; $("st").textContent = `Non riesco a leggere ${f.name}.`; }
+      }
+      if ($("st").className === "status") $("st").textContent = "Controlla le date: di partenza è il giorno dello screenshot.";
+      disegnaScelte();
+    };
+    $("drop").onclick = () => $("f-file").click();
+    $("f-file").onchange = e => { aggiungiFile(e.target.files); e.target.value = ""; };
+    $("drop").ondragover = e => { e.preventDefault(); $("drop").classList.add("over"); };
+    $("drop").ondragleave = () => $("drop").classList.remove("over");
+    $("drop").ondrop = e => { e.preventDefault(); $("drop").classList.remove("over"); aggiungiFile(e.dataTransfer.files); };
+    document.onpaste = e => { if (e.target.closest?.("input,textarea")) return; const f = [...(e.clipboardData?.files || [])]; if (f.length) aggiungiFile(f); };
+
+    $("pubblica").onclick = async () => {
+      const artista = $("f-art").value, filoId = $("f-filo").value;
+      const st = $("st"); $("pubblica").disabled = true; st.className = "status";
+      const nuove = scelte.map(s => ({ b64: s.b64, file: `storie/${artista}/${s.data || oggi()}-${rnd(6)}.jpg`, data: s.data || oggi(), didascalia: s.didascalia.trim() }));
+      const nome = byId[artista].nome;
+      try {
+        await salva(d => {
+          const imm = nuove.map(({ file, data, didascalia }) => ({ file, data, ...(didascalia ? { didascalia } : {}) }));
+          const esiste = filoId && d.fili.find(f => f.id === filoId);
+          if (esiste) esiste.immagini.push(...imm);
+          else d.fili.push({ id: `${artista}-${nuove[0].data.replaceAll("-", "")}-${rnd(4)}`, artista,
+            titolo: $("f-tit").value.trim(), tipo: $("f-tipo").value, nota: $("f-nota").value.trim(), inserito: new Date().toISOString(), immagini: imm });
+        }, nuove, [], `Storie: ${nome} (${nuove.length})`, t => st.textContent = t);
+        scelte = []; disegnaScelte(); $("f-tit").value = ""; $("f-nota").value = "";
+        aggiornaFili(); disegnaElenco();
+        st.className = "status ok";
+        st.textContent = DEMO ? "Fatto (anteprima: non salvato davvero)." : "Pubblicato. Compare nella dashboard entro qualche minuto (GitHub aggiorna la copia pubblica ogni ~5 minuti).";
+      } catch (e) { st.className = "status err"; st.textContent = "Errore: " + e.message + (e.status === 401 ? " · Il token è scaduto o revocato: scollegalo e incollane uno nuovo." : ""); controlla(); }
+    };
+
+    /* ---------- elenco, modifica, eliminazione ---------- */
+    $("filtro").onchange = e => { filtro = e.target.value; disegnaElenco(); };
+    const disegnaElenco = () => {
+      const fili = R.fili(sto, filtro);
+      $("elenco").innerHTML = fili.length ? fili.map(f => `<div data-filo="${R.esc(f.id)}">${R.filoItem(f, byId)}
+        <div class="filo-act" style="padding:0 18px 16px"><button class="btn ghost" data-a="mod">Modifica</button><button class="btn danger" data-a="del">Elimina filo</button></div></div>`).join("")
+        : `<div class="empty">Ancora nessuna storia${filtro ? " per " + R.esc(byId[filtro].nome) : ""}.</div>`;
+    };
+    $("elenco").onclick = async e => {
+      const b = e.target.closest("button[data-a]"); if (!b) return;
+      const box = b.closest("[data-filo]"), id = box.dataset.filo, f = sto.fili.find(x => x.id === id);
+      if (!f) return;
+      if (b.dataset.a === "del") {
+        if (!confirm(`Eliminare il filo di ${byId[f.artista]?.nome} con ${f.immagini.length} immagini? Sparisce dalla dashboard.`)) return;
+        b.disabled = true; b.textContent = "Elimino…";
+        try { await salva(d => d.fili = d.fili.filter(x => x.id !== id), [], f.immagini.map(i => i.file).filter(x => !x.startsWith("http")), `Storie: elimino filo ${id}`, () => {}); disegnaElenco(); aggiornaFili(); }
+        catch (err) { alert("Errore: " + err.message); disegnaElenco(); }
+      }
+      if (b.dataset.a === "mod") {
+        box.innerHTML = `<div class="ed" style="padding:16px 18px">
+          <div class="meta"><b>${R.esc(byId[f.artista]?.nome)}</b></div>
+          <div class="grid2"><div><label>Titolo</label><input type="text" data-k="titolo" value="${R.esc(f.titolo)}" maxlength="120"></div>
+            <div><label>Tipo</label><select data-k="tipo">${Object.entries(R.STORIE_TIPI).map(([k, v]) => `<option value="${k}"${f.tipo === k ? " selected" : ""}>${v}</option>`).join("")}</select></div></div>
+          <div class="field"><label>Nota</label><textarea data-k="nota" maxlength="600">${R.esc(f.nota)}</textarea></div>
+          <div class="ed-imgs">${f.immagini.map((im, i) => `<div class="pick" data-i="${i}"><img src="${R.esc(R.storiaSrc(im.file))}" alt="">
+            <div class="n"><span>${i + 1}/${f.immagini.length}</span><label style="text-transform:none;letter-spacing:0;margin:0;font-size:12px"><input type="checkbox" data-via> togli</label></div>
+            <input type="date" data-ik="data" value="${R.esc(im.data)}"><input type="text" data-ik="didascalia" value="${R.esc(im.didascalia)}" placeholder="Didascalia" maxlength="80"></div>`).join("")}</div>
+          <div class="filo-act"><button class="btn" data-x="ok">Salva modifiche</button><button class="btn ghost" data-x="annulla">Annulla</button></div>
+          <div class="status"></div></div>`;
+        box.querySelector('[data-x="annulla"]').onclick = disegnaElenco;
+        box.querySelector('[data-x="ok"]').onclick = async ev => {
+          const v = k => box.querySelector(`[data-k="${k}"]`).value.trim();
+          const imgs = [...box.querySelectorAll(".pick")].map(p => ({ i: +p.dataset.i, via: p.querySelector("[data-via]").checked,
+            data: p.querySelector('[data-ik="data"]').value, didascalia: p.querySelector('[data-ik="didascalia"]').value.trim() }));
+          const tenute = imgs.filter(x => !x.via);
+          if (!tenute.length) { box.querySelector(".status").textContent = "Per togliere tutte le immagini usa “Elimina filo”."; return; }
+          const via = imgs.filter(x => x.via).map(x => f.immagini[x.i].file).filter(x => !x.startsWith("http"));
+          ev.target.disabled = true;
+          try {
+            await salva(d => {
+              const g = d.fili.find(x => x.id === id); if (!g) return;
+              Object.assign(g, { titolo: v("titolo"), tipo: v("tipo"), nota: v("nota") });
+              g.immagini = tenute.map(x => { const o = { ...f.immagini[x.i], data: x.data }; if (x.didascalia) o.didascalia = x.didascalia; else delete o.didascalia; return o; });
+            }, [], via, `Storie: modifico filo ${id}`, t => box.querySelector(".status").textContent = t);
+            disegnaElenco(); aggiornaFili();
+          } catch (err) { box.querySelector(".status").className = "status err"; box.querySelector(".status").textContent = "Errore: " + err.message; ev.target.disabled = false; }
+        };
+      }
+    };
+    R.visore({ get fili() { return sto.fili; } });
+    disegnaElenco();
+  }
+
+  if (DEMO || tok()) principale(); else schermataToken();
+})();
+</script>
+</body>
+</html>

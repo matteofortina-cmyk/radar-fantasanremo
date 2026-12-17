@@ -36,5 +36,6 @@ jobs:
             echo "Nessuna novità"
           else
             git commit -m "Dati radar $(date -u +'%Y-%m-%d %H:%M') UTC [skip netlify]"
+            git pull --rebase
             git push
           fi

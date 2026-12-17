@@ -12,8 +12,19 @@ if out.exists():
     shutil.rmtree(out)
 shutil.copytree(SITE, out, ignore=shutil.ignore_patterns("data", "robots.txt"))
 
-nomi = {"cfg": "config", "post": "post", "cit": "citazioni", "fol": "follower", "meta": "meta", "soc": "social", "quo": "quote"}
+nomi = {"cfg": "config", "post": "post", "cit": "citazioni", "fol": "follower", "meta": "meta", "soc": "social", "quo": "quote", "sto": "storie"}
 dati = {k: json.loads((SITE / "data" / f"{v}.json").read_text()) for k, v in nomi.items()}
+# storie: le immagini vengono incorporate (l'anteprima non ha la cartella data)
+import base64
+for f in dati["sto"].get("fili", []):
+    for im in f["immagini"]:
+        src = SITE / "data" / im["file"]
+        if src.exists():
+            im["file"] = "data:image/jpeg;base64," + base64.b64encode(src.read_bytes()).decode()
+# esempio facoltativo solo per l'anteprima: scripts/anteprima_storie.json (non va nel sito)
+ex = pathlib.Path(__file__).resolve().parent / "anteprima_storie.json"
+if ex.exists():
+    dati["sto"]["fili"] = json.loads(ex.read_text())["fili"] + dati["sto"].get("fili", [])
 (out / "assets" / "data.js").write_text("window.RADAR_DATA = " + json.dumps(dati, ensure_ascii=False, separators=(",", ":")) + ";\n")
 
 app = out / "assets" / "app.js"
