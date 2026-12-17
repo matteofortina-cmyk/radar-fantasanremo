@@ -11,7 +11,7 @@
   --bg: #111111; --panel: #191919; --panel-2: #202020; --line: #2a2a2a;
   --ink: #f2f0eb; --mute: #9a978f; --faint: #66635d;
   --acc: #e8b04a; --up: #4cc38a; --down: #ef6b5e;
-  --radius: 14px;
+  --radius: 14px; --ris: #ff9a3c;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); }
@@ -65,7 +65,7 @@ select { background: var(--panel-2); border: 1px solid var(--line); border-radiu
 .seg button { background: none; border: 0; color: var(--faint); font: inherit; font-size: 12px; font-weight: 600; padding: 4px 10px; cursor: pointer; }
 .seg button + button { border-left: 1px solid var(--line); }
 .seg button.on { background: var(--panel-2); color: var(--ink); }
-.seg button.on.tit { color: var(--up); } .seg button.on.ris { color: var(--mute); }
+.seg button.on.tit { background: var(--up); color: #111; } .seg button.on.ris { background: var(--ris); color: #111; }
 .cap { background: none; border: 1px solid var(--line); color: var(--faint); border-radius: 99px; width: 28px; height: 28px; font-weight: 700; cursor: pointer; font-family: "League Spartan", Inter, sans-serif; }
 .cap.on { background: var(--acc); color: #111; border-color: var(--acc); }
 .cap:disabled { opacity: .25; cursor: default; }
@@ -100,6 +100,12 @@ select { background: var(--panel-2); border: 1px solid var(--line); border-radiu
 .saved-card .tot { font-family: "League Spartan", Inter, sans-serif; font-size: 20px; font-weight: 700; color: var(--acc); text-align: right; }
 td.tot { font-weight: 700; font-variant-numeric: tabular-nums; }
 td.capv { color: var(--acc); }
+.fcell { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.fcell .pt { min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.fcell .pt.off { color: var(--faint); font-weight: 400; text-decoration: line-through; }
+.fcell .cap { width: 24px; height: 24px; font-size: 12px; }
+.inh { color: var(--faint); font-size: 11px; }
+th.blk { border-left: 2px solid rgba(232,176,74,.35); } td.blk { border-left: 2px solid rgba(232,176,74,.35); }
 th.grp { text-align: center; border-left: 1px solid var(--line); }
 td.bl, th.bl { border-left: 1px solid var(--line); }
 .hide { display: none !important; }
@@ -154,7 +160,7 @@ footer { color: var(--faint); font-size: 12px; margin-top: 48px; border-top: 1px
             <tbody id="rosa-rows"></tbody>
           </table>
         </div>
-        <p class="note">Tocca <b>T</b> per metterlo titolare, <b>R</b> per la riserva, di nuovo per toglierlo. <b>C</b> è il capitano (solo tra i titolari). Prezzi e tipologie si cambiano direttamente in tabella; i punti attesi arrivano dalla scheda Punteggi.</p>
+        <p class="note">Tocca <b>T</b> per metterlo titolare, <b>R</b> per la riserva, di nuovo per toglierlo. <b>C</b> è il capitano (solo tra i titolari). Prezzi e tipologie (con ✎) si cambiano direttamente in tabella; i punti attesi arrivano dalla scheda Punteggi.</p>
       </section>
       <aside class="side">
         <div class="panel pad">
@@ -201,8 +207,11 @@ footer { color: var(--faint); font-size: 12px; margin-top: 48px; border-top: 1px
       <p class="note" id="punti-note"></p>
     </section>
     <section>
-      <div class="section-head"><h2>La rosa serata per serata</h2><span class="sub">Contano solo i titolari. Il capitano raddoppia solo i punti classifica.</span></div>
+      <div class="section-head"><h2>Formazione serata per serata</h2>
+        <div class="toolbar"><span class="sub" id="cambi-sub"></span><button class="btn sm" id="form-ideale" title="Per ogni cambio sceglie i titolari che hanno fatto più punti">Formazione ideale</button><button class="btn sm" id="form-reset">Tieni la formazione iniziale</button></div></div>
       <div class="panel table-scroll"><table><thead id="serate-head"></thead><tbody id="serate-rows"></tbody></table></div>
+      <p class="note">Contano solo i titolari della serata (i punti barrati sono quelli rimasti in panchina). Il capitano raddoppia solo i punti classifica, che arrivano in finale. La prima colonna è la formazione iniziale della scheda Rosa; nelle serate dove si può cambiare, tocca T/R e C. Se non cambi niente vale la formazione della serata prima.</p>
+      <div class="msgs" id="form-msgs"></div>
     </section>
   </div>
 
@@ -270,6 +279,7 @@ function fresh() {
   s.rosa = {};           // id -> "T" | "R"
   s.capitano = null;
   s.salvate = [];
+  s.cambi = {};          // serata d'inizio -> {tit:[id], cap:id}
   return s;
 }
 let saveT;
@@ -288,14 +298,42 @@ function serata(a, i, cap) {
   if (i === NS() - 1) v += ptsClass(a) * (cap ? S.regole.moltCapitano : 1);
   return v;
 }
+/* serate in cui si può cambiare formazione e capitano */
+const inizi = () => S.regole.cambi === "2026" ? [0, 3, 4].filter(i => i < NS()) : S.serate.map((_, i) => i);
+const inizioDi = i => Math.max(...inizi().filter(b => b <= i));
+const idsRosa = () => Object.keys(S.rosa).filter(id => S.artisti.some(a => a.id === id));
+/* formazione valida in una serata: {tit:[id], cap:id|null}; se non cambi vale quella della serata prima */
+function formazione(i) {
+  const b = inizioDi(i);
+  if (b === 0) return { tit: idsRosa().filter(id => S.rosa[id] === "T"), cap: S.capitano, cambiata: false };
+  const c = S.cambi && S.cambi[b];
+  if (!c) return { ...formazione(b - 1), cambiata: false };
+  const tit = c.tit.filter(id => S.rosa[id]);
+  return { tit, cap: tit.includes(c.cap) ? c.cap : null, cambiata: true };
+}
 function squadra() {
-  const ids = Object.keys(S.rosa).filter(id => S.artisti.some(a => a.id === id));
-  const arts = ids.map(id => S.artisti.find(a => a.id === id));
+  const arts = idsRosa().map(id => S.artisti.find(a => a.id === id));
   const tit = arts.filter(a => S.rosa[a.id] === "T"), ris = arts.filter(a => S.rosa[a.id] === "R");
   const spesa = arts.reduce((x, a) => x + (Number(a.prezzo) || 0), 0);
-  const perSerata = S.serate.map((_, i) => tit.reduce((x, a) => x + serata(a, i, a.id === S.capitano), 0));
+  const form = S.serate.map((_, i) => formazione(i));
+  const puntiArt = {};
+  const perSerata = form.map((f, i) => f.tit.reduce((x, id) => {
+    const v = serata(S.artisti.find(a => a.id === id), i, id === f.cap);
+    puntiArt[id] = (puntiArt[id] || 0) + v; return x + v;
+  }, 0));
   const totale = perSerata.reduce((x, y) => x + y, 0);
-  return { arts, tit, ris, spesa, perSerata, totale };
+  return { arts, tit, ris, spesa, form, puntiArt, perSerata, totale };
+}
+function controlliForm(q) {
+  const out = [];
+  if (!q.arts.length) return out;
+  for (const b of inizi().slice(1)) {
+    const f = q.form[b];
+    if (!f.cambiata) continue;
+    if (f.tit.length !== S.regole.titolari) out.push(["bad", `${S.serate[b]}: ${f.tit.length} titolari su ${S.regole.titolari}.`]);
+    if (!f.cap) out.push(["bad", `${S.serate[b]}: manca il capitano.`]);
+  }
+  return out;
 }
 function controlli(q) {
   const R = S.regole, out = [];
@@ -315,7 +353,7 @@ function controlli(q) {
 }
 
 /* ---------- render: rosa ---------- */
-let sortK = "prezzo", sortDir = -1, filtroTipo = "";
+let sortK = "prezzo", sortDir = -1, filtroTipo = "", editTipi = null;
 function renderRosa() {
   const q = squadra(), R = S.regole;
   const resid = R.budget - q.spesa;
@@ -323,8 +361,8 @@ function renderRosa() {
     ["Baudi spesi", n(q.spesa), `su ${R.budget}`, q.spesa > R.budget ? "warn" : ""],
     ["Baudi residui", n(resid), resid < 0 ? "sforato" : "ancora da spendere", resid < 0 ? "warn" : "ok"],
     ["Titolari", `${q.tit.length}/${R.titolari}`, `riserve ${q.ris.length}/${R.riserve}`, ""],
-    ["Capitano", S.capitano ? esc(S.artisti.find(a => a.id === S.capitano)?.nome) : "–", "raddoppia i punti classifica", ""],
-    ["Punti attesi", n(q.totale), "titolari, capitano incluso", "acc"],
+    ["Capitano iniziale", S.capitano ? esc(S.artisti.find(a => a.id === S.capitano)?.nome) : "–", "raddoppia i punti classifica", ""],
+    ["Punti attesi", n(q.totale), "con i cambi di formazione", "acc"],
   ].map(([l, v, h, c]) => `<div class="kpi ${c}"><div class="label">${l}</div><div class="num-big" style="${String(v).length > 12 ? "font-size:20px" : ""}">${v}</div><div class="hint">${h}</div></div>`).join("");
 
   const rows = S.artisti.filter(a => !filtroTipo || a.tipologie.includes(filtroTipo)).map(a => ({ a, attesi: attesi(a), resa: a.prezzo ? attesi(a) / a.prezzo : 0 }));
@@ -341,7 +379,9 @@ function renderRosa() {
       <td class="c"><button class="cap ${S.capitano === a.id ? "on" : ""}" data-cap ${r === "T" ? "" : "disabled"}>C</button></td>
       <td class="artist-name">${esc(a.nome)}</td>
       <td class="r"><input class="num sm ${+a.prezzo !== +baseArt(a.id)?.prezzo ? "changed" : ""}" type="number" min="0" data-prezzo value="${a.prezzo}"></td>
-      <td style="white-space:normal;min-width:220px">${S.tipologie.map(t => `<button class="chip ${a.tipologie.includes(t.id) ? "on" : ""}" style="--c:${t.colore}" data-tipo="${t.id}">${esc(t.nome)}</button>`).join("")}</td>
+      <td style="white-space:normal;min-width:220px">${editTipi === a.id
+        ? S.tipologie.map(t => `<button class="chip ${a.tipologie.includes(t.id) ? "on" : ""}" style="--c:${t.colore}" data-tipo="${t.id}">${esc(t.nome)}</button>`).join("") + `<button class="chip" data-tipi-ok>fatto</button>`
+        : a.tipologie.map(id => tipo(id)).filter(Boolean).map(t => `<span class="chip on ro" style="--c:${t.colore}">${esc(t.nome)}</span>`).join("") + `<button class="chip" data-tipi-edit title="Cambia tipologie">${a.tipologie.length ? "✎" : "+ tipologia"}</button>`}</td>
       <td class="r">${n(attesi)}</td>
       <td class="r hide-sm">${resa ? resa.toLocaleString("it-IT", { maximumFractionDigits: 1 }) : "–"}</td>
     </tr>`;
@@ -349,7 +389,7 @@ function renderRosa() {
 
   const role = a => a.id === S.capitano ? "Cap" : S.rosa[a.id] === "T" ? "Tit" : "Ris";
   const list = [...q.tit, ...q.ris];
-  $("#squad").innerHTML = (list.length ? list.map(a => `<div class="squad-row"><span class="role">${role(a)}</span><span class="artist-name">${esc(a.nome)}</span><span class="sub">${n(a.prezzo)} B · ${n(S.rosa[a.id] === "T" ? attesi(a) + (a.id === S.capitano ? ptsClass(a) * (S.regole.moltCapitano - 1) : 0) : 0)} pt</span></div>`).join("") : `<p class="note">Nessun artista scelto. Parti dalla tabella.</p>`)
+  $("#squad").innerHTML = (list.length ? list.map(a => `<div class="squad-row"><span class="role">${role(a)}</span><span class="artist-name">${esc(a.nome)}</span><span class="sub">${n(a.prezzo)} B · ${n(q.puntiArt[a.id] || 0)} pt</span></div>`).join("") : `<p class="note">Nessun artista scelto. Parti dalla tabella.</p>`)
     + `<div class="bar ${q.spesa > R.budget ? "over" : ""}"><i style="width:${Math.min(100, q.spesa / R.budget * 100)}%"></i></div><div class="note">${n(q.spesa)} / ${R.budget} baudi</div>`;
 
   $("#mix").innerHTML = S.tipologie.map(t => {
@@ -357,7 +397,7 @@ function renderRosa() {
     const lim = [t.min !== "" && t.min != null ? "min " + t.min : "", t.max !== "" && t.max != null ? "max " + t.max : ""].filter(Boolean).join(" · ");
     return `<div class="mix-row" style="--c:${t.colore}"><span><span class="dot"></span>${esc(t.nome)} ${lim ? `<span class="note">(${lim})</span>` : ""}</span><b>${c}</b></div>`;
   }).join("") || `<p class="note">Nessuna tipologia. Aggiungile in Regole e dati.</p>`;
-  $("#msgs").innerHTML = controlli(q).map(([c, t]) => `<div class="msg ${c}">${esc(t)}</div>`).join("");
+  $("#msgs").innerHTML = [...controlli(q), ...controlliForm(q)].map(([c, t]) => `<div class="msg ${c}">${esc(t)}</div>`).join("");
 
   $("#saved").innerHTML = S.salvate.length ? S.salvate.map((s, i) => {
     const nomi = Object.keys(s.rosa).map(id => (id === s.capitano ? "©" : "") + (S.artisti.find(a => a.id === id)?.nome || id) + (s.rosa[id] === "R" ? " (R)" : ""));
@@ -367,10 +407,10 @@ function renderRosa() {
   }).join("") : `<p class="note">Salva qui le rose da confrontare: il totale si aggiorna se cambi prezzi o punti.</p>`;
 }
 function totaleDi(s) {
-  const keep = [S.rosa, S.capitano];
-  S.rosa = s.rosa; S.capitano = s.capitano;
+  const keep = [S.rosa, S.capitano, S.cambi];
+  S.rosa = s.rosa; S.capitano = s.capitano; S.cambi = s.cambi || {};
   const q = squadra();
-  [S.rosa, S.capitano] = keep;
+  [S.rosa, S.capitano, S.cambi] = keep;
   return q;
 }
 
@@ -384,13 +424,13 @@ function renderPunti() {
   $("#punti-rows").innerHTML = arts.map(a => {
     const b = baseArt(a.id);
     const r = S.rosa[a.id], isCap = S.capitano === a.id;
-    const tot = attesi(a) + (isCap && r === "T" ? ptsClass(a) * (S.regole.moltCapitano - 1) : 0);
+    const tot = attesi(a);
     return `<tr class="${r ? "in" : ""}" data-id="${a.id}">
       <td class="artist-name">${esc(a.nome)}</td>
-      <td class="c sub">${isCap ? "Cap" : r === "T" ? "Tit" : r === "R" ? "Ris" : ""}</td>
+      <td class="c sub">${r ? "In rosa" : ""}</td>
       ${a.bonus.map((v, i) => `<td class="r bl"><input class="num ${b && +v !== +b.bonus[i] ? "changed" : ""}" type="number" data-bonus="${i}" value="${v}"></td>`).join("")}
       <td class="r bl"><input class="num sm ${b && +a.posizione !== +b.posizione ? "changed" : ""}" type="number" min="1" max="${S.classifica.length}" data-pos value="${a.posizione ?? ""}"></td>
-      <td class="r ${isCap ? "capv" : ""}">${n(ptsClass(a) * (isCap && r === "T" ? S.regole.moltCapitano : 1))}${isCap && r === "T" ? " ×" + S.regole.moltCapitano : ""}</td>
+      <td class="r">${n(ptsClass(a))}</td>
       <td class="r bl tot">${n(tot)}</td></tr>`;
   }).join("") || `<tr><td colspan="${NS() + 5}" class="sub">La rosa è vuota: sceglila nella scheda Rosa.</td></tr>`;
   $("#punti-note").innerHTML = BASE.notaPunti || "";
@@ -400,19 +440,28 @@ function renderPunti() {
   ].concat([["Totale", n(q.totale), q.tit.length ? `${q.tit.length} titolari` : "rosa vuota", "acc"]])
     .map(([l, v, h, c]) => `<div class="kpi ${c || ""}"><div class="label">${esc(l)}</div><div class="num-big">${v}</div><div class="hint">${h}</div></div>`).join("");
 
-  $("#serate-head").innerHTML = `<tr><th>Titolare</th>${S.serate.map(s => `<th class="r">${esc(s)}</th>`).join("")}<th class="r">Totale</th></tr>`;
-  $("#serate-rows").innerHTML = q.tit.map(a => {
-    const cap = a.id === S.capitano;
-    const v = S.serate.map((_, i) => serata(a, i, cap));
-    return `<tr><td class="artist-name">${esc(a.nome)}${cap ? ' <span class="sub">(C)</span>' : ""}</td>${v.map(x => `<td class="r">${n(x)}</td>`).join("")}<td class="r tot">${n(v.reduce((x, y) => x + y, 0))}</td></tr>`;
-  }).join("") + (q.tit.length ? `<tr><td class="artist-name" style="color:var(--acc)">Rosa</td>${q.perSerata.map(x => `<td class="r tot" style="color:var(--acc)">${n(x)}</td>`).join("")}<td class="r tot" style="color:var(--acc)">${n(q.totale)}</td></tr>` : `<tr><td colspan="${NS() + 2}" class="sub">Nessun titolare in rosa.</td></tr>`);
+  const starts = inizi();
+  $("#cambi-sub").textContent = S.regole.cambi === "2026" ? "Cambi: Ven e Sab (come nel 2026)" : "Cambi: ogni sera";
+  $("#serate-head").innerHTML = `<tr><th>Rosa</th>${S.serate.map((s, i) => `<th class="r ${starts.includes(i) ? "blk" : ""}">${esc(s)}${starts.includes(i) && i ? '<br><span class="inh" style="text-transform:none;letter-spacing:0">cambio</span>' : ""}</th>`).join("")}<th class="r">Totale</th></tr>`;
+  const roster = [...q.tit, ...q.ris];
+  $("#serate-rows").innerHTML = roster.map(a => {
+    const cells = S.serate.map((_, i) => {
+      const f = q.form[i], on = f.tit.includes(a.id), cap = f.cap === a.id;
+      const v = serata(a, i, cap), editable = starts.includes(i);
+      const ctrl = editable ? `<span class="seg"><button class="tit ${on ? "on" : ""}" data-f="${i}" data-role="T">T</button><button class="ris ${on ? "" : "on"}" data-f="${i}" data-role="R">R</button></span><button class="cap ${cap ? "on" : ""}" data-f="${i}" data-cap ${on ? "" : "disabled"}>C</button>` : (cap ? '<span class="inh">C</span>' : "");
+      return `<td class="r ${editable ? "blk" : ""}"><div class="fcell">${ctrl}<span class="pt ${on ? "" : "off"} ${cap && i === NS() - 1 ? "capv" : ""}">${n(v)}</span></div></td>`;
+    }).join("");
+    return `<tr data-id="${a.id}"><td class="artist-name">${esc(a.nome)}</td>${cells}<td class="r tot">${n(q.puntiArt[a.id] || 0)}</td></tr>`;
+  }).join("") + (roster.length ? `<tr><td class="artist-name" style="color:var(--acc)">Totale serata</td>${q.perSerata.map((x, i) => `<td class="r tot ${starts.includes(i) ? "blk" : ""}" style="color:var(--acc)">${n(x)}</td>`).join("")}<td class="r tot" style="color:var(--acc)">${n(q.totale)}</td></tr>` : `<tr><td colspan="${NS() + 2}" class="sub">La rosa è vuota: sceglila nella scheda Rosa.</td></tr>`);
+  $("#form-msgs").innerHTML = controlliForm(q).map(([c, t]) => `<div class="msg ${c}">${esc(t)}</div>`).join("");
 }
 
 /* ---------- render: regole ---------- */
 function renderRegole() {
   const R = S.regole;
   const f = (k, l, h) => `<label style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)"><span>${l}<br><span class="note">${h}</span></span><input class="num" type="number" min="0" data-regola="${k}" value="${R[k]}"></label>`;
-  $("#regole").innerHTML = f("budget", "Budget", "Baudi a disposizione") + f("titolari", "Titolari", "Artisti che fanno punti") + f("riserve", "Riserve", "In panchina, non fanno punti") + f("moltCapitano", "Moltiplicatore capitano", "Si applica solo ai punti classifica");
+  $("#regole").innerHTML = f("budget", "Budget", "Baudi a disposizione") + f("titolari", "Titolari", "Artisti che fanno punti") + f("riserve", "Riserve", "In panchina, non fanno punti") + f("moltCapitano", "Moltiplicatore capitano", "Si applica solo ai punti classifica")
+    + `<label style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:7px 0"><span>Cambi di formazione e capitano<br><span class="note">Quando si possono cambiare titolari e capitano</span></span><select data-regola-txt="cambi"><option value="ogni" ${R.cambi !== "2026" ? "selected" : ""}>Ogni sera</option><option value="2026" ${R.cambi === "2026" ? "selected" : ""}>Come nel 2026 (Mar-Gio fissa, poi Ven e Sab)</option></select></label>`;
   const c = S.classifica, third = Math.ceil(c.length / 3);
   let h = "";
   for (let i = 0; i < third; i++) {
@@ -453,6 +502,8 @@ $("#rosa-rows").addEventListener("click", e => {
     if (S.capitano === id && S.rosa[id] !== "T") S.capitano = null;
   } else if (e.target.closest("[data-cap]")) {
     S.capitano = S.capitano === id ? null : id;
+  } else if (e.target.closest("[data-tipi-edit]")) { editTipi = id; renderRosa(); return;
+  } else if (e.target.closest("[data-tipi-ok]")) { editTipi = null; renderRosa(); return;
   } else if (e.target.closest("[data-tipo]")) {
     const t = e.target.closest("[data-tipo]").dataset.tipo;
     a.tipologie = a.tipologie.includes(t) ? a.tipologie.filter(x => x !== t) : [...a.tipologie, t];
@@ -464,17 +515,49 @@ $("#rosa-rows").addEventListener("change", e => {
   const a = S.artisti.find(x => x.id === e.target.closest("tr").dataset.id);
   a.prezzo = Number(e.target.value) || 0; refresh();
 });
-$("#svuota").onclick = () => { S.rosa = {}; S.capitano = null; refresh(); };
+$("#svuota").onclick = () => { S.rosa = {}; S.capitano = null; S.cambi = {}; refresh(); };
 $("#salva-rosa").onclick = () => {
   if (!Object.keys(S.rosa).length) return;
   const nome = $("#nome-rosa").value.trim() || `Rosa ${S.salvate.length + 1}`;
-  S.salvate.push({ nome, rosa: clone(S.rosa), capitano: S.capitano });
+  S.salvate.push({ nome, rosa: clone(S.rosa), capitano: S.capitano, cambi: clone(S.cambi || {}) });
   $("#nome-rosa").value = ""; refresh();
 };
 $("#saved").onclick = e => {
   const c = e.target.closest("[data-carica]"), d = e.target.closest("[data-elimina]");
-  if (c) { const s = S.salvate[+c.dataset.carica]; S.rosa = clone(s.rosa); S.capitano = s.capitano; }
+  if (c) { const s = S.salvate[+c.dataset.carica]; S.rosa = clone(s.rosa); S.capitano = s.capitano; S.cambi = clone(s.cambi || {}); }
   else if (d) S.salvate.splice(+d.dataset.elimina, 1); else return;
+  refresh();
+};
+$("#serate-rows").addEventListener("click", e => {
+  const btn = e.target.closest("[data-f]"); if (!btn || btn.disabled) return;
+  const i = +btn.dataset.f, id = btn.closest("tr").dataset.id;
+  if (i === 0) {
+    if (btn.dataset.role) { S.rosa[id] = btn.dataset.role; if (btn.dataset.role === "R" && S.capitano === id) S.capitano = null; }
+    else S.capitano = S.capitano === id ? null : id;
+  } else {
+    const f = formazione(i), c = { tit: [...f.tit], cap: f.cap };
+    if (btn.dataset.role === "T" && !c.tit.includes(id)) c.tit.push(id);
+    else if (btn.dataset.role === "R") { c.tit = c.tit.filter(x => x !== id); if (c.cap === id) c.cap = null; }
+    else if (!btn.dataset.role) c.cap = c.cap === id ? null : id;
+    S.cambi = S.cambi || {}; S.cambi[i] = c;
+  }
+  refresh();
+});
+$("#form-reset").onclick = () => { S.cambi = {}; refresh(); };
+$("#form-ideale").onclick = () => {
+  const ids = idsRosa(); if (!ids.length) return;
+  const starts = inizi(), nT = S.regole.titolari;
+  S.cambi = {};
+  starts.forEach((b, k) => {
+    const end = k + 1 < starts.length ? starts[k + 1] : NS();
+    const range = []; for (let i = b; i < end; i++) range.push(i);
+    const art = id => S.artisti.find(a => a.id === id);
+    const val = (id, cap) => range.reduce((x, i) => x + serata(art(id), i, cap), 0);
+    const best = [...ids].sort((x, y) => val(y, false) - val(x, false)).slice(0, nT);
+    const cap = [...best].sort((x, y) => (val(y, true) - val(y, false)) - (val(x, true) - val(x, false)) || val(y, false) - val(x, false))[0];
+    if (b === 0) { ids.forEach(id => S.rosa[id] = best.includes(id) ? "T" : "R"); S.capitano = cap; }
+    else S.cambi[b] = { tit: best, cap };
+  });
   refresh();
 };
 $("#vista-punti").onclick = e => {
@@ -497,6 +580,7 @@ $("#reset-punti").onclick = () => {
 $("#tab-regole").addEventListener("change", e => {
   const t = e.target;
   if (t.matches("[data-regola]")) S.regole[t.dataset.regola] = Number(t.value) || 0;
+  else if (t.matches("[data-regola-txt]")) S.regole[t.dataset.regolaTxt] = t.value;
   else if (t.matches("[data-class]")) S.classifica[+t.dataset.class] = Number(t.value) || 0;
   else if (t.closest("[data-tid]")) {
     const tp = tipo(t.closest("[data-tid]").dataset.tid);
