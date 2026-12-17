@@ -1,9 +1,9 @@
 {
- "versione": 1,
+ "versione": 2,
  "edizione": "2026-test",
  "titolo": "FantaSanremo · test 2026",
- "fonte": "Punti 2026 per serata da smartworld.it; prezzi e tipologie sono segnaposto.",
- "notaPunti": "Base di test: <b>i bonus sono i punti reali 2026 per serata</b> (fonte smartworld.it). Finché non abbiamo la tabella dei punti classifica, la posizione finale è vuota e quei punti sono già dentro i bonus della finale. La cella in ambra indica un valore cambiato rispetto alla base. Chiello in finale ha −15 come nella fonte.",
+ "fonte": "Punti 2026 per serata da smartworld.it, classifica finale Sanremo 2026 da LaPresse; prezzi e tipologie sono segnaposto.",
+ "notaPunti": "Base di test: <b>bonus e posizioni sono quelli reali 2026</b>. I bonus della finale sono già al netto dei punti classifica (tabella 2025 adattata a 30 artisti: 29° −27, ultimo +30). Il capitano raddoppia solo i punti classifica. La cella in ambra indica un valore cambiato rispetto alla base.",
  "serate": [
   "Prima",
   "Seconda",
@@ -18,36 +18,36 @@
   "moltCapitano": 2
  },
  "classifica": [
+  100,
+  75,
+  60,
+  50,
+  40,
+  30,
+  27,
+  24,
+  21,
+  18,
+  15,
+  12,
+  10,
+  8,
+  6,
+  4,
+  2,
   0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0
+  -2,
+  -4,
+  -6,
+  -8,
+  -10,
+  -12,
+  -15,
+  -18,
+  -21,
+  -24,
+  -27,
+  30
  ],
  "tipologie": [
   {
@@ -97,9 +97,9 @@
     40,
     85,
     55,
-    85
+    35
    ],
-   "posizione": null
+   "posizione": 4
   },
   {
    "id": "bambole-di-pezza",
@@ -111,9 +111,9 @@
     95,
     30,
     275,
-    50
+    40
    ],
-   "posizione": null
+   "posizione": 13
   },
   {
    "id": "chiello",
@@ -125,9 +125,9 @@
     40,
     0,
     30,
-    -15
+    0
    ],
-   "posizione": null
+   "posizione": 25
   },
   {
    "id": "dargen-d-amico",
@@ -139,9 +139,9 @@
     150,
     0,
     110,
-    114
+    135
    ],
-   "posizione": null
+   "posizione": 27
   },
   {
    "id": "ditonellapiaga",
@@ -153,9 +153,9 @@
     95,
     10,
     115,
-    150
+    90
    ],
-   "posizione": null
+   "posizione": 3
   },
   {
    "id": "eddie-brock",
@@ -167,9 +167,9 @@
     10,
     105,
     65,
-    165
+    135
    ],
-   "posizione": null
+   "posizione": 30
   },
   {
    "id": "elettra-lamborghini",
@@ -181,9 +181,9 @@
     135,
     0,
     185,
-    57
+    75
    ],
-   "posizione": null
+   "posizione": 26
   },
   {
    "id": "enrico-nigiotti",
@@ -195,9 +195,9 @@
     35,
     10,
     105,
-    31
+    35
    ],
-   "posizione": null
+   "posizione": 20
   },
   {
    "id": "ermal-meta",
@@ -209,9 +209,9 @@
     120,
     30,
     90,
-    59
+    35
    ],
-   "posizione": null
+   "posizione": 8
   },
   {
    "id": "fedez-e-masini",
@@ -223,9 +223,9 @@
     45,
     0,
     30,
-    110
+    70
    ],
-   "posizione": null
+   "posizione": 5
   },
   {
    "id": "francesco-renga",
@@ -237,9 +237,9 @@
     0,
     40,
     35,
-    25
+    35
    ],
-   "posizione": null
+   "posizione": 23
   },
   {
    "id": "fulminacci",
@@ -251,9 +251,9 @@
     70,
     0,
     65,
-    102
+    75
    ],
-   "posizione": null
+   "posizione": 7
   },
   {
    "id": "j-ax",
@@ -265,9 +265,9 @@
     85,
     20,
     85,
-    121
+    115
    ],
-   "posizione": null
+   "posizione": 15
   },
   {
    "id": "lda-e-aka7even",
@@ -279,9 +279,9 @@
     180,
     30,
     220,
-    185
+    170
    ],
-   "posizione": null
+   "posizione": 11
   },
   {
    "id": "leo-gassmann",
@@ -293,9 +293,9 @@
     40,
     105,
     90,
-    26
+    50
    ],
-   "posizione": null
+   "posizione": 28
   },
   {
    "id": "levante",
@@ -307,9 +307,9 @@
     35,
     0,
     60,
-    68
+    60
    ],
-   "posizione": null
+   "posizione": 14
   },
   {
    "id": "luche",
@@ -321,9 +321,9 @@
     0,
     95,
     45,
-    52
+    40
    ],
-   "posizione": null
+   "posizione": 12
   },
   {
    "id": "malika-ayane",
@@ -335,9 +335,9 @@
     10,
     95,
     40,
-    88
+    90
    ],
-   "posizione": null
+   "posizione": 19
   },
   {
    "id": "mara-sattei",
@@ -349,9 +349,9 @@
     0,
     90,
     45,
-    38
+    65
    ],
-   "posizione": null
+   "posizione": 29
   },
   {
    "id": "maria-antonietta-e-colombre",
@@ -363,9 +363,9 @@
     10,
     45,
     55,
-    39
+    45
    ],
-   "posizione": null
+   "posizione": 21
   },
   {
    "id": "michele-bravi",
@@ -377,9 +377,9 @@
     10,
     80,
     50,
-    32
+    40
    ],
-   "posizione": null
+   "posizione": 22
   },
   {
    "id": "nayt",
@@ -391,9 +391,9 @@
     55,
     0,
     35,
-    45
+    15
    ],
-   "posizione": null
+   "posizione": 6
   },
   {
    "id": "patty-pravo",
@@ -405,9 +405,9 @@
     60,
     0,
     50,
-    23
+    35
    ],
-   "posizione": null
+   "posizione": 24
   },
   {
    "id": "raf",
@@ -421,7 +421,7 @@
     65,
     30
    ],
-   "posizione": null
+   "posizione": 18
   },
   {
    "id": "sal-da-vinci",
@@ -433,9 +433,9 @@
     20,
     120,
     60,
-    220
+    120
    ],
-   "posizione": null
+   "posizione": 1
   },
   {
    "id": "samurai-jay",
@@ -447,9 +447,9 @@
     30,
     145,
     130,
-    147
+    145
    ],
-   "posizione": null
+   "posizione": 17
   },
   {
    "id": "sayf",
@@ -461,9 +461,9 @@
     0,
     100,
     85,
-    165
+    90
    ],
-   "posizione": null
+   "posizione": 2
   },
   {
    "id": "serena-brancale",
@@ -475,9 +475,9 @@
     10,
     50,
     45,
-    101
+    80
    ],
-   "posizione": null
+   "posizione": 9
   },
   {
    "id": "tommaso-paradiso",
@@ -489,9 +489,9 @@
     45,
     0,
     55,
-    73
+    55
    ],
-   "posizione": null
+   "posizione": 10
   },
   {
    "id": "tredici-pietro",
@@ -503,9 +503,9 @@
     0,
     20,
     75,
-    59
+    55
    ],
-   "posizione": null
+   "posizione": 16
   }
  ]
 }
