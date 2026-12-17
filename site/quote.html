@@ -77,7 +77,7 @@
   </section>`;
   const render = () => {
     app.innerHTML = (quo.mercati || []).map(tabella).join("") + testa +
-      `<div class="note" style="padding:0">Frecce: <span class="up">↓ verde</span> quota scesa (più probabile), <span class="down">↑ rossa</span> quota salita (meno probabile)${rif ? `, rispetto al ${R.day(rif.data)}` : " · compaiono dal prossimo giro di quote"}. In ambra la quota più alta. Probabilità implicita = 1 / quota media (include il margine dei bookmaker).</div>`;
+      `<div class="note" style="padding:0">Frecce: <span class="up">↓ verde</span> quota scesa (più probabile), <span class="down">↑ rossa</span> quota salita (meno probabile)${rif ? `, rispetto al ${R.day(rif.data)}` : " · compaiono dal prossimo giro di quote"}. In ambra, per ogni artista, il bookmaker che paga di più (se due pagano uguale si accendono entrambi; se pagano tutti uguale nessuno). Probabilità implicita = 1 / quota media (include il margine dei bookmaker).</div>`;
     app.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => {
       const s = stato[th.dataset.m];
       if (s.k === th.dataset.k) s.dir *= -1; else { s.k = th.dataset.k; s.dir = 1; }

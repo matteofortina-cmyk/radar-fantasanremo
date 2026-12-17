@@ -11,12 +11,12 @@ R.load = async () => {
     const remote = location.protocol.startsWith("http") && !location.hostname.match(/^(localhost|127\.)/) ? await tryFetch(R.DATA_REMOTE + name) : undefined;
     return remote ?? (await tryFetch(p + "?v=" + Date.now())) ?? fallback;
   };
-  const [cfg, post, cit, fol, meta, soc, quo] = await Promise.all([
+  const [cfg, post, cit, fol, meta, soc, quo, sto] = await Promise.all([
     get("data/config.json", null), get("data/post.json", []), get("data/citazioni.json", []),
     get("data/follower.json", {}), get("data/meta.json", {}), get("data/social.json", {}),
-    get("data/quote.json", {}),
+    get("data/quote.json", {}), get("data/storie.json", { fili: [] }),
   ]);
-  return { cfg, post, cit, fol, meta, soc, quo };
+  return { cfg, post, cit, fol, meta, soc, quo, sto };
 };
 
 R.esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -103,7 +103,72 @@ R.nameRx = names => {
   return words.length ? new RegExp(words.join("|"), "gi") : /$^/;
 };
 
-R.footer = meta => `<footer>Radar FantaSanremo · Not So Fanta · dati Instagram aggiornati ogni 3 ore · ultimo aggiornamento ${R.date(meta.ultimo_aggiornamento)}. Le menzioni sono rilevate solo nelle didascalie dei post (non storie né commenti).</footer>`;
+/* ---- Storie Instagram inserite a mano (pagina admin-storie.html) ----
+   storie.json: { fili: [{ id, artista, titolo, tipo, nota, inserito, immagini: [{ file, data, didascalia }] }] }
+   Un "filo" raccoglie una o più storie collegate (es. sondaggio + esito). Le immagini stanno in data/storie/. */
+R.STORIE_TIPI = { menzione: "Menzione", promessa: "Promessa di bonus", sondaggio: "Sondaggio", altro: "Altro" };
+R.storiaSrc = file => {
+  if (/^(https?:|data:)/.test(file)) return file;
+  const remote = location.protocol.startsWith("http") && !location.hostname.match(/^(localhost|127\.)/);
+  return (remote ? R.DATA_REMOTE : "data/") + file;
+};
+R.filoGiorni = f => f.immagini.map(i => i.data).filter(Boolean).sort();
+R.fili = (sto, artista) => (sto?.fili || []).filter(f => !artista || f.artista === artista)
+  .sort((x, y) => (R.filoGiorni(y).at(-1) || "").localeCompare(R.filoGiorni(x).at(-1) || "") || (y.inserito || "").localeCompare(x.inserito || ""));
+R.filoItem = (f, artistsById, opts = {}) => {
+  const a = artistsById[f.artista];
+  const g = R.filoGiorni(f);
+  const quando = !g.length ? "" : g[0] === g.at(-1) ? R.day(g[0]) : `${R.day(g[0])} → ${R.day(g.at(-1))}`;
+  const who = opts.artista ? "" : `<b>${R.esc(a?.nome || f.artista)}</b>${a ? ` <a class="tag acc" href="artista.html?id=${a.id}">pagina artista</a>` : ""}<span>·</span>`;
+  const n = f.immagini.length;
+  return `<div class="item filo">
+    <div class="meta">${who}<span>${quando}</span><span>·</span><span>${n} ${n === 1 ? "storia" : "storie"}</span>${f.tipo ? `<span class="tag${f.tipo === "promessa" ? " acc" : ""}">${R.esc(R.STORIE_TIPI[f.tipo] || f.tipo)}</span>` : ""}</div>
+    ${f.titolo ? `<div class="filo-tit">${R.esc(f.titolo)}</div>` : ""}
+    ${f.nota ? `<div class="caption">${R.esc(f.nota)}</div>` : ""}
+    <div class="strip">${f.immagini.map((im, i) => `
+      <button class="shot" data-filo="${R.esc(f.id)}" data-i="${i}" aria-label="Apri storia ${i + 1}">
+        <img src="${R.esc(R.storiaSrc(im.file))}" alt="Storia di ${R.esc(a?.nome || "")} del ${R.esc(im.data || "")}" loading="lazy">
+        <span class="shot-cap">${n > 1 ? `<b>${i + 1}/${n}</b> ` : ""}${im.data ? R.day(im.data) : ""}${im.didascalia ? " · " + R.esc(im.didascalia) : ""}</span>
+      </button>`).join("")}</div>
+  </div>`;
+};
+/* visore a tutto schermo: frecce, tastiera, swipe */
+R.visore = sto => {
+  if (R._visore) return;
+  R._visore = true;
+  const box = document.createElement("div");
+  box.className = "lb"; box.hidden = true;
+  box.innerHTML = `<button class="lb-x" aria-label="Chiudi">×</button><button class="lb-p" aria-label="Precedente">‹</button>
+    <figure><img alt=""><figcaption></figcaption></figure><button class="lb-n" aria-label="Successiva">›</button>`;
+  document.body.appendChild(box);
+  let filo = null, i = 0;
+  const show = () => {
+    const im = filo.immagini[i], n = filo.immagini.length;
+    box.querySelector("img").src = R.storiaSrc(im.file);
+    box.querySelector("figcaption").innerHTML = `${n > 1 ? `<b>${i + 1}/${n}</b> · ` : ""}${im.data ? R.day(im.data) : ""}${im.didascalia ? " · " + R.esc(im.didascalia) : ""}${filo.titolo ? `<br><span>${R.esc(filo.titolo)}</span>` : ""}`;
+    box.querySelector(".lb-p").style.visibility = i > 0 ? "visible" : "hidden";
+    box.querySelector(".lb-n").style.visibility = i < n - 1 ? "visible" : "hidden";
+  };
+  const go = d => { const j = i + d; if (filo && j >= 0 && j < filo.immagini.length) { i = j; show(); } };
+  const close = () => { box.hidden = true; document.body.style.overflow = ""; };
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".shot");
+    if (!b) return;
+    filo = (sto?.fili || []).find(f => f.id === b.dataset.filo); i = +b.dataset.i;
+    if (!filo) return;
+    box.hidden = false; document.body.style.overflow = "hidden"; show();
+  });
+  box.querySelector(".lb-x").onclick = close;
+  box.querySelector(".lb-p").onclick = () => go(-1);
+  box.querySelector(".lb-n").onclick = () => go(1);
+  box.onclick = e => { if (e.target === box) close(); };
+  document.addEventListener("keydown", e => { if (box.hidden) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); });
+  let x0 = null;
+  box.addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true });
+  box.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); x0 = null; });
+};
+
+R.footer = meta => `<footer>Radar FantaSanremo · Not So Fanta · dati Instagram aggiornati ogni 3 ore · ultimo aggiornamento ${R.date(meta.ultimo_aggiornamento)}. Le menzioni nei post sono rilevate in automatico dalle didascalie; le storie sono inserite a mano.</footer>`;
 
 /* ---- Altri social (Spotify, YouTube, TikTok, …) ----
    In config.json ogni artista può avere "profili": { "spotify": "<link>", "youtube": "<link>", ... }.
@@ -195,7 +260,7 @@ R.socialRecap = (cr, id, n) => {
 };
 
 /* ---- Quote (data/quote.json, letto dai siti dei bookmaker a giri) ----
-   I bookmaker compaiono solo con la sigla. La rilevazione "riferimento" non si mostra:
+   I bookmaker compaiono solo con la sigla. "riferimento" in quote.json: data fissa oppure "precedente". La rilevazione di riferimento non si mostra:
    serve solo per le frecce (verde giù = quota scesa = più probabile, rossa su = meno probabile).
    Media = media delle quote; posizione = classifica per quota media (più bassa = più probabile). */
 R.quoteMedia = q => { const v = Object.values(q || {}).filter(x => x > 0); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
@@ -208,7 +273,8 @@ R.freccia = (ora, rif, giorno) => {
 R.qRil = quo => {
   const ril = quo?.rilevazioni || [];
   const last = ril[ril.length - 1];
-  const rif = ril.find(r => r.data === quo.riferimento) || ril[0];
+  // riferimento per le frecce: una data fissa (es. "2026-12-13") oppure "precedente" = il giro prima dell'ultimo
+  const rif = quo?.riferimento === "precedente" ? ril[ril.length - 2] : ril.find(r => r.data === quo.riferimento) || ril[0];
   return { last, rif: rif !== last ? rif : null };
 };
 R.qInfo = (quo, mercato, id) => {
