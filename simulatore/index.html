@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Simulatore FantaSanremo · Not So Fanta</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700&family=Inter:wght@400;500;600&display=swap");
+:root {
+  --bg: #111111; --panel: #191919; --panel-2: #202020; --line: #2a2a2a;
+  --ink: #f2f0eb; --mute: #9a978f; --faint: #66635d;
+  --acc: #e8b04a; --up: #4cc38a; --down: #ef6b5e;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 15px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .num-big { font-family: "League Spartan", Inter, sans-serif; letter-spacing: -.01em; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 28px 20px 72px; }
+header.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.brand { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); font-weight: 600; margin-bottom: 6px; }
+h1 { font-size: 34px; line-height: 1.05; margin: 0; font-weight: 700; }
+h2 { font-size: 21px; margin: 0; font-weight: 600; }
+.sub { color: var(--mute); font-size: 13px; }
+section { margin-bottom: 30px; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.pad { padding: 16px 18px; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--mute); font-weight: 600; background: var(--panel-2); user-select: none; }
+th[data-k] { cursor: pointer; } th.sorted { color: var(--acc); }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+td.c, th.c { text-align: center; }
+tbody tr:hover td { background: #1d1d1d; }
+tr.in td { background: rgba(232,176,74,.05); }
+.artist-name { font-weight: 600; }
+.up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--mute); }
+.nav { display: inline-flex; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: 3px; flex-wrap: wrap; }
+.nav button { background: none; border: 0; font: inherit; cursor: pointer; color: var(--mute); font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 99px; }
+.nav button:hover { color: var(--ink); }
+.nav button.on { background: var(--panel-2); color: var(--acc); }
+.kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 18px; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.kpis6 { grid-template-columns: repeat(6, 1fr); }
+.kpi .label { font-size: 11px; color: var(--mute); text-transform: uppercase; letter-spacing: .06em; }
+.kpi .num-big { font-size: 28px; font-weight: 700; margin-top: 2px; }
+.kpi .hint { font-size: 12px; color: var(--faint); }
+.kpi.warn .num-big { color: var(--down); } .kpi.ok .num-big { color: var(--up); } .kpi.acc .num-big { color: var(--acc); }
+input.num { width: 64px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font: inherit; font-size: 14px; padding: 4px 6px; text-align: right; font-variant-numeric: tabular-nums; }
+input.num:focus, input.txt:focus, select:focus { outline: none; border-color: rgba(232,176,74,.6); }
+input.num.sm { width: 54px; }
+input.num.changed { border-color: rgba(232,176,74,.45); color: var(--acc); }
+input.txt { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font: inherit; font-size: 14px; padding: 5px 9px; }
+select { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font: inherit; font-size: 13px; padding: 4px 6px; }
+.btn { background: var(--panel-2); border: 1px solid var(--line); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 99px; cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: #3a3a3a; } .btn.acc { color: var(--acc); border-color: rgba(232,176,74,.4); }
+.btn.sm { font-size: 12px; padding: 4px 10px; }
+.btn.danger:hover { color: var(--down); border-color: rgba(239,107,94,.4); }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
+.seg button { background: none; border: 0; color: var(--faint); font: inherit; font-size: 12px; font-weight: 600; padding: 4px 10px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button.on { background: var(--panel-2); color: var(--ink); }
+.seg button.on.tit { color: var(--up); } .seg button.on.ris { color: var(--mute); }
+.cap { background: none; border: 1px solid var(--line); color: var(--faint); border-radius: 99px; width: 28px; height: 28px; font-weight: 700; cursor: pointer; font-family: "League Spartan", Inter, sans-serif; }
+.cap.on { background: var(--acc); color: #111; border-color: var(--acc); }
+.cap:disabled { opacity: .25; cursor: default; }
+.chip { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--faint); background: none; cursor: pointer; margin: 1px 2px 1px 0; font-family: inherit; }
+.chip.on { color: #111; background: var(--c); border-color: var(--c); font-weight: 600; }
+.chip.ro { cursor: default; }
+.layout { display: grid; grid-template-columns: 1fr 340px; gap: 16px; align-items: start; }
+.side { position: sticky; top: 14px; display: grid; gap: 14px; }
+.side h3 { font-size: 16px; margin: 0 0 10px; }
+.squad-row { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.squad-row:last-child { border-bottom: 0; }
+.squad-row .role { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); }
+.bar { height: 8px; border-radius: 99px; background: var(--panel-2); overflow: hidden; margin: 6px 0 2px; }
+.bar > i { display: block; height: 100%; background: var(--acc); }
+.bar.over > i { background: var(--down); }
+.mix { display: grid; gap: 6px; }
+.mix-row { display: grid; grid-template-columns: 1fr auto; align-items: center; font-size: 13px; gap: 8px; }
+.mix-row .dot { display: inline-block; width: 9px; height: 9px; border-radius: 99px; background: var(--c); margin-right: 7px; }
+.msgs { display: grid; gap: 6px; font-size: 13px; }
+.msg { padding: 7px 10px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); }
+.msg.bad { color: var(--down); border-color: rgba(239,107,94,.3); } .msg.good { color: var(--up); border-color: rgba(76,195,138,.3); }
+.tipi-edit { display: grid; gap: 6px; }
+.tipi-edit .row { display: grid; grid-template-columns: 26px 1fr 30px; gap: 6px; align-items: center; }
+.tipi-edit input[type=color] { width: 26px; height: 26px; border: 0; padding: 0; background: none; cursor: pointer; }
+.note { color: var(--faint); font-size: 12px; }
+.note b { color: var(--mute); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--mute); margin-top: 8px; }
+.saved { display: grid; gap: 8px; }
+.saved-card { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 10px 12px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); font-size: 13px; }
+.saved-card .names { grid-column: 1 / -1; color: var(--mute); font-size: 12px; white-space: normal; }
+.saved-card b { font-weight: 600; }
+.saved-card .tot { font-family: "League Spartan", Inter, sans-serif; font-size: 20px; font-weight: 700; color: var(--acc); text-align: right; }
+td.tot { font-weight: 700; font-variant-numeric: tabular-nums; }
+td.capv { color: var(--acc); }
+th.grp { text-align: center; border-left: 1px solid var(--line); }
+td.bl, th.bl { border-left: 1px solid var(--line); }
+.hide { display: none !important; }
+.dialog-bg { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: flex; align-items: center; justify-content: center; z-index: 9; }
+.dialog { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; width: min(560px, 92vw); max-height: 86vh; overflow: auto; }
+.dialog h3 { margin: 0 0 8px; }
+.dialog textarea { width: 100%; height: 180px; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; font: 12px/1.4 ui-monospace, monospace; padding: 10px; }
+footer { color: var(--faint); font-size: 12px; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px; }
+@media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } .side { position: static; } .kpis { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { h1 { font-size: 28px; } .kpis { grid-template-columns: repeat(2, 1fr); } .hide-sm { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="brand">Not So Fanta · Simulatore</div>
+      <h1 id="titolo">FantaSanremo</h1>
+    </div>
+    <div class="toolbar">
+      <div class="nav" id="nav">
+        <button data-tab="rosa" class="on">Rosa</button>
+        <button data-tab="punti">Punteggi</button>
+        <button data-tab="regole">Regole e dati</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ROSA -->
+  <div id="tab-rosa">
+    <div class="kpis" id="rosa-kpis"></div>
+    <div class="layout">
+      <section>
+        <div class="section-head">
+          <h2>Artisti</h2>
+          <div class="toolbar">
+            <select id="filtro-tipo"><option value="">Tutte le tipologie</option></select>
+            <button class="btn sm" id="svuota">Svuota rosa</button>
+          </div>
+        </div>
+        <div class="panel table-scroll">
+          <table>
+            <thead><tr>
+              <th>Rosa</th>
+              <th class="c">C</th>
+              <th data-k="nome">Artista</th>
+              <th data-k="prezzo" class="r">Baudi</th>
+              <th>Tipologie</th>
+              <th data-k="attesi" class="r">Punti attesi</th>
+              <th data-k="resa" class="r hide-sm" title="Punti attesi per baudo">Punti/baudo</th>
+            </tr></thead>
+            <tbody id="rosa-rows"></tbody>
+          </table>
+        </div>
+        <p class="note">Tocca <b>T</b> per metterlo titolare, <b>R</b> per la riserva, di nuovo per toglierlo. <b>C</b> è il capitano (solo tra i titolari). Prezzi e tipologie si cambiano direttamente in tabella; i punti attesi arrivano dalla scheda Punteggi.</p>
+      </section>
+      <aside class="side">
+        <div class="panel pad">
+          <h3>La tua squadra</h3>
+          <div id="squad"></div>
+        </div>
+        <div class="panel pad">
+          <h3>Equilibrio per tipologia</h3>
+          <div class="mix" id="mix"></div>
+          <div class="msgs" id="msgs" style="margin-top:12px"></div>
+        </div>
+        <div class="panel pad">
+          <h3>Rose salvate</h3>
+          <div class="toolbar" style="margin-bottom:10px">
+            <input class="txt" id="nome-rosa" placeholder="Nome della rosa" style="flex:1;min-width:0">
+            <button class="btn sm acc" id="salva-rosa">Salva</button>
+          </div>
+          <div class="saved" id="saved"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- PUNTEGGI -->
+  <div id="tab-punti" class="hide">
+    <div class="kpis kpis6" id="punti-kpis"></div>
+    <section>
+      <div class="section-head">
+        <h2>Punteggi attesi per serata</h2>
+        <div class="toolbar">
+          <div class="seg" id="vista-punti">
+            <button data-v="tutti" class="on">Tutti gli artisti</button>
+            <button data-v="rosa">Solo la mia rosa</button>
+          </div>
+          <button class="btn sm" id="reset-punti">Ripristina i punti di base</button>
+        </div>
+      </div>
+      <div class="panel table-scroll">
+        <table>
+          <thead id="punti-head"></thead>
+          <tbody id="punti-rows"></tbody>
+        </table>
+      </div>
+      <p class="note" id="punti-note"></p>
+    </section>
+    <section>
+      <div class="section-head"><h2>La rosa serata per serata</h2><span class="sub">Contano solo i titolari. Il capitano raddoppia solo i punti classifica.</span></div>
+      <div class="panel table-scroll"><table><thead id="serate-head"></thead><tbody id="serate-rows"></tbody></table></div>
+    </section>
+  </div>
+
+  <!-- REGOLE E DATI -->
+  <div id="tab-regole" class="hide">
+    <div class="layout">
+      <div>
+        <section>
+          <div class="section-head"><h2>Regole della rosa</h2></div>
+          <div class="panel pad" id="regole"></div>
+        </section>
+        <section>
+          <div class="section-head"><h2>Punti classifica finale</h2><span class="sub">Posizione nella classifica del Festival → punti. Il capitano li raddoppia.</span></div>
+          <div class="panel table-scroll"><table><thead><tr><th>Posizione</th><th class="r">Punti</th><th>Posizione</th><th class="r">Punti</th><th>Posizione</th><th class="r">Punti</th></tr></thead><tbody id="tab-classifica"></tbody></table></div>
+          <p class="note">Valori da confermare col regolamento. Si possono cambiare qui e si ricalcola tutto.</p>
+        </section>
+      </div>
+      <aside class="side">
+        <div class="panel pad">
+          <h3>Tipologie</h3>
+          <div class="tipi-edit" id="tipi-edit"></div>
+          <button class="btn sm" id="add-tipo" style="margin-top:10px">+ Aggiungi tipologia</button>
+        </div>
+        <div class="panel pad">
+          <h3>Salva e condividi</h3>
+          <div class="toolbar">
+            <button class="btn acc" id="scarica-app">Scarica il simulatore</button>
+            <button class="btn" id="esporta">Esporta dati</button>
+            <button class="btn" id="importa">Importa dati</button>
+            <button class="btn" id="csv">Tabella per Excel (CSV)</button>
+            <button class="btn danger" id="reset-tutto">Torna alla versione Not So Fanta</button>
+          </div>
+          <p class="note">Le modifiche restano salvate in questo browser. <b>Scarica il simulatore</b> crea un file unico con dentro i tuoi dati: si apre offline con un doppio clic e si può passare ad altri.</p>
+          <input type="file" id="file-in" accept=".json,application/json" class="hide">
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer id="foot"></footer>
+</div>
+
+<script id="dati-base" type="application/json">{"versione": 1, "edizione": "2026-test", "titolo": "FantaSanremo · test 2026", "fonte": "Punti 2026 per serata da smartworld.it; prezzi e tipologie sono segnaposto.", "notaPunti": "Base di test: \u003cb>i bonus sono i punti reali 2026 per serata\u003c/b> (fonte smartworld.it). Finché non abbiamo la tabella dei punti classifica, la posizione finale è vuota e quei punti sono già dentro i bonus della finale. La cella in ambra indica un valore cambiato rispetto alla base. Chiello in finale ha −15 come nella fonte.", "serate": ["Prima", "Seconda", "Terza", "Quarta (cover)", "Finale"], "regole": {"budget": 100, "titolari": 5, "riserve": 2, "moltCapitano": 2}, "classifica": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "tipologie": [{"id": "big", "nome": "Big sicuro", "colore": "#e8b04a", "min": null, "max": null}, {"id": "out", "nome": "Outsider", "colore": "#4cc38a", "min": null, "max": null}, {"id": "eso", "nome": "Esordiente", "colore": "#6aa8ff", "min": null, "max": null}, {"id": "show", "nome": "Showman", "colore": "#ef6b5e", "min": null, "max": null}, {"id": "low", "nome": "Low cost", "colore": "#b48cff", "min": null, "max": null}], "artisti": [{"id": "arisa", "nome": "Arisa", "prezzo": 18, "tipologie": [], "bonus": [60, 40, 85, 55, 85], "posizione": null}, {"id": "bambole-di-pezza", "nome": "Bambole di Pezza", "prezzo": 13, "tipologie": [], "bonus": [120, 95, 30, 275, 50], "posizione": null}, {"id": "chiello", "nome": "Chiello", "prezzo": 15, "tipologie": [], "bonus": [25, 40, 0, 30, -15], "posizione": null}, {"id": "dargen-d-amico", "nome": "Dargen D'Amico", "prezzo": 13, "tipologie": [], "bonus": [110, 150, 0, 110, 114], "posizione": null}, {"id": "ditonellapiaga", "nome": "Ditonellapiaga", "prezzo": 19, "tipologie": [], "bonus": [90, 95, 10, 115, 150], "posizione": null}, {"id": "eddie-brock", "nome": "Eddie Brock", "prezzo": 16, "tipologie": [], "bonus": [75, 10, 105, 65, 165], "posizione": null}, {"id": "elettra-lamborghini", "nome": "Elettra Lamborghini", "prezzo": 13, "tipologie": [], "bonus": [50, 135, 0, 185, 57], "posizione": null}, {"id": "enrico-nigiotti", "nome": "Enrico Nigiotti", "prezzo": 14, "tipologie": [], "bonus": [30, 35, 10, 105, 31], "posizione": null}, {"id": "ermal-meta", "nome": "Ermal Meta", "prezzo": 20, "tipologie": [], "bonus": [45, 120, 30, 90, 59], "posizione": null}, {"id": "fedez-e-masini", "nome": "Fedez e Masini", "prezzo": 15, "tipologie": [], "bonus": [55, 45, 0, 30, 110], "posizione": null}, {"id": "francesco-renga", "nome": "Francesco Renga", "prezzo": 15, "tipologie": [], "bonus": [35, 0, 40, 35, 25], "posizione": null}, {"id": "fulminacci", "nome": "Fulminacci", "prezzo": 13, "tipologie": [], "bonus": [45, 70, 0, 65, 102], "posizione": null}, {"id": "j-ax", "nome": "J-Ax", "prezzo": 22, "tipologie": [], "bonus": [100, 85, 20, 85, 121], "posizione": null}, {"id": "lda-e-aka7even", "nome": "LDA e Aka7even", "prezzo": 16, "tipologie": [], "bonus": [165, 180, 30, 220, 185], "posizione": null}, {"id": "leo-gassmann", "nome": "Leo Gassmann", "prezzo": 13, "tipologie": [], "bonus": [105, 40, 105, 90, 26], "posizione": null}, {"id": "levante", "nome": "Levante", "prezzo": 17, "tipologie": [], "bonus": [55, 35, 0, 60, 68], "posizione": null}, {"id": "luche", "nome": "Luchè", "prezzo": 18, "tipologie": [], "bonus": [45, 0, 95, 45, 52], "posizione": null}, {"id": "malika-ayane", "nome": "Malika Ayane", "prezzo": 15, "tipologie": [], "bonus": [65, 10, 95, 40, 88], "posizione": null}, {"id": "mara-sattei", "nome": "Mara Sattei", "prezzo": 17, "tipologie": [], "bonus": [25, 0, 90, 45, 38], "posizione": null}, {"id": "maria-antonietta-e-colombre", "nome": "Maria Antonietta e Colombre", "prezzo": 14, "tipologie": [], "bonus": [50, 10, 45, 55, 39], "posizione": null}, {"id": "michele-bravi", "nome": "Michele Bravi", "prezzo": 14, "tipologie": [], "bonus": [35, 10, 80, 50, 32], "posizione": null}, {"id": "nayt", "nome": "Nayt", "prezzo": 19, "tipologie": [], "bonus": [40, 55, 0, 35, 45], "posizione": null}, {"id": "patty-pravo", "nome": "Patty Pravo", "prezzo": 13, "tipologie": [], "bonus": [40, 60, 0, 50, 23], "posizione": null}, {"id": "raf", "nome": "Raf", "prezzo": 16, "tipologie": [], "bonus": [15, 0, 20, 65, 30], "posizione": null}, {"id": "sal-da-vinci", "nome": "Sal Da Vinci", "prezzo": 17, "tipologie": [], "bonus": [100, 20, 120, 60, 220], "posizione": null}, {"id": "samurai-jay", "nome": "Samurai Jay", "prezzo": 14, "tipologie": [], "bonus": [60, 30, 145, 130, 147], "posizione": null}, {"id": "sayf", "nome": "Sayf", "prezzo": 24, "tipologie": [], "bonus": [55, 0, 100, 85, 165], "posizione": null}, {"id": "serena-brancale", "nome": "Serena Brancale", "prezzo": 21, "tipologie": [], "bonus": [60, 10, 50, 45, 101], "posizione": null}, {"id": "tommaso-paradiso", "nome": "Tommaso Paradiso", "prezzo": 16, "tipologie": [], "bonus": [35, 45, 0, 55, 73], "posizione": null}, {"id": "tredici-pietro", "nome": "Tredici Pietro", "prezzo": 20, "tipologie": [], "bonus": [10, 0, 20, 75, 59], "posizione": null}]}</script>
+<script id="dati-utente" type="application/json">null</script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const n = v => v == null || isNaN(v) ? "–" : Number(v).toLocaleString("it-IT", { maximumFractionDigits: 1 });
+const clone = o => JSON.parse(JSON.stringify(o));
+const BASE = JSON.parse($("#dati-base").textContent);
+const KEY = "nsf-simulatore-" + BASE.edizione;
+
+/* ---------- stato ---------- */
+let S = (() => {
+  /* vince la versione modificata più di recente: quella salvata nel browser o quella dentro il file scaricato */
+  const ok = d => d && d.versione === BASE.versione && d.artisti ? d : null;
+  const embedded = ok(JSON.parse($("#dati-utente").textContent));
+  let ls = null; try { ls = ok(JSON.parse(localStorage.getItem(KEY))); } catch {}
+  if (ls && embedded) return (ls.agg || 0) >= (embedded.agg || 0) ? ls : embedded;
+  return ls || embedded || fresh();
+})();
+function fresh() {
+  const s = clone(BASE);
+  s.rosa = {};           // id -> "T" | "R"
+  s.capitano = null;
+  s.salvate = [];
+  return s;
+}
+let saveT;
+function save() { clearTimeout(saveT); saveT = setTimeout(() => { S.agg = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }, 150); }
+const baseArt = id => BASE.artisti.find(a => a.id === id);
+const tipo = id => S.tipologie.find(t => t.id === id);
+
+/* ---------- calcoli ---------- */
+const NS = () => S.serate.length;
+const ptsClass = a => a.posizione ? (S.classifica[a.posizione - 1] ?? 0) : 0;
+const bonusTot = a => a.bonus.reduce((x, y) => x + (Number(y) || 0), 0);
+const attesi = a => bonusTot(a) + ptsClass(a);
+/* punti di un artista in una serata (indice), con o senza capitano: la classifica finale cade nell'ultima serata */
+function serata(a, i, cap) {
+  let v = Number(a.bonus[i]) || 0;
+  if (i === NS() - 1) v += ptsClass(a) * (cap ? S.regole.moltCapitano : 1);
+  return v;
+}
+function squadra() {
+  const ids = Object.keys(S.rosa).filter(id => S.artisti.some(a => a.id === id));
+  const arts = ids.map(id => S.artisti.find(a => a.id === id));
+  const tit = arts.filter(a => S.rosa[a.id] === "T"), ris = arts.filter(a => S.rosa[a.id] === "R");
+  const spesa = arts.reduce((x, a) => x + (Number(a.prezzo) || 0), 0);
+  const perSerata = S.serate.map((_, i) => tit.reduce((x, a) => x + serata(a, i, a.id === S.capitano), 0));
+  const totale = perSerata.reduce((x, y) => x + y, 0);
+  return { arts, tit, ris, spesa, perSerata, totale };
+}
+function controlli(q) {
+  const R = S.regole, out = [];
+  if (q.spesa > R.budget) out.push(["bad", `Sei oltre il budget di ${n(q.spesa - R.budget)} baudi.`]);
+  if (q.tit.length > R.titolari) out.push(["bad", `Troppi titolari: ${q.tit.length} su ${R.titolari}.`]);
+  if (q.ris.length > R.riserve) out.push(["bad", `Troppe riserve: ${q.ris.length} su ${R.riserve}.`]);
+  if (q.tit.length && !S.capitano) out.push(["bad", "Manca il capitano."]);
+  for (const t of S.tipologie) {
+    const c = q.arts.filter(a => a.tipologie.includes(t.id)).length;
+    if (t.min != null && t.min !== "" && c < t.min) out.push(["bad", `${t.nome}: ne hai ${c}, minimo consigliato ${t.min}.`]);
+    if (t.max != null && t.max !== "" && c > t.max) out.push(["bad", `${t.nome}: ne hai ${c}, massimo consigliato ${t.max}.`]);
+  }
+  const completa = q.tit.length === R.titolari && q.ris.length === R.riserve;
+  if (completa && !out.length) out.push(["good", "Rosa completa e dentro le regole."]);
+  else if (!completa) out.push(["", `Mancano ${Math.max(0, R.titolari - q.tit.length)} titolari e ${Math.max(0, R.riserve - q.ris.length)} riserve.`]);
+  return out;
+}
+
+/* ---------- render: rosa ---------- */
+let sortK = "prezzo", sortDir = -1, filtroTipo = "";
+function renderRosa() {
+  const q = squadra(), R = S.regole;
+  const resid = R.budget - q.spesa;
+  $("#rosa-kpis").innerHTML = [
+    ["Baudi spesi", n(q.spesa), `su ${R.budget}`, q.spesa > R.budget ? "warn" : ""],
+    ["Baudi residui", n(resid), resid < 0 ? "sforato" : "ancora da spendere", resid < 0 ? "warn" : "ok"],
+    ["Titolari", `${q.tit.length}/${R.titolari}`, `riserve ${q.ris.length}/${R.riserve}`, ""],
+    ["Capitano", S.capitano ? esc(S.artisti.find(a => a.id === S.capitano)?.nome) : "–", "raddoppia i punti classifica", ""],
+    ["Punti attesi", n(q.totale), "titolari, capitano incluso", "acc"],
+  ].map(([l, v, h, c]) => `<div class="kpi ${c}"><div class="label">${l}</div><div class="num-big" style="${String(v).length > 12 ? "font-size:20px" : ""}">${v}</div><div class="hint">${h}</div></div>`).join("");
+
+  const rows = S.artisti.filter(a => !filtroTipo || a.tipologie.includes(filtroTipo)).map(a => ({ a, attesi: attesi(a), resa: a.prezzo ? attesi(a) / a.prezzo : 0 }));
+  rows.sort((x, y) => {
+    const vx = sortK === "nome" ? x.a.nome : sortK === "prezzo" ? +x.a.prezzo : x[sortK];
+    const vy = sortK === "nome" ? y.a.nome : sortK === "prezzo" ? +y.a.prezzo : y[sortK];
+    return (typeof vx === "string" ? vx.localeCompare(vy) : vx - vy) * sortDir;
+  });
+  document.querySelectorAll("#tab-rosa th[data-k]").forEach(th => th.classList.toggle("sorted", th.dataset.k === sortK));
+  $("#rosa-rows").innerHTML = rows.map(({ a, attesi, resa }) => {
+    const r = S.rosa[a.id];
+    return `<tr class="${r ? "in" : ""}" data-id="${a.id}">
+      <td><div class="seg"><button class="tit ${r === "T" ? "on" : ""}" data-role="T">T</button><button class="ris ${r === "R" ? "on" : ""}" data-role="R">R</button></div></td>
+      <td class="c"><button class="cap ${S.capitano === a.id ? "on" : ""}" data-cap ${r === "T" ? "" : "disabled"}>C</button></td>
+      <td class="artist-name">${esc(a.nome)}</td>
+      <td class="r"><input class="num sm ${+a.prezzo !== +baseArt(a.id)?.prezzo ? "changed" : ""}" type="number" min="0" data-prezzo value="${a.prezzo}"></td>
+      <td style="white-space:normal;min-width:220px">${S.tipologie.map(t => `<button class="chip ${a.tipologie.includes(t.id) ? "on" : ""}" style="--c:${t.colore}" data-tipo="${t.id}">${esc(t.nome)}</button>`).join("")}</td>
+      <td class="r">${n(attesi)}</td>
+      <td class="r hide-sm">${resa ? resa.toLocaleString("it-IT", { maximumFractionDigits: 1 }) : "–"}</td>
+    </tr>`;
+  }).join("");
+
+  const role = a => a.id === S.capitano ? "Cap" : S.rosa[a.id] === "T" ? "Tit" : "Ris";
+  const list = [...q.tit, ...q.ris];
+  $("#squad").innerHTML = (list.length ? list.map(a => `<div class="squad-row"><span class="role">${role(a)}</span><span class="artist-name">${esc(a.nome)}</span><span class="sub">${n(a.prezzo)} B · ${n(S.rosa[a.id] === "T" ? attesi(a) + (a.id === S.capitano ? ptsClass(a) * (S.regole.moltCapitano - 1) : 0) : 0)} pt</span></div>`).join("") : `<p class="note">Nessun artista scelto. Parti dalla tabella.</p>`)
+    + `<div class="bar ${q.spesa > R.budget ? "over" : ""}"><i style="width:${Math.min(100, q.spesa / R.budget * 100)}%"></i></div><div class="note">${n(q.spesa)} / ${R.budget} baudi</div>`;
+
+  $("#mix").innerHTML = S.tipologie.map(t => {
+    const c = q.arts.filter(a => a.tipologie.includes(t.id)).length;
+    const lim = [t.min !== "" && t.min != null ? "min " + t.min : "", t.max !== "" && t.max != null ? "max " + t.max : ""].filter(Boolean).join(" · ");
+    return `<div class="mix-row" style="--c:${t.colore}"><span><span class="dot"></span>${esc(t.nome)} ${lim ? `<span class="note">(${lim})</span>` : ""}</span><b>${c}</b></div>`;
+  }).join("") || `<p class="note">Nessuna tipologia. Aggiungile in Regole e dati.</p>`;
+  $("#msgs").innerHTML = controlli(q).map(([c, t]) => `<div class="msg ${c}">${esc(t)}</div>`).join("");
+
+  $("#saved").innerHTML = S.salvate.length ? S.salvate.map((s, i) => {
+    const nomi = Object.keys(s.rosa).map(id => (id === s.capitano ? "©" : "") + (S.artisti.find(a => a.id === id)?.nome || id) + (s.rosa[id] === "R" ? " (R)" : ""));
+    const tot = totaleDi(s);
+    return `<div class="saved-card"><b>${esc(s.nome)}</b><span class="tot">${n(tot.totale)}</span><span class="names">${esc(nomi.join(", "))} · ${n(tot.spesa)} baudi</span>
+      <span class="toolbar" style="grid-column:1/-1"><button class="btn sm" data-carica="${i}">Carica</button><button class="btn sm danger" data-elimina="${i}">Elimina</button></span></div>`;
+  }).join("") : `<p class="note">Salva qui le rose da confrontare: il totale si aggiorna se cambi prezzi o punti.</p>`;
+}
+function totaleDi(s) {
+  const keep = [S.rosa, S.capitano];
+  S.rosa = s.rosa; S.capitano = s.capitano;
+  const q = squadra();
+  [S.rosa, S.capitano] = keep;
+  return q;
+}
+
+/* ---------- render: punteggi ---------- */
+let vistaPunti = "tutti";
+function renderPunti() {
+  const q = squadra();
+  const ultima = NS() - 1;
+  $("#punti-head").innerHTML = `<tr><th>Artista</th><th class="c">Rosa</th>${S.serate.map(s => `<th class="r bl">${esc(s)}<br><span style="font-weight:400;text-transform:none;letter-spacing:0">bonus</span></th>`).join("")}<th class="r bl">Pos. finale</th><th class="r">Punti classifica</th><th class="r bl">Totale</th></tr>`;
+  const arts = S.artisti.filter(a => vistaPunti === "tutti" || S.rosa[a.id]);
+  $("#punti-rows").innerHTML = arts.map(a => {
+    const b = baseArt(a.id);
+    const r = S.rosa[a.id], isCap = S.capitano === a.id;
+    const tot = attesi(a) + (isCap && r === "T" ? ptsClass(a) * (S.regole.moltCapitano - 1) : 0);
+    return `<tr class="${r ? "in" : ""}" data-id="${a.id}">
+      <td class="artist-name">${esc(a.nome)}</td>
+      <td class="c sub">${isCap ? "Cap" : r === "T" ? "Tit" : r === "R" ? "Ris" : ""}</td>
+      ${a.bonus.map((v, i) => `<td class="r bl"><input class="num ${b && +v !== +b.bonus[i] ? "changed" : ""}" type="number" data-bonus="${i}" value="${v}"></td>`).join("")}
+      <td class="r bl"><input class="num sm ${b && +a.posizione !== +b.posizione ? "changed" : ""}" type="number" min="1" max="${S.classifica.length}" data-pos value="${a.posizione ?? ""}"></td>
+      <td class="r ${isCap ? "capv" : ""}">${n(ptsClass(a) * (isCap && r === "T" ? S.regole.moltCapitano : 1))}${isCap && r === "T" ? " ×" + S.regole.moltCapitano : ""}</td>
+      <td class="r bl tot">${n(tot)}</td></tr>`;
+  }).join("") || `<tr><td colspan="${NS() + 5}" class="sub">La rosa è vuota: sceglila nella scheda Rosa.</td></tr>`;
+  $("#punti-note").innerHTML = BASE.notaPunti || "";
+
+  $("#punti-kpis").innerHTML = [
+    ...S.serate.map((s, i) => [s, n(q.perSerata[i]), "punti della rosa"]),
+  ].concat([["Totale", n(q.totale), q.tit.length ? `${q.tit.length} titolari` : "rosa vuota", "acc"]])
+    .map(([l, v, h, c]) => `<div class="kpi ${c || ""}"><div class="label">${esc(l)}</div><div class="num-big">${v}</div><div class="hint">${h}</div></div>`).join("");
+
+  $("#serate-head").innerHTML = `<tr><th>Titolare</th>${S.serate.map(s => `<th class="r">${esc(s)}</th>`).join("")}<th class="r">Totale</th></tr>`;
+  $("#serate-rows").innerHTML = q.tit.map(a => {
+    const cap = a.id === S.capitano;
+    const v = S.serate.map((_, i) => serata(a, i, cap));
+    return `<tr><td class="artist-name">${esc(a.nome)}${cap ? ' <span class="sub">(C)</span>' : ""}</td>${v.map(x => `<td class="r">${n(x)}</td>`).join("")}<td class="r tot">${n(v.reduce((x, y) => x + y, 0))}</td></tr>`;
+  }).join("") + (q.tit.length ? `<tr><td class="artist-name" style="color:var(--acc)">Rosa</td>${q.perSerata.map(x => `<td class="r tot" style="color:var(--acc)">${n(x)}</td>`).join("")}<td class="r tot" style="color:var(--acc)">${n(q.totale)}</td></tr>` : `<tr><td colspan="${NS() + 2}" class="sub">Nessun titolare in rosa.</td></tr>`);
+}
+
+/* ---------- render: regole ---------- */
+function renderRegole() {
+  const R = S.regole;
+  const f = (k, l, h) => `<label style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)"><span>${l}<br><span class="note">${h}</span></span><input class="num" type="number" min="0" data-regola="${k}" value="${R[k]}"></label>`;
+  $("#regole").innerHTML = f("budget", "Budget", "Baudi a disposizione") + f("titolari", "Titolari", "Artisti che fanno punti") + f("riserve", "Riserve", "In panchina, non fanno punti") + f("moltCapitano", "Moltiplicatore capitano", "Si applica solo ai punti classifica");
+  const c = S.classifica, third = Math.ceil(c.length / 3);
+  let h = "";
+  for (let i = 0; i < third; i++) {
+    h += "<tr>" + [i, i + third, i + 2 * third].map(j => j < c.length ? `<td>${j + 1}°</td><td class="r"><input class="num sm" type="number" data-class="${j}" value="${c[j]}"></td>` : "<td></td><td></td>").join("") + "</tr>";
+  }
+  $("#tab-classifica").innerHTML = h;
+  $("#tipi-edit").innerHTML = `<div class="note" style="display:grid;grid-template-columns:26px 1fr 30px;gap:6px"><span></span><span>Nome · min / max in rosa</span></div>` + S.tipologie.map(t => `<div class="row" data-tid="${t.id}"><input type="color" value="${t.colore}" data-tcol><span style="display:flex;gap:4px"><input class="txt" style="flex:1;min-width:0" value="${esc(t.nome)}" data-tnome><input class="num sm" type="number" min="0" placeholder="min" value="${t.min ?? ""}" data-tmin><input class="num sm" type="number" min="0" placeholder="max" value="${t.max ?? ""}" data-tmax></span><button class="btn sm danger" data-tdel title="Elimina">×</button></div>`).join("");
+}
+
+function renderAll() {
+  $("#titolo").textContent = S.titolo;
+  const sel = $("#filtro-tipo");
+  sel.innerHTML = `<option value="">Tutte le tipologie</option>` + S.tipologie.map(t => `<option value="${t.id}" ${filtroTipo === t.id ? "selected" : ""}>${esc(t.nome)}</option>`).join("");
+  renderRosa(); renderPunti(); renderRegole();
+  $("#foot").innerHTML = `Simulatore FantaSanremo · Not So Fanta · © ${new Date().getFullYear()} Not So Fanta. ${esc(S.fonte)} Strumento non ufficiale, non affiliato a FantaSanremo.`;
+}
+const refresh = () => { save(); renderRosa(); renderPunti(); };
+
+/* ---------- eventi ---------- */
+$("#nav").onclick = e => {
+  const t = e.target.closest("button"); if (!t) return;
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b === t));
+  ["rosa", "punti", "regole"].forEach(k => $("#tab-" + k).classList.toggle("hide", k !== t.dataset.tab));
+  if (t.dataset.tab !== "regole") renderAll();
+};
+document.querySelectorAll("#tab-rosa th[data-k]").forEach(th => th.onclick = () => {
+  if (sortK === th.dataset.k) sortDir *= -1; else { sortK = th.dataset.k; sortDir = th.dataset.k === "nome" ? 1 : -1; }
+  renderRosa();
+});
+$("#filtro-tipo").onchange = e => { filtroTipo = e.target.value; renderRosa(); };
+$("#rosa-rows").addEventListener("click", e => {
+  const tr = e.target.closest("tr"); if (!tr) return;
+  const id = tr.dataset.id, a = S.artisti.find(x => x.id === id);
+  const rb = e.target.closest("[data-role]");
+  if (rb) {
+    const role = rb.dataset.role;
+    if (S.rosa[id] === role) delete S.rosa[id]; else S.rosa[id] = role;
+    if (S.capitano === id && S.rosa[id] !== "T") S.capitano = null;
+  } else if (e.target.closest("[data-cap]")) {
+    S.capitano = S.capitano === id ? null : id;
+  } else if (e.target.closest("[data-tipo]")) {
+    const t = e.target.closest("[data-tipo]").dataset.tipo;
+    a.tipologie = a.tipologie.includes(t) ? a.tipologie.filter(x => x !== t) : [...a.tipologie, t];
+  } else return;
+  refresh();
+});
+$("#rosa-rows").addEventListener("change", e => {
+  if (!e.target.matches("[data-prezzo]")) return;
+  const a = S.artisti.find(x => x.id === e.target.closest("tr").dataset.id);
+  a.prezzo = Number(e.target.value) || 0; refresh();
+});
+$("#svuota").onclick = () => { S.rosa = {}; S.capitano = null; refresh(); };
+$("#salva-rosa").onclick = () => {
+  if (!Object.keys(S.rosa).length) return;
+  const nome = $("#nome-rosa").value.trim() || `Rosa ${S.salvate.length + 1}`;
+  S.salvate.push({ nome, rosa: clone(S.rosa), capitano: S.capitano });
+  $("#nome-rosa").value = ""; refresh();
+};
+$("#saved").onclick = e => {
+  const c = e.target.closest("[data-carica]"), d = e.target.closest("[data-elimina]");
+  if (c) { const s = S.salvate[+c.dataset.carica]; S.rosa = clone(s.rosa); S.capitano = s.capitano; }
+  else if (d) S.salvate.splice(+d.dataset.elimina, 1); else return;
+  refresh();
+};
+$("#vista-punti").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  vistaPunti = b.dataset.v;
+  document.querySelectorAll("#vista-punti button").forEach(x => x.classList.toggle("on", x === b));
+  renderPunti();
+};
+$("#punti-rows").addEventListener("change", e => {
+  const tr = e.target.closest("tr"); const a = S.artisti.find(x => x.id === tr?.dataset.id); if (!a) return;
+  if (e.target.matches("[data-bonus]")) a.bonus[+e.target.dataset.bonus] = Number(e.target.value) || 0;
+  else if (e.target.matches("[data-pos]")) a.posizione = e.target.value === "" ? null : Math.max(1, Math.min(S.classifica.length, Number(e.target.value)));
+  refresh();
+});
+$("#reset-punti").onclick = () => {
+  if (!confirm("Riportare bonus e posizioni ai valori di base? Prezzi, tipologie e rose restano.")) return;
+  for (const a of S.artisti) { const b = baseArt(a.id); if (b) { a.bonus = clone(b.bonus); a.posizione = b.posizione; } }
+  S.classifica = clone(BASE.classifica); refresh(); renderRegole();
+};
+$("#tab-regole").addEventListener("change", e => {
+  const t = e.target;
+  if (t.matches("[data-regola]")) S.regole[t.dataset.regola] = Number(t.value) || 0;
+  else if (t.matches("[data-class]")) S.classifica[+t.dataset.class] = Number(t.value) || 0;
+  else if (t.closest("[data-tid]")) {
+    const tp = tipo(t.closest("[data-tid]").dataset.tid);
+    if (t.matches("[data-tnome]")) tp.nome = t.value.trim() || tp.nome;
+    if (t.matches("[data-tcol]")) tp.colore = t.value;
+    if (t.matches("[data-tmin]")) tp.min = t.value === "" ? null : Number(t.value);
+    if (t.matches("[data-tmax]")) tp.max = t.value === "" ? null : Number(t.value);
+  } else return;
+  save(); renderAll();
+});
+$("#tab-regole").addEventListener("click", e => {
+  const d = e.target.closest("[data-tdel]"); if (!d) return;
+  const id = d.closest("[data-tid]").dataset.tid;
+  S.tipologie = S.tipologie.filter(t => t.id !== id);
+  S.artisti.forEach(a => a.tipologie = a.tipologie.filter(x => x !== id));
+  save(); renderAll();
+});
+$("#add-tipo").onclick = () => {
+  const cols = ["#e8b04a", "#4cc38a", "#6aa8ff", "#ef6b5e", "#b48cff", "#5ed0d0", "#ff9f5a", "#d8d5cc"];
+  S.tipologie.push({ id: "t" + Date.now().toString(36), nome: "Nuova tipologia", colore: cols[S.tipologie.length % cols.length], min: null, max: null });
+  save(); renderAll();
+};
+
+/* ---------- salvataggi ---------- */
+function download(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+$("#esporta").onclick = () => download(`simulatore-fantasanremo-${BASE.edizione}.json`, JSON.stringify(S, null, 2), "application/json");
+$("#importa").onclick = () => $("#file-in").click();
+$("#file-in").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (!d.artisti || !d.regole) throw 0;
+    S = d; S.versione = BASE.versione; save(); renderAll();
+  } catch { alert("File non valido: serve un file esportato da questo simulatore."); }
+  e.target.value = "";
+};
+$("#csv").onclick = () => {
+  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const head = ["Artista", "Baudi", "Tipologie", "Rosa", ...S.serate.map(s => "Bonus " + s), "Posizione finale", "Punti classifica", "Totale atteso"];
+  const rows = S.artisti.map(a => [a.nome, a.prezzo, a.tipologie.map(t => tipo(t)?.nome).join(" / "), a.id === S.capitano ? "Capitano" : S.rosa[a.id] === "T" ? "Titolare" : S.rosa[a.id] === "R" ? "Riserva" : "", ...a.bonus, a.posizione ?? "", ptsClass(a), attesi(a)]);
+  download(`simulatore-fantasanremo-${BASE.edizione}.csv`, "\ufeff" + [head, ...rows].map(r => r.map(q).join(";")).join("\r\n"), "text/csv");
+};
+$("#scarica-app").onclick = () => {
+  const doc = document.documentElement.cloneNode(true);
+  S.agg = Date.now(); save();
+  doc.querySelector("#dati-utente").textContent = JSON.stringify(S).replace(/</g, "\\u003c");
+  ["#rosa-rows", "#punti-rows", "#punti-head", "#serate-head", "#serate-rows", "#saved", "#squad", "#mix", "#msgs", "#rosa-kpis", "#punti-kpis", "#regole", "#tab-classifica", "#tipi-edit", "#foot"].forEach(s => { const el = doc.querySelector(s); if (el) el.innerHTML = ""; });
+  download(`simulatore-fantasanremo-${BASE.edizione}.html`, "<!DOCTYPE html>\n" + doc.outerHTML, "text/html");
+};
+$("#reset-tutto").onclick = () => {
+  if (!confirm("Cancellare tutte le tue modifiche (prezzi, tipologie, punti, rose salvate) e tornare alla versione Not So Fanta?")) return;
+  S = fresh(); try { localStorage.removeItem(KEY); } catch {} renderAll();
+};
+
+renderAll();
+</script>
+</body>
+</html>

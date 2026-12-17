@@ -1,0 +1,511 @@
+{
+ "versione": 1,
+ "edizione": "2026-test",
+ "titolo": "FantaSanremo · test 2026",
+ "fonte": "Punti 2026 per serata da smartworld.it; prezzi e tipologie sono segnaposto.",
+ "notaPunti": "Base di test: <b>i bonus sono i punti reali 2026 per serata</b> (fonte smartworld.it). Finché non abbiamo la tabella dei punti classifica, la posizione finale è vuota e quei punti sono già dentro i bonus della finale. La cella in ambra indica un valore cambiato rispetto alla base. Chiello in finale ha −15 come nella fonte.",
+ "serate": [
+  "Prima",
+  "Seconda",
+  "Terza",
+  "Quarta (cover)",
+  "Finale"
+ ],
+ "regole": {
+  "budget": 100,
+  "titolari": 5,
+  "riserve": 2,
+  "moltCapitano": 2
+ },
+ "classifica": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "tipologie": [
+  {
+   "id": "big",
+   "nome": "Big sicuro",
+   "colore": "#e8b04a",
+   "min": null,
+   "max": null
+  },
+  {
+   "id": "out",
+   "nome": "Outsider",
+   "colore": "#4cc38a",
+   "min": null,
+   "max": null
+  },
+  {
+   "id": "eso",
+   "nome": "Esordiente",
+   "colore": "#6aa8ff",
+   "min": null,
+   "max": null
+  },
+  {
+   "id": "show",
+   "nome": "Showman",
+   "colore": "#ef6b5e",
+   "min": null,
+   "max": null
+  },
+  {
+   "id": "low",
+   "nome": "Low cost",
+   "colore": "#b48cff",
+   "min": null,
+   "max": null
+  }
+ ],
+ "artisti": [
+  {
+   "id": "arisa",
+   "nome": "Arisa",
+   "prezzo": 18,
+   "tipologie": [],
+   "bonus": [
+    60,
+    40,
+    85,
+    55,
+    85
+   ],
+   "posizione": null
+  },
+  {
+   "id": "bambole-di-pezza",
+   "nome": "Bambole di Pezza",
+   "prezzo": 13,
+   "tipologie": [],
+   "bonus": [
+    120,
+    95,
+    30,
+    275,
+    50
+   ],
+   "posizione": null
+  },
+  {
+   "id": "chiello",
+   "nome": "Chiello",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    25,
+    40,
+    0,
+    30,
+    -15
+   ],
+   "posizione": null
+  },
+  {
+   "id": "dargen-d-amico",
+   "nome": "Dargen D'Amico",
+   "prezzo": 13,
+   "tipologie": [],
+   "bonus": [
+    110,
+    150,
+    0,
+    110,
+    114
+   ],
+   "posizione": null
+  },
+  {
+   "id": "ditonellapiaga",
+   "nome": "Ditonellapiaga",
+   "prezzo": 19,
+   "tipologie": [],
+   "bonus": [
+    90,
+    95,
+    10,
+    115,
+    150
+   ],
+   "posizione": null
+  },
+  {
+   "id": "eddie-brock",
+   "nome": "Eddie Brock",
+   "prezzo": 16,
+   "tipologie": [],
+   "bonus": [
+    75,
+    10,
+    105,
+    65,
+    165
+   ],
+   "posizione": null
+  },
+  {
+   "id": "elettra-lamborghini",
+   "nome": "Elettra Lamborghini",
+   "prezzo": 13,
+   "tipologie": [],
+   "bonus": [
+    50,
+    135,
+    0,
+    185,
+    57
+   ],
+   "posizione": null
+  },
+  {
+   "id": "enrico-nigiotti",
+   "nome": "Enrico Nigiotti",
+   "prezzo": 14,
+   "tipologie": [],
+   "bonus": [
+    30,
+    35,
+    10,
+    105,
+    31
+   ],
+   "posizione": null
+  },
+  {
+   "id": "ermal-meta",
+   "nome": "Ermal Meta",
+   "prezzo": 20,
+   "tipologie": [],
+   "bonus": [
+    45,
+    120,
+    30,
+    90,
+    59
+   ],
+   "posizione": null
+  },
+  {
+   "id": "fedez-e-masini",
+   "nome": "Fedez e Masini",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    55,
+    45,
+    0,
+    30,
+    110
+   ],
+   "posizione": null
+  },
+  {
+   "id": "francesco-renga",
+   "nome": "Francesco Renga",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    35,
+    0,
+    40,
+    35,
+    25
+   ],
+   "posizione": null
+  },
+  {
+   "id": "fulminacci",
+   "nome": "Fulminacci",
+   "prezzo": 13,
+   "tipologie": [],
+   "bonus": [
+    45,
+    70,
+    0,
+    65,
+    102
+   ],
+   "posizione": null
+  },
+  {
+   "id": "j-ax",
+   "nome": "J-Ax",
+   "prezzo": 22,
+   "tipologie": [],
+   "bonus": [
+    100,
+    85,
+    20,
+    85,
+    121
+   ],
+   "posizione": null
+  },
+  {
+   "id": "lda-e-aka7even",
+   "nome": "LDA e Aka7even",
+   "prezzo": 16,
+   "tipologie": [],
+   "bonus": [
+    165,
+    180,
+    30,
+    220,
+    185
+   ],
+   "posizione": null
+  },
+  {
+   "id": "leo-gassmann",
+   "nome": "Leo Gassmann",
+   "prezzo": 13,
+   "tipologie": [],
+   "bonus": [
+    105,
+    40,
+    105,
+    90,
+    26
+   ],
+   "posizione": null
+  },
+  {
+   "id": "levante",
+   "nome": "Levante",
+   "prezzo": 17,
+   "tipologie": [],
+   "bonus": [
+    55,
+    35,
+    0,
+    60,
+    68
+   ],
+   "posizione": null
+  },
+  {
+   "id": "luche",
+   "nome": "Luchè",
+   "prezzo": 18,
+   "tipologie": [],
+   "bonus": [
+    45,
+    0,
+    95,
+    45,
+    52
+   ],
+   "posizione": null
+  },
+  {
+   "id": "malika-ayane",
+   "nome": "Malika Ayane",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    65,
+    10,
+    95,
+    40,
+    88
+   ],
+   "posizione": null
+  },
+  {
+   "id": "mara-sattei",
+   "nome": "Mara Sattei",
+   "prezzo": 17,
+   "tipologie": [],
+   "bonus": [
+    25,
+    0,
+    90,
+    45,
+    38
+   ],
+   "posizione": null
+  },
+  {
+   "id": "maria-antonietta-e-colombre",
+   "nome": "Maria Antonietta e Colombre",
+   "prezzo": 14,
+   "tipologie": [],
+   "bonus": [
+    50,
+    10,
+    45,
+    55,
+    39
+   ],
+   "posizione": null
+  },
+  {
+   "id": "michele-bravi",
+   "nome": "Michele Bravi",
+   "prezzo": 14,
+   "tipologie": [],
+   "bonus": [
+    35,
+    10,
+    80,
+    50,
+    32
+   ],
+   "posizione": null
+  },
+  {
+   "id": "nayt",
+   "nome": "Nayt",
+   "prezzo": 19,
+   "tipologie": [],
+   "bonus": [
+    40,
+    55,
+    0,
+    35,
+    45
+   ],
+   "posizione": null
+  },
+  {
+   "id": "patty-pravo",
+   "nome": "Patty Pravo",
+   "prezzo": 13,
+   "tipologie": [],
+   "bonus": [
+    40,
+    60,
+    0,
+    50,
+    23
+   ],
+   "posizione": null
+  },
+  {
+   "id": "raf",
+   "nome": "Raf",
+   "prezzo": 16,
+   "tipologie": [],
+   "bonus": [
+    15,
+    0,
+    20,
+    65,
+    30
+   ],
+   "posizione": null
+  },
+  {
+   "id": "sal-da-vinci",
+   "nome": "Sal Da Vinci",
+   "prezzo": 17,
+   "tipologie": [],
+   "bonus": [
+    100,
+    20,
+    120,
+    60,
+    220
+   ],
+   "posizione": null
+  },
+  {
+   "id": "samurai-jay",
+   "nome": "Samurai Jay",
+   "prezzo": 14,
+   "tipologie": [],
+   "bonus": [
+    60,
+    30,
+    145,
+    130,
+    147
+   ],
+   "posizione": null
+  },
+  {
+   "id": "sayf",
+   "nome": "Sayf",
+   "prezzo": 24,
+   "tipologie": [],
+   "bonus": [
+    55,
+    0,
+    100,
+    85,
+    165
+   ],
+   "posizione": null
+  },
+  {
+   "id": "serena-brancale",
+   "nome": "Serena Brancale",
+   "prezzo": 21,
+   "tipologie": [],
+   "bonus": [
+    60,
+    10,
+    50,
+    45,
+    101
+   ],
+   "posizione": null
+  },
+  {
+   "id": "tommaso-paradiso",
+   "nome": "Tommaso Paradiso",
+   "prezzo": 16,
+   "tipologie": [],
+   "bonus": [
+    35,
+    45,
+    0,
+    55,
+    73
+   ],
+   "posizione": null
+  },
+  {
+   "id": "tredici-pietro",
+   "nome": "Tredici Pietro",
+   "prezzo": 20,
+   "tipologie": [],
+   "bonus": [
+    10,
+    0,
+    20,
+    75,
+    59
+   ],
+   "posizione": null
+  }
+ ]
+}
