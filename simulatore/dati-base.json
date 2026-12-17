@@ -1,5 +1,5 @@
 {
- "versione": 3,
+ "versione": 4,
  "edizione": "2026-test",
  "titolo": "FantaSanremo · test 2026",
  "fonte": "Punti 2026 per serata da smartworld.it, classifica finale Sanremo 2026 da LaPresse, quotazioni e tipologie 2026 di Not So Fanta.",
@@ -563,7 +563,9 @@
    "id": "tredici-pietro",
    "nome": "Tredici Pietro",
    "prezzo": 13,
-   "tipologie": [],
+   "tipologie": [
+    "cuore"
+   ],
    "bonus": [
     10,
     0,
