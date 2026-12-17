@@ -70,7 +70,7 @@ select { background: var(--panel-2); border: 1px solid var(--line); border-radiu
 .cap.on { background: var(--acc); color: #111; border-color: var(--acc); }
 .cap:disabled { opacity: .25; cursor: default; }
 .chip { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--faint); background: none; cursor: pointer; margin: 1px 2px 1px 0; font-family: inherit; }
-.chip.on { color: #111; background: var(--c); border-color: var(--c); font-weight: 600; }
+.chip.on { color: color-mix(in srgb, var(--c) 55%, #fff); background: color-mix(in srgb, var(--c) 16%, transparent); border-color: color-mix(in srgb, var(--c) 40%, transparent); font-weight: 600; }
 .chip.ro { cursor: default; }
 .layout { display: grid; grid-template-columns: 1fr 340px; gap: 16px; align-items: start; }
 .side { position: sticky; top: 14px; display: grid; gap: 14px; }
