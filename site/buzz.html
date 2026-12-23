@@ -20,9 +20,11 @@
     <div class="bz-controls">
       <div class="bz-legend" id="legend"></div>
       <div class="bz-row">
-        <label class="bz-switch" title="Passa dalla scala logaritmica (compatta) a quella reale (proporzionale)">
-          <input type="checkbox" id="scale"><span class="bz-knob"></span><span>Scala reale</span>
-        </label>
+        <div class="bz-seg" id="scale" title="Altezza delle candele">
+          <button data-v="0" class="on" title="Valore, scala logaritmica: compatta">Log</button>
+          <button data-v="1" title="Valore, scala reale: proporzionale">Reale</button>
+          <button data-v="2" title="Crescita % dalla prima rilevazione visibile, stessa scala per tutti i social">Crescita %</button>
+        </div>
         <label class="bz-switch" title="Solo la settimana prima e quella del Festival">
           <input type="checkbox" id="sanr"><span class="bz-knob"></span><span>Solo periodo Sanremo</span>
         </label>

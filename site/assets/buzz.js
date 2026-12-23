@@ -83,6 +83,26 @@ const scale = PIATTAFORME.map((p, pi) => {
 const hLog = (pi, v) => { const s = scale[pi]; return s.lmax === s.lmin ? H_MAX : H_MIN + (Math.log10(v) - s.lmin) / (s.lmax - s.lmin) * (H_MAX - H_MIN); };
 const hLin = (pi, v) => Math.max(0.025, v / scale[pi].max * H_MAX);
 
+/* modalità "Crescita %": altezza = crescita rispetto alla prima colonna visibile, scala comune a tutti i social.
+   Le candele in calo scendono sotto il pavimento. */
+let cre = { basi: [], gmax: 0.05, d0: null }, crePrima = cre;
+function calcolaCrescita(vs) {
+  const cols = date.map((_, c) => c).filter(c => vs[c] && !futura(c));
+  const basi = PIATTAFORME.map((_, pi) => artisti.map((_, ai) => { for (const c of cols) { const v = valore[pi][ai][c]; if (v) return v; } return null; }));
+  let gmax = 0.05;
+  PIATTAFORME.forEach((_, pi) => artisti.forEach((_, ai) => cols.forEach(c => {
+    const v = valore[pi][ai][c], b = basi[pi][ai]; if (v && b) gmax = Math.max(gmax, Math.abs(v / b - 1));
+  })));
+  return { basi, gmax, d0: cols.length ? date[cols[0]] : null };
+}
+function hCre(k, pi, ai, v) {
+  const b = k.basi[pi]?.[ai]; if (!b) return 0.02;
+  const h = (v / b - 1) / k.gmax * H_MAX;
+  return Math.abs(h) < 0.02 ? (h < 0 ? -0.02 : 0.02) : h;
+}
+// modi: 0 log, 1 reale, 2 crescita, 3 crescita con la base precedente (solo durante il cambio di asse)
+const hModo = (m, pi, ai, v) => m === 0 ? hLog(pi, v) : m === 1 ? hLin(pi, v) : hCre(m === 3 ? crePrima : cre, pi, ai, v);
+
 /* ordinamenti */
 function primoUltimo(pi, ai) {
   const s = serie[pi][ai].filter(([d]) => d <= ultimo);
@@ -205,7 +225,7 @@ const geo = new T.BoxGeometry(1, 1, 1); geo.translate(0, 0.5, 0);
   geo.setAttribute("color", new T.Float32BufferAttribute(cols, 3));
 }
 const meshes = PIATTAFORME.map((p, pi) => {
-  const m = new T.InstancedMesh(geo, new T.MeshBasicMaterial({ vertexColors: true }), NA * NC);
+  const m = new T.InstancedMesh(geo, new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide }), NA * NC);
   m.instanceMatrix.setUsage(T.DynamicDrawUsage);
   const base = new T.Color(p.col);
   for (let i = 0; i < NA * NC; i++) m.setColorAt(i, base);
@@ -246,7 +266,16 @@ function rowZ(ai, t) {
   const a = rowA[ai], k = clamp01((t - a.t0) / a.dur);
   return { z: (a.from + (a.to - a.from) * ease(k)) * DZ, lift: Math.sin(Math.PI * k) * 0.5 * (a.from !== a.to ? 1 : 0) };
 }
-function colT(c, t) { const a = colA[c], k = clamp01((t - a.t0) / a.dur); return a.from + (a.to - a.from) * ease(k); }
+function altezza(c, pi, ai, v, t) {
+  const a = colA[c], k = ease(clamp01((t - a.t0) / a.dur));
+  return k >= 1 ? hModo(a.to, pi, ai, v) : hModo(a.from, pi, ai, v) * (1 - k) + hModo(a.to, pi, ai, v) * k;
+}
+let modo = 0;
+function cambiaModo(to, ritardo = 35) {
+  const t = now();
+  colA.forEach((a, c) => { const k = clamp01((t - a.t0) / a.dur); a.from = k < 0.5 ? a.from : a.to; a.to = to; a.t0 = t + c * ritardo; a.dur = 1100; });
+  busyUntil = Math.max(busyUntil, t + NC * ritardo + 1200); lineaDirty = true;
+}
 
 const M = new T.Matrix4(), Q = new T.Quaternion(), S = new T.Vector3(), P = new T.Vector3();
 function aggiorna() {
@@ -255,13 +284,13 @@ function aggiorna() {
     const { z, lift } = rowZ(ai, t);
     artistLbl[ai].position.set(-0.75 * DX, lift, z);
     for (let c = 0; c < NC; c++) {
-      const gc = ease(grow(ai, c)), st = colT(c, t), { x: cx, v: cv } = colXT(c, t);
+      const gc = ease(grow(ai, c)), { x: cx, v: cv } = colXT(c, t);
       for (let pi = 0; pi < 4; pi++) {
         const v = valore[pi][ai][c], i = ai * NC + c;
         if (v == null || v <= 0 || cv < 0.001) { S.set(0, 0, 0); P.set(0, -10, 0); }
         else {
-          const h = (hLog(pi, v) * (1 - st) + hLin(pi, v) * st) * gc * cv;
-          S.set(W * cv, Math.max(h, 0.0001), W * cv);
+          const h = altezza(c, pi, ai, v, t) * gc * cv;
+          S.set(W * cv, Math.abs(h) < 0.0001 ? 0.0001 : h, W * cv);
           P.set(cx + OFF[pi][0] * cv, lift, z + OFF[pi][1]);
         }
         M.compose(P, Q, S); meshes[pi].setMatrixAt(i, M);
@@ -319,7 +348,7 @@ function lineaCrescita(t) {
   const cols = vis.filter(c => g[c] != null);
   if (!cols.length) { lineaEl.style.display = "none"; return; }
   let hmax = 0;
-  cols.forEach(c => { const st = colT(c, t); PIATTAFORME.forEach((_, pi) => { const v = valore[pi][ai][c]; if (v) hmax = Math.max(hmax, hLog(pi, v) * (1 - st) + hLin(pi, v) * st); }); });
+  cols.forEach(c => { PIATTAFORME.forEach((_, pi) => { const v = valore[pi][ai][c]; if (v) hmax = Math.max(hmax, altezza(c, pi, ai, v, t)); }); });
   const y0 = hmax + 0.8 + lift, maxG = Math.max(0.02, ...cols.map(c => Math.abs(g[c]))), amp = 1.8 / maxG;
   const pts = cols.map(c => new T.Vector3(colXT(c, t).x, y0 + g[c] * amp, z));
   const xa = pts[0].x - 0.3, xb = pts[pts.length - 1].x + 0.3;
@@ -366,12 +395,12 @@ const scaleEl = document.getElementById("scale"), extEl = document.getElementByI
 // zoom sull'artista sempre attivo: se in buzz.html si ripristina l'interruttore #zoom, torna a comandarlo lui
 const zoomEl = document.getElementById("zoom") || { checked: true };
 if (zoomEl.tagName) zoomEl.onchange = () => { if (!zoomEl.checked && vistaPrima) { animCam(vistaPrima.pos, vistaPrima.tgt, vistaPrima.zoom); vistaPrima = null; } salvaStato(); };
-scaleEl.onchange = e => {
-  const to = e.target.checked ? 1 : 0, t = now();
-  colA.forEach((a, c) => { a.from = colT(c, t); a.to = to; a.t0 = t + c * 35; a.dur = 1100; });
-  busyUntil = Math.max(busyUntil, t + NC * 35 + 1200);
-  sottotitolo(); salvaStato();
-};
+const scaleBtn = [...scaleEl.querySelectorAll("button")];
+function segnaModo() { scaleBtn.forEach(b => b.classList.toggle("on", Number(b.dataset.v) === modo)); }
+scaleBtn.forEach(b => b.onclick = () => {
+  const m = Number(b.dataset.v); if (m === modo) return;
+  modo = m; segnaModo(); cambiaModo(m); sottotitolo(); salvaStato();
+});
 
 /* asse X esteso / corto: le colonne scorrono e si aprono */
 let half0 = 0, halfT = 0, ht0 = -1e9, tgF = 0, tgT = 0;
@@ -380,6 +409,8 @@ const targetX = n => (n - 1) * DX / 2 - 1.5;
 function halfCur(t) { const k = ease(clamp01((t - ht0) / 1300)); return half0 + (halfT - half0) * k; }
 function cambiaAsse() {
   const t = now(); lay = layout(extEl.checked);
+  crePrima = cre; cre = calcolaCrescita(lay.vs);
+  if (modo === 2) { colA.forEach(a => { a.from = 3; a.to = 2; a.t0 = t; a.dur = 1300; }); }
   colX.forEach((a, c) => { const cur = colXT(c, t); a.xf = cur.x; a.vf = cur.v; a.xt = lay.xs[c]; a.vt = lay.vs[c]; a.t0 = t; a.dur = 1300; });
   half0 = halfCur(t); halfT = halfFor(lay.n); ht0 = t;
   tgF = controls.target.x; tgT = targetX(lay.n);
@@ -421,7 +452,7 @@ const STATO = "bz-buzz-stato";
 function salvaStato() {
   try {
     sessionStorage.setItem(STATO, JSON.stringify({
-      scala: scaleEl.checked, esteso: extEl.checked, sanremo: sanrEl.checked, ordine: Number(sortEl.value), zoom: zoomEl.checked,
+      scala: modo, esteso: extEl.checked, sanremo: sanrEl.checked, ordine: Number(sortEl.value), zoom: zoomEl.checked,
       spenti: meshes.map((m, pi) => m.visible ? null : PIATTAFORME[pi].k).filter(Boolean),
       artista: focus != null ? artisti[focus].id : null,
     }));
@@ -429,10 +460,12 @@ function salvaStato() {
 }
 {
   let st = {}; try { st = JSON.parse(sessionStorage.getItem(STATO)) || {}; } catch { }
-  if (st.scala) { scaleEl.checked = true; colA.forEach(a => { a.from = a.to = 1; }); }
+  modo = st.scala === true ? 1 : [0, 1, 2].includes(st.scala) ? st.scala : 0;
+  colA.forEach(a => { a.from = a.to = modo; }); segnaModo();
   if (st.esteso) extEl.checked = true;
   if (st.sanremo) { sanrEl.checked = soloSanremo = true; extEl.closest("label").classList.add("off"); }
   if (st.esteso || st.sanremo) { lay = layout(extEl.checked); colX.forEach((a, c) => { a.xf = a.xt = lay.xs[c]; a.vf = a.vt = lay.vs[c]; }); }
+  cre = crePrima = calcolaCrescita(lay.vs);
   if (st.ordine) { sortEl.value = st.ordine; rank = ordine(st.ordine); rowA.forEach((a, ai) => { a.from = a.to = rank[ai]; }); }
   sortLbl.forEach(x => x.classList.toggle("on", Number(x.dataset.v) === Number(sortEl.value)));
   if (st.zoom === false && zoomEl.tagName) zoomEl.checked = false;
@@ -442,11 +475,12 @@ function salvaStato() {
 }
 
 function sottotitolo() {
-  const reale = document.getElementById("scale").checked;
+
   document.getElementById("sub").textContent =
     `${NA} artisti · ${lastCol + 1} rilevazioni · ${soloSanremo ? "solo periodo Sanremo (dal 9 feb)" : `asse ${extEl.checked ? `esteso, tutte le ${NC} date` : "corto, alcune date intermedie"} fino al Festival`} · ultimo dato ${dayLabel(ultimo)} · ` +
-    (reale ? "scala reale: altezza proporzionale al valore" : "scala logaritmica: più compatta, le differenze grandi si leggono meglio") +
-    " · ogni piattaforma ha la sua scala · * esordiente";
+    (modo === 2 ? `crescita %: altezza = crescita dal ${cre.d0 ? dayLabel(cre.d0) : "–"}, stessa scala per tutti i social (il più alto è +${Math.round(cre.gmax * 100)}%), sotto il pavimento chi cala`
+      : (modo === 1 ? "scala reale: altezza proporzionale al valore" : "scala logaritmica: più compatta, le differenze grandi si leggono meglio") + " · ogni piattaforma ha la sua scala") +
+    " · * esordiente";
 }
 sottotitolo();
 if (demo) {
@@ -473,13 +507,12 @@ function setHover(h) {
   if (!h) { tip.classList.remove("on"); renderer.domElement.style.cursor = ""; return; }
   renderer.domElement.style.cursor = "pointer";
   const p = PIATTAFORME[h.pi], a = artisti[h.ai], v = valore[h.pi][h.ai][h.c];
-  const [f] = primoUltimo(h.pi, h.ai);
-  const s0 = serie[h.pi][h.ai][0];
-  const pct = f && s0 && s0[0] < date[h.c] ? (v - f) / f * 100 : null;
+  const f = cre.basi[h.pi]?.[h.ai], d0 = cre.d0;
+  const pct = f && d0 && d0 < date[h.c] ? (v - f) / f * 100 : null;
   tip.style.setProperty("--c", p.col);
   tip.innerHTML = `<div class="t-a">${R.esc(a.nome)}</div><div class="t-p">${p.nome} · ${p.metrica}</div>
     <div class="t-v">${R.n(v)}</div>
-    <div class="t-m">${dayLabel(date[h.c])}${pct != null ? ` · <span class="${R.cls(pct)}">${R.pct(pct)}</span> dal ${dayLabel(s0[0])}` : ""}</div>`;
+    <div class="t-m">${dayLabel(date[h.c])}${pct != null ? ` · <span class="${R.cls(pct)}">${R.pct(pct)}</span> dal ${dayLabel(d0)}` : ""}</div>`;
   tip.classList.add("on");
 }
 function pick() {

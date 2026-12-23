@@ -85,3 +85,7 @@ body.buzz { background: #000; overflow: hidden; }
 
 .bz-nav { margin-bottom: 14px; background: rgba(255,255,255,.03); border-color: rgba(255,255,255,.09); }
 .bz-nav a.on { background: rgba(255,255,255,.06); }
+.bz-seg { display: inline-flex; background: rgba(255,255,255,.03); border: 1px solid #22292c; border-radius: 99px; padding: 2px; }
+.bz-seg button { background: none; border: 0; color: #7d878c; font: inherit; font-size: 12px; padding: 5px 12px; border-radius: 99px; cursor: pointer; transition: color .25s, background .25s; }
+.bz-seg button:hover { color: var(--ink); }
+.bz-seg button.on { color: var(--acc); background: rgba(232,176,74,.12); box-shadow: inset 0 0 0 1px rgba(232,176,74,.45); }
