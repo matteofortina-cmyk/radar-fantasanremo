@@ -81,7 +81,7 @@
 
     <section>
       <div class="section-head"><h2>Menzioni del FantaSanremo su X</h2><span class="sub">${suX.length ? `${suX.length} ${suX.length === 1 ? "trovata" : "trovate"} · ` : ""}raccolte a mano${dx?.aggiornato ? ` · controllo del ${R.day(dx.aggiornato)}` : ""}</span></div>
-      <div class="panel feed">${suX.length ? suX.map(R.xItem).join("") : `<div class="empty">${dx?.account?.[a.id] ? `Nessuna menzione trovata su X per ${R.esc(a.nome)}, per ora.` : `Account X di ${R.esc(a.nome)} non ancora trovato.`}</div>`}</div>
+      <div class="panel feed">${suX.length ? suX.map(m => R.xItem(m)).join("") : `<div class="empty">${dx?.account?.[a.id] ? `Nessuna menzione trovata su X per ${R.esc(a.nome)}, per ora.` : `Account X di ${R.esc(a.nome)} non ancora trovato.`}</div>`}</div>
     </section>
 
     <section>

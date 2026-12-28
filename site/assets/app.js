@@ -194,9 +194,9 @@ R.xRows = (x, id) => (x?.account?.[id] || []).map(acc => `<a class="soc" href="h
     <span class="soc-ico">${R.ICONS.x}</span>
     <span class="soc-name">X${acc.etichetta ? " " + R.esc(acc.etichetta) : ""} <span class="soc-handle">@${R.esc(acc.handle)}</span></span>
     <span class="soc-val" title="Letto a mano il ${R.day(x.aggiornato)}"><b>${R.compact(acc.follower)}</b> follower</span><span class="soc-go">↗</span></a>`).join("");
-R.xMenzioni = (x, id) => (x?.menzioni || []).filter(m => m.artista === id).sort((a, b) => b.data.localeCompare(a.data));
-R.xItem = m => `<div class="item">
-    <div class="meta"><b>@${R.esc(m.handle)}</b><span>·</span><span>${R.day(m.data)}</span><span>·</span><span>❤ ${R.compact(m.like)}</span>${m.tipo === "indiretta" ? `<span class="tag" title="Parla del gioco senza nominarlo">Indiretta</span>` : ""}
+R.xMenzioni = (x, id) => (x?.menzioni || []).filter(m => !id || m.artista === id).sort((a, b) => b.data.localeCompare(a.data));
+R.xItem = (m, artistsById) => `<div class="item">
+    <div class="meta">${artistsById?.[m.artista] ? `<b>${R.esc(artistsById[m.artista].nome)}</b> <span>@${R.esc(m.handle)}</span> <a class="tag acc" href="artista.html?id=${m.artista}">pagina artista</a>` : `<b>@${R.esc(m.handle)}</b>`}<span>·</span><span>${R.day(m.data)}</span><span>·</span><span>❤ ${R.compact(m.like)}</span>${m.tipo === "indiretta" ? `<span class="tag" title="Parla del gioco senza nominarlo">Indiretta</span>` : ""}
       <a class="open" href="https://x.com/${R.esc(m.handle)}/status/${R.esc(m.id)}" target="_blank" rel="noopener">Apri su X ↗</a></div>
     <div class="caption">${R.highlight(m.testo, R.RX_FANTA)}</div>
     ${m.contesto ? `<div class="sub">${R.esc(m.contesto)}</div>` : ""}
