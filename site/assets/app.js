@@ -11,12 +11,12 @@ R.load = async () => {
     const remote = location.protocol.startsWith("http") && !location.hostname.match(/^(localhost|127\.)/) ? await tryFetch(R.DATA_REMOTE + name) : undefined;
     return remote ?? (await tryFetch(p + "?v=" + Date.now())) ?? fallback;
   };
-  const [cfg, post, cit, fol, meta, soc, quo, sto] = await Promise.all([
+  const [cfg, post, cit, fol, meta, soc, quo, sto, x] = await Promise.all([
     get("data/config.json", null), get("data/post.json", []), get("data/citazioni.json", []),
     get("data/follower.json", {}), get("data/meta.json", {}), get("data/social.json", {}),
-    get("data/quote.json", {}), get("data/storie.json", { fili: [] }),
+    get("data/quote.json", {}), get("data/storie.json", { fili: [] }), get("data/x.json", {}),
   ]);
-  return { cfg, post, cit, fol, meta, soc, quo, sto };
+  return { cfg, post, cit, fol, meta, soc, quo, sto, x };
 };
 
 R.esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -168,7 +168,7 @@ R.visore = sto => {
   box.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); x0 = null; });
 };
 
-R.footer = meta => `<footer>Radar FantaSanremo · Not So Fanta · dati Instagram aggiornati ogni 3 ore · ultimo aggiornamento ${R.date(meta.ultimo_aggiornamento)}. Le menzioni nei post sono rilevate in automatico dalle didascalie; le storie sono inserite a mano.</footer>`;
+R.footer = meta => `<footer>Radar FantaSanremo · Not So Fanta · dati Instagram aggiornati ogni 3 ore · ultimo aggiornamento ${R.date(meta.ultimo_aggiornamento)}. Le menzioni nei post sono rilevate in automatico dalle didascalie; le storie e le menzioni su X sono inserite a mano.</footer>`;
 
 /* ---- Altri social (Spotify, YouTube, TikTok, …) ----
    In config.json ogni artista può avere "profili": { "spotify": "<link>", "youtube": "<link>", ... }.
@@ -178,6 +178,7 @@ R.ICONS = {
   spotify: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.8 9.3c3.6-1.1 7.6-.8 10.6.9M7.4 12.4c3-.9 6.3-.6 8.8.8M7.9 15.3c2.4-.7 4.9-.5 6.9.6" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/></svg>`,
   youtube: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5.2-3z" fill="#111"/></svg>`,
   tiktok: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+  x: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`,
   link: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
 };
 R.PIATTAFORME = {
@@ -186,6 +187,20 @@ R.PIATTAFORME = {
   youtube: { nome: "YouTube", metrica: "iscritti", colore: "#ff3d3d" },
   tiktok: { nome: "TikTok", metrica: "follower", colore: "#f2f0eb" },
 };
+/* ---- X (ex Twitter), letto a mano ----
+   x.json: { aggiornato, account: { "<id>": [{ handle, etichetta, follower }] }, menzioni: [{ id, artista, handle, data, testo, contesto, like, tipo (diretta|indiretta) }] }
+   Resta fuori da PIATTAFORME: non ha una serie storica, quindi non entra in crescita, posizioni e Skyline. */
+R.xRows = (x, id) => (x?.account?.[id] || []).map(acc => `<a class="soc" href="https://x.com/${R.esc(acc.handle)}" target="_blank" rel="noopener" style="--c:var(--ink)">
+    <span class="soc-ico">${R.ICONS.x}</span>
+    <span class="soc-name">X${acc.etichetta ? " " + R.esc(acc.etichetta) : ""} <span class="soc-handle">@${R.esc(acc.handle)}</span></span>
+    <span class="soc-val" title="Letto a mano il ${R.day(x.aggiornato)}"><b>${R.compact(acc.follower)}</b> follower</span><span class="soc-go">↗</span></a>`).join("");
+R.xMenzioni = (x, id) => (x?.menzioni || []).filter(m => !id || m.artista === id).sort((a, b) => b.data.localeCompare(a.data));
+R.xItem = (m, artistsById) => `<div class="item">
+    <div class="meta">${artistsById?.[m.artista] ? `<b>${R.esc(artistsById[m.artista].nome)}</b> <span>@${R.esc(m.handle)}</span> <a class="tag acc" href="artista.html?id=${m.artista}">pagina artista</a>` : `<b>@${R.esc(m.handle)}</b>`}<span>·</span><span>${R.day(m.data)}</span><span>·</span><span>❤ ${R.compact(m.like)}</span>${m.tipo === "indiretta" ? `<span class="tag" title="Parla del gioco senza nominarlo">Indiretta</span>` : ""}
+      <a class="open" href="https://x.com/${R.esc(m.handle)}/status/${R.esc(m.id)}" target="_blank" rel="noopener">Apri su X ↗</a></div>
+    <div class="caption">${R.highlight(m.testo, R.RX_FANTA)}</div>
+    ${m.contesto ? `<div class="sub">${R.esc(m.contesto)}</div>` : ""}
+  </div>`;
 /* testo breve da mostrare accanto all'icona, ricavato dal link */
 R.handle = (tipo, url) => {
   const u = String(url || "");

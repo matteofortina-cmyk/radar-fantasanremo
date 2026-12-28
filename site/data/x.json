@@ -1,0 +1,220 @@
+{
+ "aggiornato": "2026-12-28",
+ "account": {
+  "salmo": [
+   {
+    "handle": "Salmolebon",
+    "follower": 159100
+   }
+  ],
+  "emma": [
+   {
+    "handle": "MarroneEmma",
+    "follower": 2200000
+   }
+  ],
+  "loredana-berte": [
+   {
+    "handle": "LoredanaBerte",
+    "follower": 73000
+   }
+  ],
+  "gaia": [
+   {
+    "handle": "Gaia_Gozzi",
+    "follower": 13700
+   }
+  ],
+  "annalisa": [
+   {
+    "handle": "NaliOfficial",
+    "follower": 974700
+   }
+  ],
+  "fresh-mula": [
+   {
+    "handle": "mulattofresco",
+    "follower": 51
+   }
+  ],
+  "paola-e-chiara": [
+   {
+    "etichetta": "Paola",
+    "handle": "paolaiezzi",
+    "follower": 48800
+   },
+   {
+    "etichetta": "Chiara",
+    "handle": "chiaraIezzi",
+    "follower": 20800
+   }
+  ],
+  "alfa": [
+   {
+    "handle": "inartealfa",
+    "follower": 2871
+   }
+  ],
+  "sarah-toscano": [
+   {
+    "handle": "SarahToscano_",
+    "follower": 7854
+   }
+  ],
+  "ghali": [
+   {
+    "handle": "GhaliFoh",
+    "follower": 94500
+   }
+  ],
+  "tananai": [
+   {
+    "handle": "Tananai5",
+    "follower": 168500
+   }
+  ],
+  "emma-nolde": [
+   {
+    "handle": "emmanolde",
+    "follower": 129
+   }
+  ],
+  "settembre": [
+   {
+    "handle": "andreasettembre",
+    "follower": 3592
+   }
+  ],
+  "jalisse": [
+   {
+    "handle": "Jalisseofficial",
+    "follower": 1220
+   }
+  ],
+  "rose-villain": [
+   {
+    "handle": "iamrosevillain",
+    "follower": 21100
+   }
+  ],
+  "the-kolors": [
+   {
+    "handle": "TheKolors",
+    "follower": 165500
+   },
+   {
+    "etichetta": "Stash",
+    "handle": "Stash_theKOLORS",
+    "follower": 42800
+   }
+  ],
+  "achille-lauro": [
+   {
+    "handle": "AchilleIDOL",
+    "follower": 131100
+   }
+  ]
+ },
+ "menzioni": [
+  {
+   "id": "2135794818718777673",
+   "artista": "alfa",
+   "handle": "inartealfa",
+   "data": "2026-12-23",
+   "testo": "E anche meno dei punti che farò al Fantasanremo",
+   "contesto": "In risposta a un fan",
+   "like": 24,
+   "tipo": "diretta"
+  },
+  {
+   "id": "2133935457759047719",
+   "artista": "alfa",
+   "handle": "inartealfa",
+   "data": "2026-12-18",
+   "testo": "Mettete il bonus capra @FantaSanremo",
+   "contesto": "In risposta a un fan",
+   "like": 22,
+   "tipo": "diretta"
+  },
+  {
+   "id": "2133606395308286174",
+   "artista": "alfa",
+   "handle": "inartealfa",
+   "data": "2026-12-17",
+   "testo": "A tra poco!",
+   "contesto": "Cita il post di @FantaSanremo sulla diretta Twitch con Alfa e Lumiero",
+   "like": 100,
+   "tipo": "diretta"
+  },
+  {
+   "id": "2133507940862533950",
+   "artista": "alfa",
+   "handle": "inartealfa",
+   "data": "2026-12-17",
+   "testo": "Chi non viene alle due Arene di Verona arriva ultimo al Fantasanremo",
+   "contesto": "",
+   "like": 269,
+   "tipo": "diretta"
+  },
+  {
+   "id": "2133177043751960774",
+   "artista": "alfa",
+   "handle": "inartealfa",
+   "data": "2026-12-16",
+   "testo": "Sarà il fantasanremo ad aver paura di me",
+   "contesto": "Cita il post di @FantaSanremo sui supereroi",
+   "like": 510,
+   "tipo": "diretta"
+  },
+  {
+   "id": "2131813394550231214",
+   "artista": "alfa",
+   "handle": "inartealfa",
+   "data": "2026-12-12",
+   "testo": "Sento più pressione per il Fantasanremo che per Sanremo",
+   "contesto": "",
+   "like": 2600,
+   "tipo": "diretta"
+  },
+  {
+   "id": "2131530639677730832",
+   "artista": "alfa",
+   "handle": "inartealfa",
+   "data": "2026-12-12",
+   "testo": "State tranquilli",
+   "contesto": "Cita un fan che lo vuole capitano al FantaSanremo",
+   "like": 2800,
+   "tipo": "diretta"
+  },
+  {
+   "id": "2133175038027141300",
+   "artista": "settembre",
+   "handle": "andreasettembre",
+   "data": "2026-12-16",
+   "testo": "Onorato di essere il vostro spiderman di quartiere hehe 🪽🪽🪽",
+   "contesto": "Cita il post di @FantaSanremo sui supereroi",
+   "like": 378,
+   "tipo": "diretta"
+  },
+  {
+   "id": "2132541959265001877",
+   "artista": "settembre",
+   "handle": "andreasettembre",
+   "data": "2026-12-14",
+   "testo": "Amo’ tutto ok non voglio dare nell’occhio che se no gli altri cantanti si insospettiscono. Devono sottovalutarmi così non sentono il pericolo che possa batterli al fantasanremo capito la tattica ???",
+   "contesto": "In risposta a un fan",
+   "like": 499,
+   "tipo": "diretta"
+  },
+  {
+   "id": "2132650739826831433",
+   "artista": "sarah-toscano",
+   "handle": "SarahToscano_",
+   "data": "2026-12-15",
+   "testo": "tesoro impegnati pure, ma non mi batti",
+   "contesto": "In risposta a SETTEMBRE, in uno scambio sul capitano del Fanta",
+   "like": 555,
+   "tipo": "indiretta"
+  }
+ ]
+}

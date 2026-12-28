@@ -12,7 +12,7 @@ if out.exists():
     shutil.rmtree(out)
 shutil.copytree(SITE, out, ignore=shutil.ignore_patterns("data", "robots.txt"))
 
-nomi = {"cfg": "config", "post": "post", "cit": "citazioni", "fol": "follower", "meta": "meta", "soc": "social", "quo": "quote", "sto": "storie"}
+nomi = {"cfg": "config", "post": "post", "cit": "citazioni", "fol": "follower", "meta": "meta", "soc": "social", "quo": "quote", "sto": "storie", "x": "x"}
 dati = {k: json.loads((SITE / "data" / f"{v}.json").read_text()) for k, v in nomi.items()}
 # storie: le immagini vengono incorporate (l'anteprima non ha la cartella data)
 import base64
