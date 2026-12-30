@@ -633,7 +633,7 @@
    {"bk": "SS", "a": "paola-e-chiara", "b": "rose-villain", "qa": 1.85, "qb": 1.85},
    {"bk": "SS", "a": "primogenito", "b": "santamarea", "qa": 1.65, "qb": 2.1}
   ]},
-  {"data": "2026-12-30", "ora": "22:05", "quote": {
+  {"data": "2026-12-30", "ora": "22:00", "quote": {
    "vincente": {
     "salmo": {"E": 11, "SS": 12, "SN": 12, "L": 11},
     "emma": {"E": 18, "SS": 12, "SN": 12, "L": 16},
