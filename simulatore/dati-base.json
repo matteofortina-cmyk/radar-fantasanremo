@@ -1,9 +1,9 @@
 {
- "versione": 4,
+ "versione": 5,
  "edizione": "2026-test",
  "titolo": "FantaSanremo · test 2026",
- "fonte": "Punti 2026 per serata da smartworld.it, classifica finale Sanremo 2026 da LaPresse, quotazioni e tipologie 2026 di Not So Fanta.",
- "notaPunti": "Base di test: <b>bonus e posizioni sono quelli reali 2026</b>. I bonus della finale sono già al netto dei punti classifica (tabella 2025 adattata a 30 artisti: 29° −27, ultimo +30). Il capitano raddoppia solo i punti classifica. La cella in ambra indica un valore cambiato rispetto alla base.",
+ "fonte": "Punti e bonus 2026 da fantasanremo.com (storico al 1/3/2026), classifica finale Sanremo 2026, tipologie di Not So Fanta.",
+ "notaPunti": "Base di test: <b>bonus, extra e posizioni sono quelli ufficiali 2026</b>. Le celle con il pallino sono calcolate dal Dettaglio punti: per scriverle a mano azzera le spunte di quella serata. Nel 2026 la seconda e la terza serata dividevano gli artisti: la colonna 2ª/3ª dice in quale si esibisce. Gli Extra (fuori serata) contano per tutta la rosa, anche per le riserve. Il capitano raddoppia Top five e punti classifica.",
  "serate": [
   "Mar · Prima",
   "Mer · Seconda",
@@ -104,12 +104,57 @@
    ],
    "bonus": [
     60,
-    40,
-    85,
+    0,
+    75,
     55,
     35
    ],
-   "posizione": 4
+   "posizione": 4,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "top-five",
+      "presentato-da-co-conduttore",
+      "direttore-con-papillon",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "outfit-luminoso",
+      "indossa-anelli"
+     ],
+     [],
+     [
+      "top-five",
+      "direttore-con-papillon",
+      "pronti-partenza-via",
+      "dopo-mezzanotte",
+      "inchino-con-mano-sul-cuore",
+      "foto-con-tazza-fantasanremo",
+      "nomina-fantasanremo",
+      "outfit-o-accessorio-giallo"
+     ],
+     [
+      "top-five",
+      "abito-con-strascico",
+      "standing-ovation-parziale",
+      "dopo-mezzanotte",
+      "bacio-a-un-conduttore"
+     ],
+     [
+      "abito-con-strascico",
+      "standing-ovation-parziale",
+      "presentato-da-co-conduttore",
+      "direttore-con-papillon"
+     ]
+    ],
+    "extra": [
+     "arisa-consiglia-antidolorifici",
+     "selfie-con-un-gabbiano",
+     "canta-con-i-fan",
+     "si-esibisce-in-conferenza-stampa"
+    ]
+   },
+   "extra": 50,
+   "s23": 2
   },
   {
    "id": "bambole-di-pezza",
@@ -120,12 +165,80 @@
    ],
    "bonus": [
     120,
-    95,
-    30,
-    275,
+    85,
+    0,
+    215,
     40
    ],
-   "posizione": 13
+   "posizione": 13,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "abito-con-strascico",
+      "direttore-con-papillon",
+      "pronti-partenza-via",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "indumento-rosso",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "dopo-mezzanotte",
+      "guanti",
+      "inchino-con-mano-sul-cuore",
+      "braccialetto-azzurro",
+      "outfit-luminoso",
+      "indossa-anelli"
+     ],
+     [
+      "presentato-da-co-conduttore",
+      "partecipa-al-dopofestival",
+      "si-esibisce-al-dopofestival",
+      "direttore-con-papillon",
+      "pronti-partenza-via",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "inchino-con-mano-sul-cuore",
+      "foto-con-tazza-fantasanremo",
+      "collana"
+     ],
+     [],
+     [
+      "top-five",
+      "occhiali-da-sole",
+      "cappello",
+      "abito-con-strascico",
+      "standing-ovation-totale",
+      "invasione-palco",
+      "indumento-rosso",
+      "abbraccia-l-ospite-nelle-cover",
+      "si-siede-sulle-scale",
+      "scende-in-platea",
+      "guanti",
+      "spolvera-la-spalla",
+      "inchino-con-mano-sul-cuore",
+      "segno-della-medaglia-in-lis",
+      "bacio-a-un-conduttore",
+      "megafono"
+     ],
+     [
+      "occhiali-da-sole",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "fiore-arancione",
+      "inchino-con-mano-sul-cuore",
+      "batti-5-a-un-conduttore"
+     ]
+    ],
+    "extra": [
+     "patty-pravo-fa-girar-le-bambole-di-pezza",
+     "selfie-con-un-conduttore-nel-backstage",
+     "selfie-con-un-gabbiano",
+     "brindisi-con-fantasanremo",
+     "dona-il-vinile-autografato",
+     "gioca-fantasanremo-adventure",
+     "batti-5-statua-di-mike",
+     "canta-con-i-fan"
+    ]
+   },
+   "extra": 100,
+   "s23": 1
   },
   {
    "id": "chiello",
@@ -141,7 +254,34 @@
     30,
     0
    ],
-   "posizione": 25
+   "posizione": 25,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "presentato-da-co-conduttore",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "dopo-mezzanotte",
+      "indossa-anelli"
+     ],
+     [
+      "presentato-da-co-conduttore",
+      "indumento-rosso",
+      "scende-in-platea",
+      "foto-con-tazza-fantasanremo"
+     ],
+     [],
+     [
+      "dopo-l-una",
+      "fiore-arancione",
+      "bacio-a-un-conduttore"
+     ],
+     []
+    ],
+    "extra": []
+   },
+   "extra": 0,
+   "s23": 1
   },
   {
    "id": "dargen-d-amico",
@@ -151,13 +291,79 @@
     "bonus"
    ],
    "bonus": [
-    110,
-    150,
+    100,
+    100,
     0,
-    110,
-    135
+    100,
+    125
    ],
-   "posizione": 27
+   "posizione": 27,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "occhiali-da-sole",
+      "invasione-palco",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "scende-in-platea",
+      "guanti",
+      "braccialetto-azzurro",
+      "outfit-luminoso",
+      "canta-sulle-scale"
+     ],
+     [
+      "occhiali-da-sole",
+      "abito-con-strascico",
+      "presentato-da-co-conduttore",
+      "direttore-con-papillon",
+      "indumento-rosso",
+      "si-siede-sulle-scale",
+      "scende-in-platea",
+      "dopo-mezzanotte",
+      "fiore-arancione",
+      "foto-con-tazza-fantasanremo",
+      "oufit-o-accessorio-verde"
+     ],
+     [],
+     [
+      "occhiali-da-sole",
+      "cantante-suona-uno-strumento",
+      "standing-ovation-parziale",
+      "presentato-da-co-conduttore",
+      "direttore-con-papillon",
+      "pronti-partenza-via",
+      "indumento-rosso",
+      "abbraccia-l-ospite-nelle-cover",
+      "guanti",
+      "bacio-a-un-conduttore"
+     ],
+     [
+      "occhiali-da-sole",
+      "standing-ovation-parziale",
+      "direttore-con-papillon",
+      "pronti-partenza-via",
+      "indumento-rosso",
+      "scende-in-platea",
+      "dopo-l-una",
+      "spolvera-la-spalla",
+      "inchino-con-mano-sul-cuore",
+      "dimentica-parole",
+      "fa-il-gesto",
+      "scalzo",
+      "batti-5-a-un-conduttore"
+     ]
+    ],
+    "extra": [
+     "selfie-con-un-conduttore-nel-backstage",
+     "selfie-con-un-gabbiano",
+     "brindisi-con-fantasanremo",
+     "dona-il-vinile-autografato",
+     "gioca-fantasanremo-adventure",
+     "batti-5-statua-di-mike"
+    ]
+   },
+   "extra": 80,
+   "s23": 1
   },
   {
    "id": "ditonellapiaga",
@@ -169,11 +375,66 @@
    "bonus": [
     90,
     95,
-    10,
-    115,
+    0,
+    85,
     90
    ],
-   "posizione": 3
+   "posizione": 3,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "top-five",
+      "occhiali-da-sole",
+      "abito-con-strascico",
+      "ballerini",
+      "prima-esibizione",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "indumento-rosso",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "indossa-anelli"
+     ],
+     [
+      "occhiali-da-sole",
+      "abito-con-strascico",
+      "ballerini",
+      "standing-ovation-parziale",
+      "presentato-da-co-conduttore",
+      "ultimo-a-esibirsi",
+      "partecipa-al-dopofestival",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "dopo-mezzanotte",
+      "foto-con-tazza-fantasanremo",
+      "outfit-trasparente",
+      "collana"
+     ],
+     [],
+     [
+      "top-five",
+      "premio-cover",
+      "occhiali-da-sole",
+      "pronti-partenza-via",
+      "abbraccia-l-ospite-nelle-cover"
+     ],
+     [
+      "premio-giancarlo-bigazzi",
+      "occhiali-da-sole",
+      "abito-con-strascico",
+      "ballerini",
+      "standing-ovation-parziale",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "inchino-con-mano-sul-cuore",
+      "batti-5-a-un-conduttore"
+     ]
+    ],
+    "extra": [
+     "selfie-con-un-conduttore-nel-backstage",
+     "selfie-con-un-gabbiano",
+     "canta-con-i-fan"
+    ]
+   },
+   "extra": 40,
+   "s23": 1
   },
   {
    "id": "eddie-brock",
@@ -184,12 +445,68 @@
    ],
    "bonus": [
     75,
-    10,
-    105,
+    0,
     65,
-    135
+    65,
+    95
    ],
-   "posizione": 30
+   "posizione": 30,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "performer",
+      "presentato-da-co-conduttore",
+      "partecipa-al-dopofestival",
+      "si-esibisce-al-dopofestival",
+      "direttore-con-papillon",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "dopo-mezzanotte",
+      "braccialetto-azzurro",
+      "indossa-anelli"
+     ],
+     [],
+     [
+      "performer",
+      "presentato-da-co-conduttore",
+      "direttore-con-papillon",
+      "indumento-rosso",
+      "inchino-con-mano-sul-cuore",
+      "foto-con-tazza-fantasanremo",
+      "dimentica-parole",
+      "outfit-o-accessorio-giallo",
+      "canta-con-mano-in-tasca"
+     ],
+     [
+      "performer",
+      "direttore-con-papillon",
+      "abbraccia-l-ospite-nelle-cover",
+      "spolvera-la-spalla",
+      "segno-della-medaglia-in-lis"
+     ],
+     [
+      "performer",
+      "presentato-da-ospite",
+      "ultimo-a-esibirsi",
+      "direttore-con-papillon",
+      "indumento-rosso",
+      "dopo-l-una",
+      "fa-il-gesto",
+      "batti-5-a-un-conduttore"
+     ]
+    ],
+    "extra": [
+     "eddie-brock-si-veste-da-venom",
+     "selfie-con-un-gabbiano",
+     "brindisi-con-fantasanremo",
+     "dona-il-vinile-autografato",
+     "gioca-fantasanremo-adventure",
+     "batti-5-statua-di-mike",
+     "canta-con-i-fan"
+    ]
+   },
+   "extra": 90,
+   "s23": 2
   },
   {
    "id": "elettra-lamborghini",
@@ -200,12 +517,70 @@
    ],
    "bonus": [
     50,
-    135,
+    95,
     0,
-    185,
+    145,
     75
    ],
-   "posizione": 26
+   "posizione": 26,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "abito-con-strascico",
+      "ballerini",
+      "presentato-da-co-conduttore",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "outfit-luminoso",
+      "indossa-anelli"
+     ],
+     [
+      "abito-con-strascico",
+      "ballerini",
+      "standing-ovation-parziale",
+      "presentato-da-co-conduttore",
+      "direttore-con-papillon",
+      "pronti-partenza-via",
+      "foto-con-tazza-fantasanremo",
+      "oufit-o-accessorio-verde",
+      "outfit-trasparente"
+     ],
+     [],
+     [
+      "occhiali-da-sole",
+      "abito-con-strascico",
+      "ballerini",
+      "standing-ovation-parziale",
+      "prima-esibizione",
+      "partecipa-al-dopofestival",
+      "direttore-con-papillon",
+      "pronti-partenza-via",
+      "indumento-rosso",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "scende-in-platea",
+      "guanti",
+      "megafono"
+     ],
+     [
+      "ballerini",
+      "standing-ovation-parziale",
+      "direttore-con-papillon",
+      "pronti-partenza-via",
+      "fa-il-gesto",
+      "batti-5-a-un-conduttore"
+     ]
+    ],
+    "extra": [
+     "selfie-con-un-gabbiano",
+     "brindisi-con-fantasanremo",
+     "dona-il-vinile-autografato",
+     "gioca-fantasanremo-adventure",
+     "batti-5-statua-di-mike",
+     "canta-con-i-fan"
+    ]
+   },
+   "extra": 80,
+   "s23": 1
   },
   {
    "id": "enrico-nigiotti",
@@ -217,11 +592,52 @@
    "bonus": [
     30,
     35,
-    10,
-    105,
+    0,
+    65,
     35
    ],
-   "posizione": 20
+   "posizione": 20,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "dirige-l-orchestra-peppe-vessicchio",
+      "dopo-mezzanotte",
+      "inchino-con-mano-sul-cuore",
+      "indossa-anelli"
+     ],
+     [
+      "presentato-da-co-conduttore",
+      "partecipa-al-dopofestival",
+      "inchino-con-mano-sul-cuore",
+      "foto-con-tazza-fantasanremo",
+      "collana"
+     ],
+     [],
+     [
+      "cantante-suona-uno-strumento",
+      "presentato-da-ospite",
+      "indumento-rosso",
+      "abbraccia-l-ospite-nelle-cover",
+      "fiore-arancione",
+      "inchino-con-mano-sul-cuore"
+     ],
+     [
+      "presentato-da-co-conduttore",
+      "direttore-con-papillon",
+      "dopo-l-una",
+      "inchino-con-mano-sul-cuore"
+     ]
+    ],
+    "extra": [
+     "selfie-con-un-gabbiano",
+     "dona-il-vinile-autografato",
+     "gioca-fantasanremo-adventure",
+     "si-esibisce-in-conferenza-stampa"
+    ]
+   },
+   "extra": 50,
+   "s23": 1
   },
   {
    "id": "ermal-meta",
@@ -232,12 +648,60 @@
    ],
    "bonus": [
     45,
-    120,
-    30,
+    100,
+    0,
     90,
     35
    ],
-   "posizione": 8
+   "posizione": 8,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "pronti-partenza-via",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "indumento-rosso",
+      "indossa-anelli"
+     ],
+     [
+      "top-five",
+      "presentato-da-co-conduttore",
+      "partecipa-al-dopofestival",
+      "si-esibisce-al-dopofestival",
+      "pronti-partenza-via",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "guanti",
+      "inchino-con-mano-sul-cuore",
+      "foto-con-tazza-fantasanremo"
+     ],
+     [],
+     [
+      "presentato-da-ospite",
+      "pronti-partenza-via",
+      "abbraccia-l-ospite-nelle-cover",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "dopo-mezzanotte",
+      "spolvera-la-spalla",
+      "inchino-con-mano-sul-cuore",
+      "nomina-fantasanremo",
+      "segno-della-medaglia-in-lis"
+     ],
+     [
+      "presentato-da-co-conduttore",
+      "direttore-con-papillon",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "guanti"
+     ]
+    ],
+    "extra": [
+     "brindisi-con-fantasanremo",
+     "dona-il-vinile-autografato",
+     "gioca-fantasanremo-adventure",
+     "canta-con-i-fan"
+    ]
+   },
+   "extra": 50,
+   "s23": 1
   },
   {
    "id": "fedez-e-masini",
@@ -247,13 +711,54 @@
     "cap"
    ],
    "bonus": [
-    55,
     45,
+    55,
     0,
-    30,
+    20,
     70
    ],
-   "posizione": 5
+   "posizione": 5,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "top-five",
+      "presentato-da-co-conduttore",
+      "direttore-con-papillon",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "indumento-rosso",
+      "presentatore-sbaglia-nome",
+      "dimentica-parole",
+      "indossa-anelli"
+     ],
+     [
+      "top-five",
+      "standing-ovation-parziale",
+      "direttore-con-papillon",
+      "foto-con-tazza-fantasanremo",
+      "collana"
+     ],
+     [],
+     [
+      "presentato-da-co-conduttore",
+      "direttore-con-papillon",
+      "dopo-mezzanotte"
+     ],
+     [
+      "premio-sergio-bardotti",
+      "presentato-da-co-conduttore",
+      "direttore-con-papillon",
+      "indumento-rosso",
+      "dopo-mezzanotte",
+      "inchino-con-mano-sul-cuore"
+     ]
+    ],
+    "extra": [
+     "canta-con-i-fan"
+    ]
+   },
+   "extra": 10,
+   "s23": 1
   },
   {
    "id": "francesco-renga",
@@ -265,11 +770,45 @@
    "bonus": [
     35,
     0,
-    40,
+    30,
     35,
     35
    ],
-   "posizione": 23
+   "posizione": 23,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "direttore-con-papillon",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "dopo-l-una",
+      "indossa-anelli"
+     ],
+     [],
+     [
+      "presentato-da-co-conduttore",
+      "partecipa-al-dopofestival",
+      "direttore-con-papillon",
+      "foto-con-tazza-fantasanremo"
+     ],
+     [
+      "direttore-con-papillon",
+      "abbraccia-l-ospite-nelle-cover",
+      "dopo-mezzanotte",
+      "bacio-a-un-conduttore"
+     ],
+     [
+      "prima-esibizione",
+      "direttore-con-papillon",
+      "scende-in-platea"
+     ]
+    ],
+    "extra": [
+     "gioca-fantasanremo-adventure"
+    ]
+   },
+   "extra": 10,
+   "s23": 2
   },
   {
    "id": "fulminacci",
@@ -280,12 +819,56 @@
    ],
    "bonus": [
     45,
-    70,
+    60,
     0,
     65,
-    75
+    55
    ],
-   "posizione": 7
+   "posizione": 7,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "top-five",
+      "presentato-da-co-conduttore",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "non-tocca-il-microfono-per-i-primi-30-secondi"
+     ],
+     [
+      "presentato-da-co-conduttore",
+      "partecipa-al-dopofestival",
+      "si-esibisce-al-dopofestival",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "spolvera-la-spalla",
+      "foto-con-tazza-fantasanremo",
+      "oufit-o-accessorio-verde"
+     ],
+     [],
+     [
+      "presentato-da-ospite",
+      "direttore-con-papillon",
+      "indumento-rosso",
+      "abbraccia-l-ospite-nelle-cover",
+      "inchino-con-mano-sul-cuore",
+      "bacio-a-un-conduttore"
+     ],
+     [
+      "premio-mia-martini",
+      "presentato-da-co-conduttore",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "scende-in-platea",
+      "dopo-mezzanotte",
+      "presentatore-sbaglia-titolo"
+     ]
+    ],
+    "extra": [
+     "fulminacci-sotto-il-temporale",
+     "batti-5-statua-di-mike",
+     "canta-con-i-fan"
+    ]
+   },
+   "extra": 30,
+   "s23": 1
   },
   {
    "id": "j-ax",
@@ -297,11 +880,70 @@
    "bonus": [
     100,
     85,
-    20,
-    85,
-    115
+    0,
+    55,
+    95
    ],
-   "posizione": 15
+   "posizione": 15,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "cappello",
+      "ballerini",
+      "performer",
+      "partecipa-al-dopofestival",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "spolvera-la-spalla",
+      "inchino-con-mano-sul-cuore",
+      "braccialetto-azzurro",
+      "outfit-luminoso",
+      "indossa-anelli"
+     ],
+     [
+      "cappello",
+      "ballerini",
+      "performer",
+      "presentato-da-co-conduttore",
+      "indumento-rosso",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "guanti",
+      "inchino-con-mano-sul-cuore",
+      "foto-con-tazza-fantasanremo"
+     ],
+     [],
+     [
+      "cappello",
+      "performer",
+      "indumento-rosso",
+      "abbraccia-l-ospite-nelle-cover",
+      "inchino-con-mano-sul-cuore",
+      "presentatore-sbaglia-nome",
+      "bacio-a-un-conduttore"
+     ],
+     [
+      "cappello",
+      "ballerini",
+      "performer",
+      "presentato-da-co-conduttore",
+      "indumento-rosso",
+      "scende-in-platea",
+      "inchino-con-mano-sul-cuore",
+      "fa-il-gesto",
+      "batti-5-a-un-conduttore"
+     ]
+    ],
+    "extra": [
+     "selfie-con-un-gabbiano",
+     "brindisi-con-fantasanremo",
+     "dona-il-vinile-autografato",
+     "gioca-fantasanremo-adventure",
+     "canta-con-i-fan"
+    ]
+   },
+   "extra": 70,
+   "s23": 1
   },
   {
    "id": "lda-e-aka7even",
@@ -312,12 +954,101 @@
    ],
    "bonus": [
     165,
+    160,
+    0,
     180,
-    30,
-    220,
     170
    ],
-   "posizione": 11
+   "posizione": 11,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "occhiali-da-sole",
+      "ballerini",
+      "performer",
+      "presentato-da-co-conduttore",
+      "ultimo-a-esibirsi",
+      "partecipa-al-dopofestival",
+      "direttore-con-papillon",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "indumento-rosso",
+      "si-siede-sulle-scale",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "dopo-l-una",
+      "fiore-arancione",
+      "inchino-con-mano-sul-cuore",
+      "braccialetto-azzurro",
+      "outfit-luminoso",
+      "indossa-anelli",
+      "canta-sulle-scale"
+     ],
+     [
+      "top-five",
+      "occhiali-da-sole",
+      "ballerini",
+      "performer",
+      "presentato-da-co-conduttore",
+      "direttore-con-papillon",
+      "pronti-partenza-via",
+      "indumento-rosso",
+      "si-siede-sulle-scale",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "guanti",
+      "spolvera-la-spalla",
+      "inchino-con-mano-sul-cuore",
+      "collana",
+      "linguaccia"
+     ],
+     [],
+     [
+      "cantante-suona-uno-strumento",
+      "performer",
+      "standing-ovation-totale",
+      "direttore-con-papillon",
+      "pronti-partenza-via",
+      "indumento-rosso",
+      "abbraccia-l-ospite-nelle-cover",
+      "si-siede-sulle-scale",
+      "scende-in-platea",
+      "guanti",
+      "fiore-arancione",
+      "foto-con-tazza-fantasanremo",
+      "bacio-a-un-conduttore",
+      "megafono"
+     ],
+     [
+      "occhiali-da-sole",
+      "ballerini",
+      "performer",
+      "standing-ovation-parziale",
+      "presentato-da-co-conduttore",
+      "direttore-con-papillon",
+      "pronti-partenza-via",
+      "indumento-rosso",
+      "si-siede-sulle-scale",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "scende-in-platea",
+      "guanti",
+      "fiore-arancione",
+      "inchino-con-mano-sul-cuore",
+      "presentatore-sbaglia-nome",
+      "fa-il-gesto",
+      "batti-5-a-un-conduttore"
+     ]
+    ],
+    "extra": [
+     "selfie-con-un-conduttore-nel-backstage",
+     "selfie-con-un-gabbiano",
+     "brindisi-con-fantasanremo",
+     "dona-il-vinile-autografato",
+     "gioca-fantasanremo-adventure",
+     "batti-5-statua-di-mike",
+     "canta-con-i-fan"
+    ]
+   },
+   "extra": 90,
+   "s23": 1
   },
   {
    "id": "leo-gassmann",
@@ -328,12 +1059,66 @@
    ],
    "bonus": [
     105,
-    40,
-    105,
-    90,
-    50
+    10,
+    95,
+    80,
+    30
    ],
-   "posizione": 28
+   "posizione": 28,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "presentato-da-co-conduttore",
+      "partecipa-al-dopofestival",
+      "direttore-con-papillon",
+      "pronti-partenza-via",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "scende-in-platea",
+      "dopo-l-una",
+      "inchino-con-mano-sul-cuore",
+      "canta-sulle-scale"
+     ],
+     [
+      "foto-con-tazza-fantasanremo"
+     ],
+     [
+      "presentato-da-co-conduttore",
+      "pronti-partenza-via",
+      "si-siede-sulle-scale",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "scende-in-platea",
+      "inchino-con-mano-sul-cuore",
+      "outfit-o-accessorio-giallo",
+      "microfono-sotto-l-ascella",
+      "canta-con-mano-in-tasca"
+     ],
+     [
+      "ultimo-a-esibirsi",
+      "indumento-rosso",
+      "abbraccia-l-ospite-nelle-cover",
+      "dopo-l-una",
+      "inchino-con-mano-sul-cuore",
+      "segno-della-medaglia-in-lis",
+      "bacio-a-un-conduttore"
+     ],
+     [
+      "presentato-da-co-conduttore",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "scende-in-platea"
+     ]
+    ],
+    "extra": [
+     "selfie-con-un-gabbiano",
+     "brindisi-con-fantasanremo",
+     "gioca-fantasanremo-adventure",
+     "canta-con-i-fan",
+     "si-esibisce-in-conferenza-stampa"
+    ]
+   },
+   "extra": 70,
+   "s23": 2
   },
   {
    "id": "levante",
@@ -346,10 +1131,48 @@
     55,
     35,
     0,
-    60,
-    60
+    50,
+    30
    ],
-   "posizione": 14
+   "posizione": 14,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "standing-ovation-parziale",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "inchino-con-mano-sul-cuore",
+      "outfit-luminoso",
+      "indossa-anelli"
+     ],
+     [
+      "presentato-da-co-conduttore",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "inchino-con-mano-sul-cuore",
+      "foto-con-tazza-fantasanremo"
+     ],
+     [],
+     [
+      "occhiali-da-sole",
+      "abito-con-strascico",
+      "presentato-da-ospite",
+      "abbraccia-l-ospite-nelle-cover",
+      "bacio-a-un-conduttore"
+     ],
+     [
+      "guanti",
+      "fa-il-gesto"
+     ]
+    ],
+    "extra": [
+     "selfie-con-un-gabbiano",
+     "canta-con-i-fan",
+     "si-esibisce-in-conferenza-stampa"
+    ]
+   },
+   "extra": 40,
+   "s23": 1
   },
   {
    "id": "luche",
@@ -361,11 +1184,54 @@
    "bonus": [
     45,
     0,
-    95,
+    65,
     45,
     40
    ],
-   "posizione": 12
+   "posizione": 12,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "occhiali-da-sole",
+      "presentato-da-co-conduttore",
+      "direttore-con-papillon",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "inchino-con-mano-sul-cuore",
+      "indossa-anelli"
+     ],
+     [],
+     [
+      "top-five",
+      "occhiali-da-sole",
+      "partecipa-al-dopofestival",
+      "direttore-con-papillon",
+      "dopo-mezzanotte",
+      "foto-con-tazza-fantasanremo",
+      "outfit-o-accessorio-giallo"
+     ],
+     [
+      "occhiali-da-sole",
+      "direttore-con-papillon",
+      "abbraccia-l-ospite-nelle-cover",
+      "dopo-l-una",
+      "inchino-con-mano-sul-cuore"
+     ],
+     [
+      "occhiali-da-sole",
+      "presentato-da-ospite",
+      "direttore-con-papillon",
+      "dopo-mezzanotte",
+      "batti-5-a-un-conduttore"
+     ]
+    ],
+    "extra": [
+     "selfie-con-un-gabbiano",
+     "canta-con-i-fan"
+    ]
+   },
+   "extra": 30,
+   "s23": 2
   },
   {
    "id": "malika-ayane",
@@ -376,12 +1242,59 @@
    ],
    "bonus": [
     65,
-    10,
-    95,
+    0,
+    75,
     40,
-    90
+    60
    ],
-   "posizione": 19
+   "posizione": 19,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "performer",
+      "partecipa-al-dopofestival",
+      "si-esibisce-al-dopofestival",
+      "direttore-con-papillon",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "dopo-mezzanotte",
+      "inchino-con-mano-sul-cuore"
+     ],
+     [],
+     [
+      "abito-con-strascico",
+      "performer",
+      "direttore-con-papillon",
+      "indumento-rosso",
+      "guanti",
+      "inchino-con-mano-sul-cuore",
+      "foto-con-tazza-fantasanremo"
+     ],
+     [
+      "direttore-con-papillon",
+      "abbraccia-l-ospite-nelle-cover",
+      "guanti",
+      "bacio-a-un-conduttore"
+     ],
+     [
+      "performer",
+      "standing-ovation-parziale",
+      "presentato-da-co-conduttore",
+      "direttore-con-papillon",
+      "guanti",
+      "inchino-con-mano-sul-cuore"
+     ]
+    ],
+    "extra": [
+     "selfie-con-un-conduttore-nel-backstage",
+     "selfie-con-un-gabbiano",
+     "dona-il-vinile-autografato",
+     "batti-5-statua-di-mike",
+     "canta-con-i-fan"
+    ]
+   },
+   "extra": 60,
+   "s23": 2
   },
   {
    "id": "mara-sattei",
@@ -393,11 +1306,54 @@
    "bonus": [
     25,
     0,
-    90,
+    60,
     45,
-    65
+    55
    ],
-   "posizione": 29
+   "posizione": 29,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "abito-con-strascico",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "indossa-anelli"
+     ],
+     [],
+     [
+      "abito-con-strascico",
+      "presentato-da-co-conduttore",
+      "direttore-con-papillon",
+      "indumento-rosso",
+      "dopo-mezzanotte",
+      "inchino-con-mano-sul-cuore",
+      "foto-con-tazza-fantasanremo"
+     ],
+     [
+      "performer",
+      "presentato-da-co-conduttore",
+      "partecipa-al-dopofestival",
+      "abbraccia-l-ospite-nelle-cover",
+      "inchino-con-mano-sul-cuore"
+     ],
+     [
+      "abito-con-strascico",
+      "presentato-da-co-conduttore",
+      "direttore-con-papillon",
+      "indumento-rosso",
+      "dopo-l-una",
+      "inchino-con-mano-sul-cuore"
+     ]
+    ],
+    "extra": [
+     "dona-il-vinile-autografato",
+     "gioca-fantasanremo-adventure",
+     "batti-5-statua-di-mike",
+     "canta-con-i-fan"
+    ]
+   },
+   "extra": 40,
+   "s23": 2
   },
   {
    "id": "maria-antonietta-e-colombre",
@@ -409,11 +1365,53 @@
    "bonus": [
     50,
     10,
-    45,
-    55,
+    35,
+    35,
     45
    ],
-   "posizione": 21
+   "posizione": 21,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "cantante-suona-uno-strumento",
+      "direttore-con-papillon",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "dopo-l-una",
+      "presentatore-sbaglia-nome",
+      "indossa-anelli"
+     ],
+     [
+      "foto-con-tazza-fantasanremo"
+     ],
+     [
+      "prima-esibizione",
+      "partecipa-al-dopofestival",
+      "direttore-con-papillon",
+      "non-tocca-il-microfono-per-i-primi-30-secondi"
+     ],
+     [
+      "partecipa-al-dopofestival",
+      "direttore-con-papillon",
+      "abbraccia-l-ospite-nelle-cover",
+      "non-tocca-il-microfono-per-i-primi-30-secondi"
+     ],
+     [
+      "presentato-da-co-conduttore",
+      "direttore-con-papillon",
+      "indumento-rosso",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "dopo-l-una"
+     ]
+    ],
+    "extra": [
+     "selfie-con-un-gabbiano",
+     "dona-il-vinile-autografato"
+    ]
+   },
+   "extra": 30,
+   "s23": 2
   },
   {
    "id": "michele-bravi",
@@ -425,11 +1423,53 @@
    "bonus": [
     35,
     10,
-    80,
+    60,
     50,
     40
    ],
-   "posizione": 22
+   "posizione": 22,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "dirige-l-orchestra-peppe-vessicchio",
+      "indumento-rosso",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "indossa-anelli"
+     ],
+     [
+      "foto-con-tazza-fantasanremo"
+     ],
+     [
+      "presentato-da-co-conduttore",
+      "partecipa-al-dopofestival",
+      "indumento-rosso",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "dopo-mezzanotte",
+      "inchino-con-mano-sul-cuore",
+      "outfit-o-accessorio-giallo",
+      "canta-con-mano-in-tasca"
+     ],
+     [
+      "standing-ovation-parziale",
+      "indumento-rosso",
+      "abbraccia-l-ospite-nelle-cover",
+      "fiore-arancione",
+      "bacio-a-un-conduttore"
+     ],
+     [
+      "presentato-da-ospite",
+      "indumento-rosso",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "dopo-mezzanotte"
+     ]
+    ],
+    "extra": [
+     "selfie-con-un-gabbiano"
+    ]
+   },
+   "extra": 20,
+   "s23": 2
   },
   {
    "id": "nayt",
@@ -445,7 +1485,45 @@
     35,
     15
    ],
-   "posizione": 6
+   "posizione": 6,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "presentato-da-co-conduttore",
+      "partecipa-al-dopofestival",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "dopo-mezzanotte",
+      "inchino-con-mano-sul-cuore",
+      "dimentica-parole",
+      "indossa-anelli"
+     ],
+     [
+      "top-five",
+      "presentato-da-co-conduttore",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "inchino-con-mano-sul-cuore",
+      "foto-con-tazza-fantasanremo"
+     ],
+     [],
+     [
+      "abbraccia-l-ospite-nelle-cover",
+      "dopo-mezzanotte",
+      "inchino-con-mano-sul-cuore",
+      "bacio-a-un-conduttore"
+     ],
+     [
+      "presentato-da-co-conduttore",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "guanti",
+      "dimentica-parole"
+     ]
+    ],
+    "extra": []
+   },
+   "extra": 0,
+   "s23": 1
   },
   {
    "id": "patty-pravo",
@@ -458,10 +1536,51 @@
     40,
     60,
     0,
-    50,
+    40,
     35
    ],
-   "posizione": 24
+   "posizione": 24,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "abito-con-strascico",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "outfit-luminoso",
+      "indossa-anelli",
+      "non-scende-la-scalinata"
+     ],
+     [
+      "abito-con-strascico",
+      "standing-ovation-parziale",
+      "prima-esibizione",
+      "indumento-rosso",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "foto-con-tazza-fantasanremo",
+      "collana",
+      "non-ringrazia"
+     ],
+     [],
+     [
+      "abito-con-strascico",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "inchino-con-mano-sul-cuore",
+      "bacio-a-un-conduttore"
+     ],
+     [
+      "abito-con-strascico",
+      "presentato-da-co-conduttore",
+      "indumento-rosso",
+      "non-tocca-il-microfono-per-i-primi-30-secondi"
+     ]
+    ],
+    "extra": [
+     "patty-pravo-fa-girar-le-bambole-di-pezza"
+    ]
+   },
+   "extra": 10,
+   "s23": 1
   },
   {
    "id": "raf",
@@ -477,7 +1596,39 @@
     65,
     30
    ],
-   "posizione": 18
+   "posizione": 18,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "dirige-l-orchestra-peppe-vessicchio",
+      "indossa-anelli"
+     ],
+     [],
+     [
+      "foto-con-tazza-fantasanremo",
+      "outfit-o-accessorio-giallo"
+     ],
+     [
+      "occhiali-da-sole",
+      "ballerini",
+      "performer",
+      "standing-ovation-parziale",
+      "indumento-rosso",
+      "segno-della-medaglia-in-lis",
+      "non-riceve-bouquet"
+     ],
+     [
+      "presentato-da-co-conduttore",
+      "indumento-rosso",
+      "si-siede-sulle-scale",
+      "batti-5-a-un-conduttore"
+     ]
+    ],
+    "extra": []
+   },
+   "extra": 0,
+   "s23": 2
   },
   {
    "id": "sal-da-vinci",
@@ -487,13 +1638,72 @@
     "fan"
    ],
    "bonus": [
-    100,
-    20,
     120,
-    60,
-    120
+    0,
+    110,
+    70,
+    100
    ],
-   "posizione": 1
+   "posizione": 1,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "standing-ovation-parziale",
+      "partecipa-al-dopofestival",
+      "si-esibisce-al-dopofestival",
+      "direttore-con-papillon",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "scende-in-platea",
+      "dopo-mezzanotte",
+      "spolvera-la-spalla",
+      "inchino-con-mano-sul-cuore",
+      "braccialetto-azzurro",
+      "outfit-luminoso",
+      "indossa-anelli",
+      "canta-sulle-scale"
+     ],
+     [],
+     [
+      "top-five",
+      "standing-ovation-totale",
+      "presentato-da-co-conduttore",
+      "partecipa-al-dopofestival",
+      "si-esibisce-al-dopofestival",
+      "direttore-con-papillon",
+      "indumento-rosso",
+      "inchino-con-mano-sul-cuore",
+      "foto-con-tazza-fantasanremo",
+      "outfit-o-accessorio-giallo"
+     ],
+     [
+      "standing-ovation-parziale",
+      "presentato-da-co-conduttore",
+      "direttore-con-papillon",
+      "indumento-rosso",
+      "abbraccia-l-ospite-nelle-cover",
+      "dopo-mezzanotte",
+      "inchino-con-mano-sul-cuore",
+      "bacio-a-un-conduttore"
+     ],
+     [
+      "standing-ovation-totale",
+      "presentato-da-co-conduttore",
+      "direttore-con-papillon",
+      "indumento-rosso",
+      "scende-in-platea",
+      "dopo-l-una",
+      "inchino-con-mano-sul-cuore",
+      "fa-il-gesto"
+     ]
+    ],
+    "extra": [
+     "canta-con-i-fan",
+     "si-esibisce-in-conferenza-stampa"
+    ]
+   },
+   "extra": 20,
+   "s23": 2
   },
   {
    "id": "samurai-jay",
@@ -503,13 +1713,80 @@
     "fan"
    ],
    "bonus": [
-    60,
-    30,
-    145,
+    50,
+    0,
+    125,
     130,
-    145
+    115
    ],
-   "posizione": 17
+   "posizione": 17,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "ballerini",
+      "presentato-da-co-conduttore",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "inchino-con-mano-sul-cuore",
+      "braccialetto-azzurro",
+      "indossa-anelli"
+     ],
+     [],
+     [
+      "ballerini",
+      "performer",
+      "standing-ovation-parziale",
+      "presentato-da-co-conduttore",
+      "direttore-con-papillon",
+      "pronti-partenza-via",
+      "indumento-rosso",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "foto-con-tazza-fantasanremo",
+      "outfit-o-accessorio-giallo",
+      "microfono-sotto-l-ascella",
+      "canta-con-mano-in-tasca"
+     ],
+     [
+      "occhiali-da-sole",
+      "cantante-suona-uno-strumento",
+      "performer",
+      "partecipa-al-dopofestival",
+      "si-esibisce-al-dopofestival",
+      "direttore-con-papillon",
+      "pronti-partenza-via",
+      "indumento-rosso",
+      "abbraccia-l-ospite-nelle-cover",
+      "dopo-mezzanotte",
+      "spolvera-la-spalla",
+      "inchino-con-mano-sul-cuore",
+      "problemi-tecnici",
+      "segno-della-medaglia-in-lis",
+      "bacio-a-un-conduttore"
+     ],
+     [
+      "ballerini",
+      "performer",
+      "direttore-con-papillon",
+      "pronti-partenza-via",
+      "si-siede-sulle-scale",
+      "scende-in-platea",
+      "dopo-mezzanotte",
+      "inchino-con-mano-sul-cuore",
+      "fa-il-gesto"
+     ]
+    ],
+    "extra": [
+     "samurai-jay-indossa-kimono",
+     "selfie-con-un-conduttore-nel-backstage",
+     "selfie-con-un-gabbiano",
+     "brindisi-con-fantasanremo",
+     "gioca-fantasanremo-adventure",
+     "batti-5-statua-di-mike",
+     "canta-con-i-fan"
+    ]
+   },
+   "extra": 90,
+   "s23": 2
   },
   {
    "id": "sayf",
@@ -519,13 +1796,63 @@
     "alto"
    ],
    "bonus": [
-    55,
+    45,
     0,
-    100,
+    80,
     85,
     90
    ],
-   "posizione": 2
+   "posizione": 2,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "dirige-l-orchestra-peppe-vessicchio",
+      "si-siede-sulle-scale",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "indossa-anelli",
+      "canta-sulle-scale"
+     ],
+     [],
+     [
+      "top-five",
+      "standing-ovation-parziale",
+      "ultimo-a-esibirsi",
+      "partecipa-al-dopofestival",
+      "si-siede-sulle-scale",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "dopo-mezzanotte",
+      "inchino-con-mano-sul-cuore",
+      "foto-con-tazza-fantasanremo",
+      "dimentica-parole"
+     ],
+     [
+      "top-five",
+      "occhiali-da-sole",
+      "cappello",
+      "cantante-suona-uno-strumento",
+      "performer",
+      "standing-ovation-parziale",
+      "scende-in-platea",
+      "inchino-con-mano-sul-cuore",
+      "non-riceve-bouquet"
+     ],
+     [
+      "standing-ovation-totale",
+      "invasione-palco",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "scende-in-platea",
+      "inchino-con-mano-sul-cuore",
+      "batti-5-a-un-conduttore"
+     ]
+    ],
+    "extra": [
+     "selfie-con-un-gabbiano",
+     "canta-con-i-fan"
+    ]
+   },
+   "extra": 30,
+   "s23": 2
   },
   {
    "id": "serena-brancale",
@@ -539,9 +1866,48 @@
     10,
     50,
     45,
-    80
+    70
    ],
-   "posizione": 9
+   "posizione": 9,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "top-five",
+      "abito-con-strascico",
+      "standing-ovation-parziale",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "non-tocca-il-microfono-per-i-primi-30-secondi"
+     ],
+     [
+      "foto-con-tazza-fantasanremo"
+     ],
+     [
+      "top-five",
+      "abito-con-strascico",
+      "non-tocca-il-microfono-per-i-primi-30-secondi",
+      "outfit-o-accessorio-giallo"
+     ],
+     [
+      "cappello",
+      "abito-con-strascico",
+      "cantante-suona-uno-strumento",
+      "indumento-rosso",
+      "guanti"
+     ],
+     [
+      "premio-lucio-dalla",
+      "altri-premi",
+      "standing-ovation-parziale",
+      "non-tocca-il-microfono-per-i-primi-30-secondi"
+     ]
+    ],
+    "extra": [
+     "si-esibisce-in-conferenza-stampa"
+    ]
+   },
+   "extra": 10,
+   "s23": 2
   },
   {
    "id": "tommaso-paradiso",
@@ -552,12 +1918,51 @@
    ],
    "bonus": [
     35,
-    45,
+    50,
     0,
-    55,
-    55
+    50,
+    35
    ],
-   "posizione": 10
+   "posizione": 10,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "direttore-con-papillon",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "guanti",
+      "indossa-anelli"
+     ],
+     [
+      "top-five",
+      "presentato-da-co-conduttore",
+      "direttore-con-papillon",
+      "guanti",
+      "collana"
+     ],
+     [],
+     [
+      "occhiali-da-sole",
+      "partecipa-al-dopofestival",
+      "direttore-con-papillon",
+      "abbraccia-l-ospite-nelle-cover",
+      "guanti",
+      "bacio-a-un-conduttore"
+     ],
+     [
+      "direttore-con-papillon",
+      "indumento-rosso",
+      "guanti",
+      "batti-5-a-un-conduttore"
+     ]
+    ],
+    "extra": [
+     "dona-il-vinile-autografato",
+     "gioca-fantasanremo-adventure"
+    ]
+   },
+   "extra": 20,
+   "s23": 1
   },
   {
    "id": "tredici-pietro",
@@ -571,9 +1976,983 @@
     0,
     20,
     75,
-    55
+    35
    ],
-   "posizione": 16
+   "posizione": 16,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [
+      "presentato-da-co-conduttore",
+      "partecipa-al-dopofestival",
+      "dirige-l-orchestra-peppe-vessicchio",
+      "dopo-mezzanotte",
+      "problemi-tecnici",
+      "indossa-anelli"
+     ],
+     [],
+     [
+      "foto-con-tazza-fantasanremo",
+      "outfit-o-accessorio-giallo"
+     ],
+     [
+      "top-five",
+      "cappello",
+      "standing-ovation-parziale",
+      "abbraccia-l-ospite-nelle-cover",
+      "si-siede-sulle-scale",
+      "scende-in-platea",
+      "presentatore-sbaglia-nome",
+      "bacio-a-un-conduttore"
+     ],
+     [
+      "indumento-rosso",
+      "scende-in-platea",
+      "dopo-l-una"
+     ]
+    ],
+    "extra": [
+     "dona-il-vinile-autografato",
+     "gioca-fantasanremo-adventure"
+    ]
+   },
+   "extra": 20,
+   "s23": 2
+  }
+ ],
+ "catalogo": [
+  {
+   "id": "abbraccia-l-ospite-nelle-cover",
+   "nome": "Abbraccia l'ospite nelle cover",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Arredissima",
+   "extra": false,
+   "serate": [
+    3
+   ]
+  },
+  {
+   "id": "abito-con-strascico",
+   "nome": "Abito con strascico",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "altri-premi",
+   "nome": "Altri premi",
+   "punti": 20,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    4
+   ]
+  },
+  {
+   "id": "arisa-consiglia-antidolorifici",
+   "nome": "Arisa consiglia antidolorifici",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "bacio-a-un-conduttore",
+   "nome": "Bacio a un conduttore",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    3
+   ]
+  },
+  {
+   "id": "ballerini",
+   "nome": "Ballerini",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "batti-5-a-un-conduttore",
+   "nome": "Batti 5 a un conduttore",
+   "punti": 5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    4
+   ]
+  },
+  {
+   "id": "batti-5-statua-di-mike",
+   "nome": "Batti 5 statua di Mike",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "braccialetto-azzurro",
+   "nome": "Braccialetto azzurro",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0
+   ]
+  },
+  {
+   "id": "brindisi-con-fantasanremo",
+   "nome": "Brindisi con FantaSanremo",
+   "punti": 20,
+   "cap2": false,
+   "sponsor": "Aperol",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "canta-con-i-fan",
+   "nome": "Canta con i fan",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "canta-con-mano-in-tasca",
+   "nome": "Canta con mano in tasca",
+   "punti": 5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "canta-sulle-scale",
+   "nome": "Canta sulle scale",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0
+   ]
+  },
+  {
+   "id": "cantante-suona-uno-strumento",
+   "nome": "Cantante suona uno strumento",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "cappello",
+   "nome": "Cappello",
+   "punti": 5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "collana",
+   "nome": "Collana",
+   "punti": 5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    1
+   ]
+  },
+  {
+   "id": "direttore-con-papillon",
+   "nome": "Direttore con papillon",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "dirige-l-orchestra-peppe-vessicchio",
+   "nome": "Dirige l'orchestra Peppe Vessicchio",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0
+   ]
+  },
+  {
+   "id": "dona-il-vinile-autografato",
+   "nome": "Dona il vinile autografato",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Telethon",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "dopo-l-una",
+   "nome": "Dopo l'una",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Eurospin",
+   "extra": false,
+   "serate": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "dopo-mezzanotte",
+   "nome": "Dopo mezzanotte",
+   "punti": 5,
+   "cap2": false,
+   "sponsor": "Eurospin",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "eddie-brock-si-veste-da-venom",
+   "nome": "Eddie Brock si veste da Venom",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "fa-il-gesto",
+   "nome": "Fa il gesto ✌🏻",
+   "punti": 20,
+   "cap2": false,
+   "sponsor": "Si vola",
+   "extra": false,
+   "serate": [
+    4
+   ]
+  },
+  {
+   "id": "fiore-arancione",
+   "nome": "Fiore arancione",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Aperol",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "foto-con-tazza-fantasanremo",
+   "nome": "Foto con tazza FantaSanremo",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Rai Radio2",
+   "extra": false,
+   "serate": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "fulminacci-sotto-il-temporale",
+   "nome": "Fulminacci sotto il temporale",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "gioca-fantasanremo-adventure",
+   "nome": "Gioca FantaSanremo Adventure",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "guanti",
+   "nome": "Guanti",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Eurospin",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "inchino-con-mano-sul-cuore",
+   "nome": "Inchino con mano sul cuore",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Disney",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "indossa-anelli",
+   "nome": "Indossa anelli",
+   "punti": 5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0
+   ]
+  },
+  {
+   "id": "indumento-rosso",
+   "nome": "Indumento rosso",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Arredissima",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "invasione-palco",
+   "nome": "Invasione palco",
+   "punti": 30,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "linguaccia",
+   "nome": "Linguaccia",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "megafono",
+   "nome": "Megafono",
+   "punti": 20,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    3
+   ]
+  },
+  {
+   "id": "microfono-sotto-l-ascella",
+   "nome": "Microfono sotto l'ascella",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "non-tocca-il-microfono-per-i-primi-30-secondi",
+   "nome": "Non tocca il microfono per i primi 30 secondi",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Bancomat",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "occhiali-da-sole",
+   "nome": "Occhiali da sole",
+   "punti": 5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "oufit-o-accessorio-verde",
+   "nome": "Oufit o accessorio verde",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    1
+   ]
+  },
+  {
+   "id": "outfit-luminoso",
+   "nome": "Outfit luminoso",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0
+   ]
+  },
+  {
+   "id": "outfit-o-accessorio-giallo",
+   "nome": "Outfit o accessorio giallo",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Avis",
+   "extra": false,
+   "serate": [
+    2
+   ]
+  },
+  {
+   "id": "outfit-trasparente",
+   "nome": "Outfit trasparente",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    1
+   ]
+  },
+  {
+   "id": "partecipa-al-dopofestival",
+   "nome": "Partecipa al DopoFestival",
+   "punti": 5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "patty-pravo-fa-girar-le-bambole-di-pezza",
+   "nome": "Patty Pravo fa girar le Bambole di Pezza",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "performer",
+   "nome": "Performer",
+   "punti": 15,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "premio-cover",
+   "nome": "Premio Cover",
+   "punti": 30,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    3
+   ]
+  },
+  {
+   "id": "premio-giancarlo-bigazzi",
+   "nome": "Premio Giancarlo Bigazzi",
+   "punti": 30,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    4
+   ]
+  },
+  {
+   "id": "premio-lucio-dalla",
+   "nome": "Premio Lucio Dalla",
+   "punti": 30,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    4
+   ]
+  },
+  {
+   "id": "premio-mia-martini",
+   "nome": "Premio Mia Martini",
+   "punti": 30,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    4
+   ]
+  },
+  {
+   "id": "premio-sergio-bardotti",
+   "nome": "Premio Sergio Bardotti",
+   "punti": 30,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    4
+   ]
+  },
+  {
+   "id": "presentato-da-co-conduttore",
+   "nome": "Presentato da co-conduttore",
+   "punti": 5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "presentato-da-ospite",
+   "nome": "Presentato da ospite",
+   "punti": 15,
+   "cap2": false,
+   "sponsor": "Eurospin",
+   "extra": false,
+   "serate": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "prima-esibizione",
+   "nome": "Prima esibizione",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Chanteclair",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "pronti-partenza-via",
+   "nome": "Pronti, partenza, via!",
+   "punti": 20,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "samurai-jay-indossa-kimono",
+   "nome": "Samurai Jay indossa kimono",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "scalzo",
+   "nome": "Scalzo",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "scende-in-platea",
+   "nome": "Scende in platea",
+   "punti": 15,
+   "cap2": false,
+   "sponsor": "Chanteclair",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "segno-della-medaglia-in-lis",
+   "nome": "Segno della medaglia in LIS",
+   "punti": 20,
+   "cap2": false,
+   "sponsor": "RaiPlay Sound",
+   "extra": false,
+   "serate": [
+    3
+   ]
+  },
+  {
+   "id": "selfie-con-un-conduttore-nel-backstage",
+   "nome": "Selfie con un conduttore nel backstage",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Bancomat",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "selfie-con-un-gabbiano",
+   "nome": "Selfie con un gabbiano",
+   "punti": 20,
+   "cap2": false,
+   "sponsor": "Bancomat",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "si-esibisce-al-dopofestival",
+   "nome": "Si esibisce al DopoFestival",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "si-esibisce-in-conferenza-stampa",
+   "nome": "Si esibisce in conferenza stampa",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "si-siede-sulle-scale",
+   "nome": "Si siede sulle scale",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Arredissima",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "spolvera-la-spalla",
+   "nome": "Spolvera la spalla",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Nizoral",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "standing-ovation-parziale",
+   "nome": "Standing ovation parziale",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "standing-ovation-totale",
+   "nome": "Standing ovation totale",
+   "punti": 20,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "top-five",
+   "nome": "Top five",
+   "punti": 20,
+   "cap2": true,
+   "sponsor": "Chanteclair",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "ultimo-a-esibirsi",
+   "nome": "Ultimo a esibirsi",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "dimentica-parole",
+   "nome": "Dimentica parole",
+   "punti": -10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "nomina-fantasanremo",
+   "nome": "Nomina FantaSanremo",
+   "punti": -10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "non-riceve-bouquet",
+   "nome": "Non riceve bouquet",
+   "punti": -5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "non-ringrazia",
+   "nome": "Non ringrazia",
+   "punti": -5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "non-scende-la-scalinata",
+   "nome": "Non scende la scalinata",
+   "punti": -5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "presentatore-sbaglia-nome",
+   "nome": "Presentatore sbaglia nome",
+   "punti": -5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "presentatore-sbaglia-titolo",
+   "nome": "Presentatore sbaglia titolo",
+   "punti": -10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "problemi-tecnici",
+   "nome": "Problemi tecnici",
+   "punti": -20,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    3
+   ]
   }
  ]
 }

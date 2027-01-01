@@ -45,7 +45,7 @@ tr.in td { background: rgba(232,176,74,.05); }
 .nav button.on { background: var(--panel-2); color: var(--acc); }
 .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 18px; }
 .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
-.kpis6 { grid-template-columns: repeat(6, 1fr); }
+.kpis6 { grid-template-columns: repeat(7, 1fr); }
 .kpi .label { font-size: 11px; color: var(--mute); text-transform: uppercase; letter-spacing: .06em; }
 .kpi .num-big { font-size: 28px; font-weight: 700; margin-top: 2px; }
 .kpi .hint { font-size: 12px; color: var(--faint); }
@@ -124,6 +124,34 @@ td.best { color: var(--up); font-weight: 700; }
 .dialog { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; width: min(560px, 92vw); max-height: 86vh; overflow: auto; }
 .dialog h3 { margin: 0 0 8px; }
 .dialog textarea { width: 100%; height: 180px; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; font: 12px/1.4 ui-monospace, monospace; padding: 10px; }
+.btn.xs { font-size: 11px; padding: 2px 8px; margin-top: 4px; font-weight: 600; }
+input.num.off { opacity: .45; }
+input.num.calc { border-style: dashed; color: var(--ink); background: transparent; }
+.calcdot { display: inline-block; width: 6px; height: 6px; border-radius: 99px; background: var(--acc); margin-right: 4px; vertical-align: middle; }
+.dett-bg { position: fixed; inset: 0; background: rgba(0,0,0,.72); z-index: 20; display: flex; align-items: center; justify-content: center; }
+.dett { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); width: min(1320px, 97vw); height: 90vh; display: flex; flex-direction: column; overflow: hidden; }
+.dett-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 16px 18px 12px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.dett-top h3 { margin: 0; font-size: 20px; }
+.dett-body { overflow: auto; flex: 1; }
+.dett table { width: auto; border-collapse: separate; border-spacing: 0; }
+.dett th, .dett td { padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.dett thead th { position: sticky; top: 0; z-index: 2; background: var(--panel-2); }
+.dett tfoot td { position: sticky; bottom: 0; background: var(--panel-2); z-index: 2; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dett .rh { position: sticky; left: 0; z-index: 1; background: var(--panel); min-width: 250px; max-width: 300px; white-space: normal; font-size: 13px; }
+.dett thead .rh, .dett tfoot .rh { z-index: 3; background: var(--panel-2); }
+.dett th.vert { height: 150px; vertical-align: bottom; padding: 6px 2px; min-width: 34px; text-transform: none; letter-spacing: 0; font-size: 12px; color: var(--ink); cursor: default; }
+.dett th.vert div { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; margin: 0 auto; }
+.dett th.vert.off { opacity: .4; }
+.dett th.vert.inrosa { color: var(--acc); }
+.dett td.cb { text-align: center; }
+.dett td.cb.off { background: rgba(255,255,255,.015); }
+.dett td.pts { text-align: right; font-variant-numeric: tabular-nums; color: var(--mute); font-size: 12px; white-space: nowrap; }
+.dett td.pts.neg { color: var(--down); }
+.dett tr.grp td { background: var(--panel-2); font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--mute); font-weight: 600; }
+.dett tbody tr:hover td { background: #1f1f1f; }
+.dett input[type=checkbox]:disabled { opacity: .45; cursor: default; }
+.tag2 { font-size: 10px; color: var(--acc); border: 1px solid rgba(232,176,74,.35); border-radius: 99px; padding: 0 5px; margin-left: 4px; white-space: nowrap; }
+.tagsp { font-size: 10px; color: var(--faint); margin-left: 4px; }
 footer { color: var(--faint); font-size: 12px; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px; }
 @media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } .side { position: static; } .kpis { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 760px) { h1 { font-size: 28px; } .kpis { grid-template-columns: repeat(2, 1fr); } .hide-sm { display: none; } }
@@ -207,6 +235,7 @@ footer { color: var(--faint); font-size: 12px; margin-top: 48px; border-top: 1px
             <button data-v="tutti" class="on">Tutti gli artisti</button>
             <button data-v="rosa">Solo la mia rosa</button>
           </div>
+          <button class="btn sm acc" data-dett="gen">Dettaglio punti generale</button>
           <button class="btn sm" id="reset-punti">Ripristina i punti di base</button>
         </div>
       </div>
@@ -311,11 +340,31 @@ const tipo = id => S.tipologie.find(t => t.id === id);
 /* ---------- calcoli ---------- */
 const NS = () => S.serate.length;
 const ptsClass = a => a.posizione ? (S.classifica[a.posizione - 1] ?? 0) : 0;
-const bonusTot = a => a.bonus.reduce((x, y) => x + (Number(y) || 0), 0);
+/* dettaglio punti: spunte generali (tutte le serate in cui il bonus esiste), per serata e fuori serata */
+const CAT = id => S.catalogo.find(c => c.id === id);
+const spunte = a => (a.spunte = a.spunte || { gen: [], s: S.serate.map(() => []), extra: [] });
+/* nel 2026 la 2ª e la 3ª serata dividevano gli artisti: s23 = 1 (seconda) o 2 (terza) */
+const esibisce = (a, i) => i === 1 ? a.s23 !== 2 : i === 2 ? a.s23 === 2 : true;
+const daGenerale = (a, i, id) => { const c = CAT(id); return !!c && c.serate.includes(i) && esibisce(a, i) && spunte(a).gen.includes(id); };
+function voci(a, i) {
+  const set = new Set(spunte(a).s[i] || []);
+  spunte(a).gen.forEach(id => { if (daGenerale(a, i, id)) set.add(id); });
+  return [...set].filter(CAT);
+}
+const inDettaglio = (a, i) => voci(a, i).length > 0;
+const extraDett = a => spunte(a).extra.filter(CAT).length > 0;
+function bonusSerata(a, i, cap) {
+  if (!inDettaglio(a, i)) return Number(a.bonus[i]) || 0;
+  return voci(a, i).reduce((x, id) => { const c = CAT(id); return x + c.punti * (cap && c.cap2 ? S.regole.moltCapitano : 1); }, 0);
+}
+const extraDi = a => extraDett(a) ? spunte(a).extra.reduce((x, id) => x + (CAT(id)?.punti || 0), 0) : (Number(a.extra) || 0);
+/* dopo ogni spunta il valore scritto a mano si allinea, così azzerando le spunte si riparte da lì */
+function sincronizza(a) { S.serate.forEach((_, i) => { if (inDettaglio(a, i)) a.bonus[i] = bonusSerata(a, i, false); }); if (extraDett(a)) a.extra = extraDi(a); }
+const bonusTot = a => S.serate.reduce((x, _, i) => x + bonusSerata(a, i, false), 0) + extraDi(a);
 const attesi = a => bonusTot(a) + ptsClass(a);
 /* punti di un artista in una serata (indice), con o senza capitano: la classifica finale cade nell'ultima serata */
 function serata(a, i, cap) {
-  let v = Number(a.bonus[i]) || 0;
+  let v = bonusSerata(a, i, cap);
   if (i === NS() - 1) v += ptsClass(a) * (cap ? S.regole.moltCapitano : 1);
   return v;
 }
@@ -342,8 +391,10 @@ function squadra() {
     const v = serata(S.artisti.find(a => a.id === id), i, id === f.cap);
     puntiArt[id] = (puntiArt[id] || 0) + v; return x + v;
   }, 0));
-  const totale = perSerata.reduce((x, y) => x + y, 0);
-  return { arts, tit, ris, spesa, form, puntiArt, perSerata, totale };
+  /* gli extra fuori serata contano per tutta la rosa, riserve comprese */
+  const extra = arts.reduce((x, a) => { const v = extraDi(a); puntiArt[a.id] = (puntiArt[a.id] || 0) + v; return x + v; }, 0);
+  const totale = perSerata.reduce((x, y) => x + y, 0) + extra;
+  return { arts, tit, ris, spesa, form, puntiArt, perSerata, extra, totale };
 }
 function controlliForm(q) {
   const out = [];
@@ -440,7 +491,7 @@ let vistaPunti = "tutti";
 function renderPunti() {
   const q = squadra();
   const ultima = NS() - 1;
-  $("#punti-head").innerHTML = `<tr><th>Artista</th><th class="c">Rosa</th>${S.serate.map(s => `<th class="r bl">${esc(s)}<br><span style="font-weight:400;text-transform:none;letter-spacing:0">bonus</span></th>`).join("")}<th class="r bl">Pos. finale</th><th class="r">Punti classifica</th><th class="r bl">Totale</th></tr>`;
+  $("#punti-head").innerHTML = `<tr><th>Artista</th><th class="c">Rosa</th><th class="c" title="Serata in cui si esibisce tra seconda e terza">2ª/3ª</th>${S.serate.map((s, i) => `<th class="r bl">${esc(s)}<br><button class="btn xs" data-dett="${i}">Dettaglio</button></th>`).join("")}<th class="r bl">Extra<br><button class="btn xs" data-dett="extra">Fuori serata</button></th><th class="r bl">Pos. finale</th><th class="r">Punti classifica</th><th class="r bl">Totale</th></tr>`;
   const arts = S.artisti.filter(a => vistaPunti === "tutti" || S.rosa[a.id]);
   $("#punti-rows").innerHTML = arts.map(a => {
     const b = baseArt(a.id);
@@ -449,21 +500,26 @@ function renderPunti() {
     return `<tr class="${r ? "in" : ""}" data-id="${a.id}">
       <td class="artist-name">${esc(a.nome)}</td>
       <td class="c sub">${r ? "In rosa" : ""}</td>
-      ${a.bonus.map((v, i) => `<td class="r bl"><input class="num ${b && +v !== +b.bonus[i] ? "changed" : ""}" type="number" data-bonus="${i}" value="${v}"></td>`).join("")}
+      <td class="c"><select data-s23><option value="1" ${a.s23 !== 2 ? "selected" : ""}>2ª</option><option value="2" ${a.s23 === 2 ? "selected" : ""}>3ª</option></select></td>
+      ${S.serate.map((_, i) => inDettaglio(a, i)
+        ? `<td class="r bl" title="Calcolato dal Dettaglio punti (${voci(a, i).length} voci)"><span class="calcdot"></span><input class="num calc" disabled value="${bonusSerata(a, i, false)}"></td>`
+        : `<td class="r bl"><input class="num ${b && +a.bonus[i] !== +b.bonus[i] ? "changed" : ""} ${esibisce(a, i) ? "" : "off"}" type="number" data-bonus="${i}" value="${a.bonus[i]}" ${esibisce(a, i) ? "" : 'title="Non si esibisce in questa serata"'}></td>`).join("")}
+      ${extraDett(a) ? `<td class="r bl" title="Calcolato dal Dettaglio punti"><span class="calcdot"></span><input class="num sm calc" disabled value="${extraDi(a)}"></td>` : `<td class="r bl"><input class="num sm ${b && +a.extra !== +b.extra ? "changed" : ""}" type="number" data-extra value="${a.extra || 0}"></td>`}
       <td class="r bl"><input class="num sm ${b && +a.posizione !== +b.posizione ? "changed" : ""}" type="number" min="1" max="${S.classifica.length}" data-pos value="${a.posizione ?? ""}"></td>
       <td class="r">${n(ptsClass(a))}</td>
       <td class="r bl tot">${n(tot)}</td></tr>`;
-  }).join("") || `<tr><td colspan="${NS() + 5}" class="sub">La rosa è vuota: sceglila nella scheda Rosa.</td></tr>`;
+  }).join("") || `<tr><td colspan="${NS() + 7}" class="sub">La rosa è vuota: sceglila nella scheda Rose.</td></tr>`;
   $("#punti-note").innerHTML = BASE.notaPunti || "";
 
   $("#punti-kpis").innerHTML = [
     ...S.serate.map((s, i) => [s, n(q.perSerata[i]), "punti della rosa"]),
+    ["Extra", n(q.extra), "fuori serata, tutta la rosa"],
   ].concat([["Totale", n(q.totale), q.tit.length ? `${q.tit.length} titolari` : "rosa vuota", "acc"]])
     .map(([l, v, h, c]) => `<div class="kpi ${c || ""}"><div class="label">${esc(l)}</div><div class="num-big">${v}</div><div class="hint">${h}</div></div>`).join("");
 
   const starts = inizi();
   $("#cambi-sub").textContent = S.regole.cambi === "2026" ? "Cambi: Ven e Sab (come nel 2026)" : "Cambi: ogni sera";
-  $("#serate-head").innerHTML = `<tr><th>Rosa</th>${S.serate.map((s, i) => `<th class="r ${starts.includes(i) ? "blk" : ""}">${esc(s)}${starts.includes(i) && i ? '<br><span class="inh" style="text-transform:none;letter-spacing:0">cambio</span>' : ""}</th>`).join("")}<th class="r">Totale</th></tr>`;
+  $("#serate-head").innerHTML = `<tr><th>Rosa</th>${S.serate.map((s, i) => `<th class="r ${starts.includes(i) ? "blk" : ""}">${esc(s)}${starts.includes(i) && i ? '<br><span class="inh" style="text-transform:none;letter-spacing:0">cambio</span>' : ""}</th>`).join("")}<th class="r">Extra</th><th class="r">Totale</th></tr>`;
   const roster = [...q.tit, ...q.ris];
   $("#serate-rows").innerHTML = roster.map(a => {
     const cells = S.serate.map((_, i) => {
@@ -472,8 +528,8 @@ function renderPunti() {
       const ctrl = editable ? `<span class="seg"><button class="tit ${on ? "on" : ""}" data-f="${i}" data-role="T">T</button><button class="ris ${on ? "" : "on"}" data-f="${i}" data-role="R">R</button></span><button class="cap ${cap ? "on" : ""}" data-f="${i}" data-cap ${on ? "" : "disabled"}>C</button>` : (cap ? '<span class="inh">C</span>' : "");
       return `<td class="r ${editable ? "blk" : ""}"><div class="fcell">${ctrl}<span class="pt ${on ? "" : "off"} ${cap && i === NS() - 1 ? "capv" : ""}">${n(v)}</span></div></td>`;
     }).join("");
-    return `<tr data-id="${a.id}"><td class="artist-name">${esc(a.nome)}</td>${cells}<td class="r tot">${n(q.puntiArt[a.id] || 0)}</td></tr>`;
-  }).join("") + (roster.length ? `<tr><td class="artist-name" style="color:var(--acc)">Totale serata</td>${q.perSerata.map((x, i) => `<td class="r tot ${starts.includes(i) ? "blk" : ""}" style="color:var(--acc)">${n(x)}</td>`).join("")}<td class="r tot" style="color:var(--acc)">${n(q.totale)}</td></tr>` : `<tr><td colspan="${NS() + 2}" class="sub">La rosa è vuota: sceglila nella scheda Rosa.</td></tr>`);
+    return `<tr data-id="${a.id}"><td class="artist-name">${esc(a.nome)}</td>${cells}<td class="r">${n(extraDi(a))}</td><td class="r tot">${n(q.puntiArt[a.id] || 0)}</td></tr>`;
+  }).join("") + (roster.length ? `<tr><td class="artist-name" style="color:var(--acc)">Totale serata</td>${q.perSerata.map((x, i) => `<td class="r tot ${starts.includes(i) ? "blk" : ""}" style="color:var(--acc)">${n(x)}</td>`).join("")}<td class="r tot" style="color:var(--acc)">${n(q.extra)}</td><td class="r tot" style="color:var(--acc)">${n(q.totale)}</td></tr>` : `<tr><td colspan="${NS() + 3}" class="sub">La rosa è vuota: sceglila nella scheda Rosa.</td></tr>`);
   $("#form-msgs").innerHTML = controlliForm(q).map(([c, t]) => `<div class="msg ${c}">${esc(t)}</div>`).join("");
 }
 
@@ -491,16 +547,16 @@ function renderConfronti() {
   confSel = confSel.filter(k => items.some(x => x.key === k));
   const best = S.serate.map((_, i) => Math.max(...items.map(x => x.q.perSerata[i])));
   const bestTot = items.length ? items[0].q.totale : 0;
-  $("#conf-head").innerHTML = `<tr><th></th><th>#</th><th>Rosa</th>${S.serate.map(s => `<th class="r">${esc(s)}</th>`).join("")}<th class="r">Totale</th><th class="r">Distacco</th><th class="r">Baudi</th></tr>`;
+  $("#conf-head").innerHTML = `<tr><th></th><th>#</th><th>Rosa</th>${S.serate.map(s => `<th class="r">${esc(s)}</th>`).join("")}<th class="r">Extra</th><th class="r">Totale</th><th class="r">Distacco</th><th class="r">Baudi</th></tr>`;
   $("#conf-rows").innerHTML = items.map((x, k) => `<tr data-k="${x.key}">
       <td><input type="checkbox" ${confSel.includes(x.key) ? "checked" : ""} ${!confSel.includes(x.key) && confSel.length >= 3 ? "disabled" : ""}></td>
       <td class="sub">${k + 1}</td>
       <td class="artist-name">${esc(x.nome)}</td>
-      ${x.q.perSerata.map((v, i) => `<td class="r ${v === best[i] && items.length > 1 ? "best" : ""}">${n(v)}</td>`).join("")}
+      ${x.q.perSerata.map((v, i) => `<td class="r ${v === best[i] && items.length > 1 ? "best" : ""}">${n(v)}</td>`).join("")}<td class="r">${n(x.q.extra)}</td>
       <td class="r tot" style="color:var(--acc)">${n(x.q.totale)}</td>
       <td class="r sub">${k ? "−" + n(bestTot - x.q.totale) : "–"}</td>
       <td class="r ${x.q.spesa > S.regole.budget ? "down" : ""}">${n(x.q.spesa)}</td></tr>`).join("")
-    || `<tr><td colspan="${NS() + 6}" class="sub">Nessuna rosa: componi e salva le rose nella scheda Rose.</td></tr>`;
+    || `<tr><td colspan="${NS() + 7}" class="sub">Nessuna rosa: componi e salva le rose nella scheda Rose.</td></tr>`;
 
   const sel = confSel.map(k => items.find(x => x.key === k)).filter(Boolean);
   if (!sel.length) { $("#conf-dett").innerHTML = ""; return; }
@@ -508,7 +564,7 @@ function renderConfronti() {
   const count = {}; sel.forEach(x => Object.keys(x.s.rosa).forEach(id => count[id] = (count[id] || 0) + 1));
   // grafico punti cumulati
   const W = 1200, H = 260, P = { l: 50, r: 20, t: 14, b: 30 };
-  const cum = sel.map(x => x.q.perSerata.reduce((a, v) => (a.push((a.at(-1) || 0) + v), a), []));
+  const cum = sel.map(x => [...x.q.perSerata.slice(0, -1), x.q.perSerata.at(-1) + x.q.extra].reduce((a, v) => (a.push((a.at(-1) || 0) + v), a), []));
   const max = Math.max(1, ...cum.flat());
   const X = i => P.l + (W - P.l - P.r) * (NS() > 1 ? i / (NS() - 1) : 0), Y = v => H - P.b - (H - P.t - P.b) * v / max;
   const ticks = [0, .25, .5, .75, 1].map(f => Math.round(max * f));
@@ -533,6 +589,73 @@ function renderConfronti() {
       <div class="legend">${sel.map((x, k) => `<span><span class="dot" style="display:inline-block;width:9px;height:9px;border-radius:99px;background:${KCOL[k]};margin-right:6px"></span>${esc(x.nome)}</span>`).join("")}</div></div>`;
 }
 const formIniz = s => ({ tit: Object.keys(s.rosa).filter(id => s.rosa[id] === "T") });
+
+/* ---------- dettaglio punti (dialog) ---------- */
+let dettScope = null, dettSoloRosa = false;
+function vociScope(sc) {
+  if (sc === "gen") return S.catalogo.filter(c => c.serate.length > 1);
+  if (sc === "extra") return S.catalogo.filter(c => c.extra);
+  return S.catalogo.filter(c => c.serate.includes(sc));
+}
+function apriDettaglio(sc) { dettScope = sc; renderDettaglio(); }
+function chiudiDettaglio() { dettScope = null; $("#dett")?.remove(); refresh(); }
+function renderDettaglio() {
+  const sc = dettScope; if (sc === null) return;
+  let box = $("#dett");
+  const scroll = box ? [box.querySelector(".dett-body").scrollLeft, box.querySelector(".dett-body").scrollTop] : [0, 0];
+  if (!box) { box = document.createElement("div"); box.id = "dett"; box.className = "dett-bg"; document.body.appendChild(box); }
+  const arts = S.artisti.filter(a => !dettSoloRosa || S.rosa[a.id]).sort((x, y) => (!!S.rosa[y.id] - !!S.rosa[x.id]) || x.nome.localeCompare(y.nome));
+  const lista = vociScope(sc);
+  const titolo = sc === "gen" ? "Dettaglio punti generale" : sc === "extra" ? "Dettaglio punti fuori serata" : "Dettaglio punti · " + S.serate[sc];
+  const sub = sc === "gen" ? "Le spunte valgono per tutte le serate in cui l'artista si esibisce e il bonus esiste (es. occhiali da sole ogni sera). Poi puoi affinare serata per serata."
+    : sc === "extra" ? "Bonus fuori dalle serate (social, premi collaterali): contano per tutta la rosa, anche per le riserve."
+    : "Le spunte grigie arrivano dal dettaglio generale: per toglierle usa quello. Qui aggiungi i bonus di questa sola serata.";
+  const off = a => typeof sc === "number" && !esibisce(a, sc);
+  const cella = (a, c) => {
+    if (sc === "gen") return `<input type="checkbox" data-a="${a.id}" data-c="${c.id}" ${spunte(a).gen.includes(c.id) ? "checked" : ""}>`;
+    if (sc === "extra") return `<input type="checkbox" data-a="${a.id}" data-c="${c.id}" ${spunte(a).extra.includes(c.id) ? "checked" : ""}>`;
+    if (daGenerale(a, sc, c.id)) return `<input type="checkbox" checked disabled title="Dal dettaglio generale">`;
+    return `<input type="checkbox" data-a="${a.id}" data-c="${c.id}" ${(spunte(a).s[sc] || []).includes(c.id) ? "checked" : ""}>`;
+  };
+  const tot = a => sc === "gen" ? spunte(a).gen.reduce((x, id) => x + (CAT(id)?.punti || 0), 0)
+    : sc === "extra" ? extraDi(a) : bonusSerata(a, sc, false);
+  const riga = c => `<tr><td class="rh">${esc(c.nome)}${c.cap2 ? '<span class="tag2" title="Raddoppia col capitano">×2 C</span>' : ""}${sc === "gen" ? "" : c.serate.length === 1 && !c.extra ? '<span class="tagsp">solo questa serata</span>' : ""}</td><td class="pts ${c.punti < 0 ? "neg" : ""}">${c.punti > 0 ? "+" : ""}${c.punti}</td>${arts.map(a => `<td class="cb ${off(a) ? "off" : ""}">${cella(a, c)}</td>`).join("")}</tr>`;
+  const bonus = lista.filter(c => c.punti >= 0), malus = lista.filter(c => c.punti < 0);
+  box.innerHTML = `<div class="dett" role="dialog" aria-label="${esc(titolo)}">
+    <div class="dett-top"><div><h3>${esc(titolo)}</h3><div class="sub" style="max-width:760px">${esc(sub)}</div></div>
+      <div class="toolbar"><div class="seg" id="dett-vista"><button data-v="0" class="${dettSoloRosa ? "" : "on"}">Tutti gli artisti</button><button data-v="1" class="${dettSoloRosa ? "on" : ""}">Solo la mia rosa</button></div>
+      <button class="btn sm danger" id="dett-azzera">Azzera queste spunte</button><button class="btn sm acc" id="dett-chiudi">Fatto</button></div></div>
+    <div class="dett-body">${arts.length ? `<table>
+      <thead><tr><th class="rh">Bonus / malus</th><th class="r">Punti</th>${arts.map(a => `<th class="vert ${off(a) ? "off" : ""} ${S.rosa[a.id] ? "inrosa" : ""}" title="${esc(a.nome)}${off(a) ? " · non si esibisce in questa serata" : ""}"><div>${esc(a.nome)}</div></th>`).join("")}</tr></thead>
+      <tbody>${bonus.length ? `<tr class="grp"><td class="rh">Bonus</td><td colspan="${arts.length + 1}"></td></tr>` + bonus.map(riga).join("") : ""}
+      ${malus.length ? `<tr class="grp"><td class="rh">Malus</td><td colspan="${arts.length + 1}"></td></tr>` + malus.map(riga).join("") : ""}</tbody>
+      <tfoot><tr><td class="rh">${sc === "gen" ? "Punti a serata" : "Totale"}</td><td></td>${arts.map(a => `<td class="r">${n(tot(a))}</td>`).join("")}</tr></tfoot>
+    </table>` : `<p class="empty" style="padding:20px">La rosa è vuota.</p>`}</div></div>`;
+  box.querySelector(".dett-body").scrollLeft = scroll[0]; box.querySelector(".dett-body").scrollTop = scroll[1];
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-dett]");
+  if (b) { apriDettaglio(b.dataset.dett === "gen" || b.dataset.dett === "extra" ? b.dataset.dett : +b.dataset.dett); return; }
+  if (!dettScope && dettScope !== 0) return;
+  if (e.target.id === "dett-chiudi" || e.target.id === "dett") { chiudiDettaglio(); return; }
+  const v = e.target.closest("#dett-vista button");
+  if (v) { dettSoloRosa = v.dataset.v === "1"; renderDettaglio(); return; }
+  if (e.target.id === "dett-azzera") {
+    const sc = dettScope, arts = S.artisti.filter(a => !dettSoloRosa || S.rosa[a.id]);
+    if (!confirm("Togliere tutte le spunte di questa scheda" + (dettSoloRosa ? " per gli artisti della tua rosa" : "") + "? I punti restano come valori scritti a mano.")) return;
+    arts.forEach(a => { const sp = spunte(a); if (sc === "gen") sp.gen = []; else if (sc === "extra") sp.extra = []; else sp.s[sc] = []; });
+    save(); renderDettaglio();
+  }
+});
+document.addEventListener("change", e => {
+  const t = e.target; if (!t.matches("#dett input[type=checkbox][data-c]")) return;
+  const a = S.artisti.find(x => x.id === t.dataset.a), id = t.dataset.c, sp = spunte(a), sc = dettScope;
+  const arr = sc === "gen" ? sp.gen : sc === "extra" ? sp.extra : (sp.s[sc] = sp.s[sc] || []);
+  const i = arr.indexOf(id);
+  if (t.checked && i < 0) arr.push(id); else if (!t.checked && i >= 0) arr.splice(i, 1);
+  sincronizza(a); save(); renderDettaglio();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#dett")) chiudiDettaglio(); });
 
 /* ---------- render: regole ---------- */
 function renderRegole() {
@@ -653,12 +776,14 @@ $("#vista-punti").onclick = e => {
 $("#punti-rows").addEventListener("change", e => {
   const tr = e.target.closest("tr"); const a = S.artisti.find(x => x.id === tr?.dataset.id); if (!a) return;
   if (e.target.matches("[data-bonus]")) a.bonus[+e.target.dataset.bonus] = Number(e.target.value) || 0;
+  else if (e.target.matches("[data-extra]")) a.extra = Number(e.target.value) || 0;
+  else if (e.target.matches("[data-s23]")) a.s23 = Number(e.target.value);
   else if (e.target.matches("[data-pos]")) a.posizione = e.target.value === "" ? null : Math.max(1, Math.min(S.classifica.length, Number(e.target.value)));
   refresh();
 });
 $("#reset-punti").onclick = () => {
-  if (!confirm("Riportare bonus e posizioni ai valori di base? Prezzi, tipologie e rose restano.")) return;
-  for (const a of S.artisti) { const b = baseArt(a.id); if (b) { a.bonus = clone(b.bonus); a.posizione = b.posizione; } }
+  if (!confirm("Riportare bonus, spunte del dettaglio e posizioni ai valori di base? Prezzi, tipologie e rose restano.")) return;
+  for (const a of S.artisti) { const b = baseArt(a.id); if (b) { a.bonus = clone(b.bonus); a.extra = b.extra; a.s23 = b.s23; a.spunte = clone(b.spunte); a.posizione = b.posizione; } }
   S.classifica = clone(BASE.classifica); refresh(); renderRegole();
 };
 $("#tab-regole").addEventListener("change", e => {
@@ -708,8 +833,8 @@ $("#file-in").onchange = async e => {
 };
 $("#csv").onclick = () => {
   const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const head = ["Artista", "Baudi", "Tipologie", "Rosa", ...S.serate.map(s => "Bonus " + s), "Posizione finale", "Punti classifica", "Totale atteso"];
-  const rows = S.artisti.map(a => [a.nome, a.prezzo, a.tipologie.map(t => tipo(t)?.nome).join(" / "), a.id === S.capitano ? "Capitano" : S.rosa[a.id] === "T" ? "Titolare" : S.rosa[a.id] === "R" ? "Riserva" : "", ...a.bonus, a.posizione ?? "", ptsClass(a), attesi(a)]);
+  const head = ["Artista", "Baudi", "Tipologie", "Rosa", ...S.serate.map(s => "Bonus " + s), "Extra", "Posizione finale", "Punti classifica", "Totale atteso"];
+  const rows = S.artisti.map(a => [a.nome, a.prezzo, a.tipologie.map(t => tipo(t)?.nome).join(" / "), a.id === S.capitano ? "Capitano" : S.rosa[a.id] === "T" ? "Titolare" : S.rosa[a.id] === "R" ? "Riserva" : "", ...S.serate.map((_, i) => bonusSerata(a, i, false)), extraDi(a), a.posizione ?? "", ptsClass(a), attesi(a)]);
   download(`simulatore-fantasanremo-${BASE.edizione}.csv`, "\ufeff" + [head, ...rows].map(r => r.map(q).join(";")).join("\r\n"), "text/csv");
 };
 $("#scarica-app").onclick = () => {
