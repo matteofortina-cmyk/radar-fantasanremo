@@ -251,7 +251,7 @@ footer { color: var(--faint); font-size: 12px; margin-top: 48px; border-top: 1px
       <div class="section-head"><h2>Formazione serata per serata</h2>
         <div class="toolbar"><span class="sub" id="cambi-sub"></span><button class="btn sm" id="form-ideale" title="Per ogni cambio sceglie i titolari che hanno fatto più punti">Formazione ideale</button><button class="btn sm" id="form-reset">Tieni la formazione iniziale</button></div></div>
       <div class="panel table-scroll"><table><thead id="serate-head"></thead><tbody id="serate-rows"></tbody></table></div>
-      <p class="note">Contano solo i titolari della serata (i punti barrati sono quelli rimasti in panchina). Il capitano raddoppia solo i punti classifica, che arrivano in finale. La prima colonna è la formazione iniziale della scheda Rosa; nelle serate dove si può cambiare, tocca T/R e C. Se non cambi niente vale la formazione della serata prima.</p>
+      <p class="note">Contano solo i titolari della serata (i punti barrati sono quelli rimasti in panchina). Il capitano raddoppia solo Top five e punti classifica finale. Gli Extra contano per tutta la rosa. La prima colonna è la formazione iniziale della scheda Rosa; nelle serate dove si può cambiare, tocca T/R e C. Se non cambi niente vale la formazione della serata prima.</p>
       <div class="msgs" id="form-msgs"></div>
     </section>
   </div>
@@ -433,7 +433,7 @@ function renderRosa() {
     ["Baudi spesi", n(q.spesa), `su ${R.budget}`, q.spesa > R.budget ? "warn" : ""],
     ["Baudi residui", n(resid), resid < 0 ? "sforato" : "ancora da spendere", resid < 0 ? "warn" : "ok"],
     ["Titolari", `${q.tit.length}/${R.titolari}`, `riserve ${q.ris.length}/${R.riserve}`, ""],
-    ["Capitano iniziale", S.capitano ? esc(S.artisti.find(a => a.id === S.capitano)?.nome) : "–", "raddoppia i punti classifica", ""],
+    ["Capitano iniziale", S.capitano ? esc(S.artisti.find(a => a.id === S.capitano)?.nome) : "–", "raddoppia Top five e classifica", ""],
     ["Punti attesi", n(q.totale), "con i cambi di formazione", "acc"],
   ].map(([l, v, h, c]) => `<div class="kpi ${c}"><div class="label">${l}</div><div class="num-big" style="${String(v).length > 12 ? "font-size:20px" : ""}">${v}</div><div class="hint">${h}</div></div>`).join("");
 
@@ -661,7 +661,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#dett")
 function renderRegole() {
   const R = S.regole;
   const f = (k, l, h) => `<label style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)"><span>${l}<br><span class="note">${h}</span></span><input class="num" type="number" min="0" data-regola="${k}" value="${R[k]}"></label>`;
-  $("#regole").innerHTML = f("budget", "Budget", "Baudi a disposizione") + f("titolari", "Titolari", "Artisti che fanno punti") + f("riserve", "Riserve", "In panchina, non fanno punti") + f("moltCapitano", "Moltiplicatore capitano", "Si applica solo ai punti classifica")
+  $("#regole").innerHTML = f("budget", "Budget", "Baudi a disposizione") + f("titolari", "Titolari", "Artisti che fanno punti") + f("riserve", "Riserve", "In panchina: prendono solo gli Extra") + f("moltCapitano", "Moltiplicatore capitano", "Si applica a Top five e classifica finale")
     + `<label style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:7px 0"><span>Cambi di formazione e capitano<br><span class="note">Quando si possono cambiare titolari e capitano</span></span><select data-regola-txt="cambi"><option value="ogni" ${R.cambi !== "2026" ? "selected" : ""}>Ogni sera</option><option value="2026" ${R.cambi === "2026" ? "selected" : ""}>Come nel 2026 (Mar-Gio fissa, poi Ven e Sab)</option></select></label>`;
   const c = S.classifica, third = Math.ceil(c.length / 3);
   let h = "";
