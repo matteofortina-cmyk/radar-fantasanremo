@@ -1,0 +1,1693 @@
+{
+ "versione": 1,
+ "edizione": "2027",
+ "titolo": "FantaSanremo 2027",
+ "modoNome": "2027",
+ "serateDivise": false,
+ "fonte": "Cast Sanremo 2027; baudi, tipologie e punti sono ipotesi da completare. Bonus: set 2026 come ipotesi in attesa del regolamento 2027.",
+ "notaPunti": "Modalità 2027: tutti gli artisti si esibiscono ogni sera e la formazione si cambia ogni sera. I bonus sono quelli 2026 come ipotesi, con Top five ogni sera, serata cover il giovedì e premio serata performance il venerdì. Punti e baudi sono da compilare: le celle con il pallino sono calcolate dal Dettaglio punti.",
+ "serate": [
+  "Mar · Prima",
+  "Mer · Seconda",
+  "Gio · Terza (cover)",
+  "Ven · Quarta (performance)",
+  "Sab · Finale"
+ ],
+ "regole": {
+  "budget": 100,
+  "titolari": 5,
+  "riserve": 2,
+  "moltCapitano": 2,
+  "cambi": "ogni"
+ },
+ "classifica": [
+  100,
+  75,
+  60,
+  50,
+  40,
+  30,
+  27,
+  24,
+  21,
+  18,
+  15,
+  12,
+  10,
+  8,
+  6,
+  4,
+  2,
+  0,
+  -2,
+  -4,
+  -6,
+  -8,
+  -10,
+  -12,
+  30
+ ],
+ "tipologie": [
+  {
+   "id": "cap",
+   "nome": "Potenziali Capitani",
+   "colore": "#38b6ff",
+   "min": null,
+   "max": null
+  },
+  {
+   "id": "bonus",
+   "nome": "Animali da Bonus",
+   "colore": "#ff8a1f",
+   "min": null,
+   "max": null
+  },
+  {
+   "id": "alto",
+   "nome": "Alto Potenziale",
+   "colore": "#ff3df2",
+   "min": null,
+   "max": null
+  },
+  {
+   "id": "outs",
+   "nome": "Outsider da Piazzamento",
+   "colore": "#5dff3a",
+   "min": null,
+   "max": null
+  },
+  {
+   "id": "fan",
+   "nome": "Occhio alla Fanbase",
+   "colore": "#ffe81f",
+   "min": null,
+   "max": null
+  },
+  {
+   "id": "cuore",
+   "nome": "Scelte di Cuore",
+   "colore": "#ff4a4a",
+   "min": null,
+   "max": null
+  }
+ ],
+ "catalogo": [
+  {
+   "id": "abbraccia-l-ospite-nelle-cover",
+   "nome": "Abbraccia l'ospite nelle cover",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Arredissima",
+   "extra": false,
+   "serate": [
+    2
+   ]
+  },
+  {
+   "id": "abito-con-strascico",
+   "nome": "Abito con strascico",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "altri-premi",
+   "nome": "Altri premi",
+   "punti": 20,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    4
+   ]
+  },
+  {
+   "id": "arisa-consiglia-antidolorifici",
+   "nome": "Arisa consiglia antidolorifici",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "bacio-a-un-conduttore",
+   "nome": "Bacio a un conduttore",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    2
+   ]
+  },
+  {
+   "id": "ballerini",
+   "nome": "Ballerini",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "batti-5-a-un-conduttore",
+   "nome": "Batti 5 a un conduttore",
+   "punti": 5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    4
+   ]
+  },
+  {
+   "id": "batti-5-statua-di-mike",
+   "nome": "Batti 5 statua di Mike",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "braccialetto-azzurro",
+   "nome": "Braccialetto azzurro",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0
+   ]
+  },
+  {
+   "id": "brindisi-con-fantasanremo",
+   "nome": "Brindisi con FantaSanremo",
+   "punti": 20,
+   "cap2": false,
+   "sponsor": "Aperol",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "canta-con-i-fan",
+   "nome": "Canta con i fan",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "canta-con-mano-in-tasca",
+   "nome": "Canta con mano in tasca",
+   "punti": 5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "canta-sulle-scale",
+   "nome": "Canta sulle scale",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0
+   ]
+  },
+  {
+   "id": "cantante-suona-uno-strumento",
+   "nome": "Cantante suona uno strumento",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "cappello",
+   "nome": "Cappello",
+   "punti": 5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "collana",
+   "nome": "Collana",
+   "punti": 5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    1
+   ]
+  },
+  {
+   "id": "direttore-con-papillon",
+   "nome": "Direttore con papillon",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "dirige-l-orchestra-peppe-vessicchio",
+   "nome": "Dirige l'orchestra Peppe Vessicchio",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0
+   ]
+  },
+  {
+   "id": "dona-il-vinile-autografato",
+   "nome": "Dona il vinile autografato",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Telethon",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "dopo-l-una",
+   "nome": "Dopo l'una",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Eurospin",
+   "extra": false,
+   "serate": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "dopo-mezzanotte",
+   "nome": "Dopo mezzanotte",
+   "punti": 5,
+   "cap2": false,
+   "sponsor": "Eurospin",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "eddie-brock-si-veste-da-venom",
+   "nome": "Eddie Brock si veste da Venom",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "fa-il-gesto",
+   "nome": "Fa il gesto ✌🏻",
+   "punti": 20,
+   "cap2": false,
+   "sponsor": "Si vola",
+   "extra": false,
+   "serate": [
+    4
+   ]
+  },
+  {
+   "id": "fiore-arancione",
+   "nome": "Fiore arancione",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Aperol",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "foto-con-tazza-fantasanremo",
+   "nome": "Foto con tazza FantaSanremo",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Rai Radio2",
+   "extra": false,
+   "serate": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "fulminacci-sotto-il-temporale",
+   "nome": "Fulminacci sotto il temporale",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "gioca-fantasanremo-adventure",
+   "nome": "Gioca FantaSanremo Adventure",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "guanti",
+   "nome": "Guanti",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Eurospin",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "inchino-con-mano-sul-cuore",
+   "nome": "Inchino con mano sul cuore",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Disney",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "indossa-anelli",
+   "nome": "Indossa anelli",
+   "punti": 5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0
+   ]
+  },
+  {
+   "id": "indumento-rosso",
+   "nome": "Indumento rosso",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Arredissima",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "invasione-palco",
+   "nome": "Invasione palco",
+   "punti": 30,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "linguaccia",
+   "nome": "Linguaccia",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "megafono",
+   "nome": "Megafono",
+   "punti": 20,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    2
+   ]
+  },
+  {
+   "id": "microfono-sotto-l-ascella",
+   "nome": "Microfono sotto l'ascella",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "non-tocca-il-microfono-per-i-primi-30-secondi",
+   "nome": "Non tocca il microfono per i primi 30 secondi",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Bancomat",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "occhiali-da-sole",
+   "nome": "Occhiali da sole",
+   "punti": 5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "oufit-o-accessorio-verde",
+   "nome": "Oufit o accessorio verde",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    1
+   ]
+  },
+  {
+   "id": "outfit-luminoso",
+   "nome": "Outfit luminoso",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0
+   ]
+  },
+  {
+   "id": "outfit-o-accessorio-giallo",
+   "nome": "Outfit o accessorio giallo",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Avis",
+   "extra": false,
+   "serate": [
+    3
+   ]
+  },
+  {
+   "id": "outfit-trasparente",
+   "nome": "Outfit trasparente",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    1
+   ]
+  },
+  {
+   "id": "partecipa-al-dopofestival",
+   "nome": "Partecipa al DopoFestival",
+   "punti": 5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "patty-pravo-fa-girar-le-bambole-di-pezza",
+   "nome": "Patty Pravo fa girar le Bambole di Pezza",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "performer",
+   "nome": "Performer",
+   "punti": 15,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "premio-cover",
+   "nome": "Premio Cover",
+   "punti": 30,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    2
+   ]
+  },
+  {
+   "id": "premio-giancarlo-bigazzi",
+   "nome": "Premio Giancarlo Bigazzi",
+   "punti": 30,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    4
+   ]
+  },
+  {
+   "id": "premio-lucio-dalla",
+   "nome": "Premio Lucio Dalla",
+   "punti": 30,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    4
+   ]
+  },
+  {
+   "id": "premio-mia-martini",
+   "nome": "Premio Mia Martini",
+   "punti": 30,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    4
+   ]
+  },
+  {
+   "id": "premio-serata-performance",
+   "nome": "Premio serata performance",
+   "punti": 30,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    3
+   ]
+  },
+  {
+   "id": "premio-sergio-bardotti",
+   "nome": "Premio Sergio Bardotti",
+   "punti": 30,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    4
+   ]
+  },
+  {
+   "id": "presentato-da-co-conduttore",
+   "nome": "Presentato da co-conduttore",
+   "punti": 5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "presentato-da-ospite",
+   "nome": "Presentato da ospite",
+   "punti": 15,
+   "cap2": false,
+   "sponsor": "Eurospin",
+   "extra": false,
+   "serate": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "prima-esibizione",
+   "nome": "Prima esibizione",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Chanteclair",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "pronti-partenza-via",
+   "nome": "Pronti, partenza, via!",
+   "punti": 20,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "samurai-jay-indossa-kimono",
+   "nome": "Samurai Jay indossa kimono",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "scalzo",
+   "nome": "Scalzo",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "scende-in-platea",
+   "nome": "Scende in platea",
+   "punti": 15,
+   "cap2": false,
+   "sponsor": "Chanteclair",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "segno-della-medaglia-in-lis",
+   "nome": "Segno della medaglia in LIS",
+   "punti": 20,
+   "cap2": false,
+   "sponsor": "RaiPlay Sound",
+   "extra": false,
+   "serate": [
+    2
+   ]
+  },
+  {
+   "id": "selfie-con-un-conduttore-nel-backstage",
+   "nome": "Selfie con un conduttore nel backstage",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Bancomat",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "selfie-con-un-gabbiano",
+   "nome": "Selfie con un gabbiano",
+   "punti": 20,
+   "cap2": false,
+   "sponsor": "Bancomat",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "si-esibisce-al-dopofestival",
+   "nome": "Si esibisce al DopoFestival",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "si-esibisce-in-conferenza-stampa",
+   "nome": "Si esibisce in conferenza stampa",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": true,
+   "serate": []
+  },
+  {
+   "id": "si-siede-sulle-scale",
+   "nome": "Si siede sulle scale",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Arredissima",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "spolvera-la-spalla",
+   "nome": "Spolvera la spalla",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "Nizoral",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "standing-ovation-parziale",
+   "nome": "Standing ovation parziale",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "standing-ovation-totale",
+   "nome": "Standing ovation totale",
+   "punti": 20,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "top-five",
+   "nome": "Top five",
+   "punti": 20,
+   "cap2": true,
+   "sponsor": "Chanteclair",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "ultimo-a-esibirsi",
+   "nome": "Ultimo a esibirsi",
+   "punti": 10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "dimentica-parole",
+   "nome": "Dimentica parole",
+   "punti": -10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "nomina-fantasanremo",
+   "nome": "Nomina FantaSanremo",
+   "punti": -10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "non-riceve-bouquet",
+   "nome": "Non riceve bouquet",
+   "punti": -5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "non-ringrazia",
+   "nome": "Non ringrazia",
+   "punti": -5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "non-scende-la-scalinata",
+   "nome": "Non scende la scalinata",
+   "punti": -5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "presentatore-sbaglia-nome",
+   "nome": "Presentatore sbaglia nome",
+   "punti": -5,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "presentatore-sbaglia-titolo",
+   "nome": "Presentatore sbaglia titolo",
+   "punti": -10,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "problemi-tecnici",
+   "nome": "Problemi tecnici",
+   "punti": -20,
+   "cap2": false,
+   "sponsor": "",
+   "extra": false,
+   "serate": [
+    0,
+    3
+   ]
+  }
+ ],
+ "artisti": [
+  {
+   "id": "salmo",
+   "nome": "Salmo",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "emma",
+   "nome": "Emma",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "loredana-berte",
+   "nome": "Loredana Bertè",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "centomilacarie",
+   "nome": "centomilacarie",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "gaia",
+   "nome": "Gaia",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "tamango",
+   "nome": "Tamango",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "annalisa",
+   "nome": "Annalisa",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "fresh-mula",
+   "nome": "FreshMula",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "paola-e-chiara",
+   "nome": "Paola & Chiara",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "alfa",
+   "nome": "Alfa",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "sarah-toscano",
+   "nome": "Sarah Toscano",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "ghali",
+   "nome": "Ghali",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "california",
+   "nome": "California",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "tananai",
+   "nome": "Tananai",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "emma-nolde",
+   "nome": "Emma Nolde",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "settembre",
+   "nome": "SETTEMBRE",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "jalisse",
+   "nome": "Jalisse",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "rose-villain",
+   "nome": "Rose Villain",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "22simba",
+   "nome": "22simba",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "the-kolors",
+   "nome": "The Kolors",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "diodato",
+   "nome": "Diodato",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lumiero",
+   "nome": "Lumiero",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "achille-lauro",
+   "nome": "Achille Lauro",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "primogenito",
+   "nome": "Primogenito",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "santamarea",
+   "nome": "Santamarea",
+   "prezzo": 15,
+   "tipologie": [],
+   "bonus": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": 0,
+   "posizione": null,
+   "spunte": {
+    "gen": [],
+    "s": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "extra": []
+   }
+  }
+ ]
+}
