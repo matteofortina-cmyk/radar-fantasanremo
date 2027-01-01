@@ -335,7 +335,10 @@ const KEY = keyDi(MODO);
 let S = (() => {
   /* vince la versione modificata più di recente: quella salvata nel browser o quella dentro il file scaricato */
   /* 2026: i salvataggi della versione 5 restano validi, aggiungo solo le regole del 2026 */
-  const migra = d => { if (d && BASE.edizione === "2026-test" && d.versione === 5 && BASE.versione === 6) { d.versione = 6; d.serateDivise = true; d.regole.cambi = "2026"; d.modoNome = BASE.modoNome; d.cambi = {}; } return d; };
+  const migra = d => {
+    /* 2027 v1 → v2: nuova tabella classifica, il resto (baudi, tipologie, rose) resta quello dell'utente */
+    if (d && BASE.edizione === "2027" && d.versione === 1 && BASE.versione === 2) { d.versione = 2; if (d.classifica.join() === "100,75,60,50,40,30,27,24,21,18,15,12,10,8,6,4,2,0,-2,-4,-6,-8,-10,-12,30") d.classifica = clone(BASE.classifica); d.fonte = BASE.fonte; d.notaPunti = BASE.notaPunti; }
+    if (d && BASE.edizione === "2026-test" && d.versione === 5 && BASE.versione === 6) { d.versione = 6; d.serateDivise = true; d.regole.cambi = "2026"; d.modoNome = BASE.modoNome; d.cambi = {}; } return d; };
   const ok = d => (d = migra(d)) && d.versione === BASE.versione && d.artisti ? d : null;
   const embedded = ok(EMB.stati[BASE.edizione]);
   let ls = null; try { ls = ok(JSON.parse(localStorage.getItem(KEY))); } catch {}

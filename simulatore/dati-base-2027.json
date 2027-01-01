@@ -1,11 +1,11 @@
 {
- "versione": 1,
+ "versione": 2,
  "edizione": "2027",
  "titolo": "FantaSanremo 2027",
  "modoNome": "2027",
  "serateDivise": false,
- "fonte": "Cast Sanremo 2027; baudi, tipologie e punti sono ipotesi da completare. Bonus: set 2026 come ipotesi in attesa del regolamento 2027.",
- "notaPunti": "Modalità 2027: tutti gli artisti si esibiscono ogni sera e la formazione si cambia ogni sera. I bonus sono quelli 2026 come ipotesi, con Top five ogni sera, serata cover il giovedì e premio serata performance il venerdì. Punti e baudi sono da compilare: le celle con il pallino sono calcolate dal Dettaglio punti.",
+ "fonte": "Cast Sanremo 2027; baudi e tipologie ipotizzati da Not So Fanta, tabella classifica ipotetica. Bonus: set 2026 come ipotesi in attesa del regolamento 2027.",
+ "notaPunti": "Modalità 2027: tutti gli artisti si esibiscono ogni sera e la formazione si cambia ogni sera. I bonus sono quelli 2026 come ipotesi, con Top five ogni sera, serata cover il giovedì e premio serata performance il venerdì. Baudi e tipologie sono le ipotesi Not So Fanta, i punti sono da compilare: le celle con il pallino sono calcolate dal Dettaglio punti.",
  "serate": [
   "Mar · Prima",
   "Mer · Seconda",
@@ -33,18 +33,18 @@
   18,
   15,
   12,
-  10,
-  8,
+  9,
   6,
-  4,
-  2,
+  3,
   0,
-  -2,
-  -4,
+  -3,
   -6,
-  -8,
-  -10,
+  -9,
   -12,
+  -15,
+  -18,
+  -21,
+  -24,
   30
  ],
  "tipologie": [
@@ -87,6 +87,13 @@
    "id": "cuore",
    "nome": "Scelte di Cuore",
    "colore": "#ff4a4a",
+   "min": null,
+   "max": null
+  },
+  {
+   "id": "tmydau9tr",
+   "nome": "Quota artistica",
+   "colore": "#720ac7",
    "min": null,
    "max": null
   }
@@ -1042,8 +1049,10 @@
   {
    "id": "salmo",
    "nome": "Salmo",
-   "prezzo": 15,
-   "tipologie": [],
+   "prezzo": 16,
+   "tipologie": [
+    "cap"
+   ],
    "bonus": [
     0,
     0,
@@ -1068,8 +1077,10 @@
   {
    "id": "emma",
    "nome": "Emma",
-   "prezzo": 15,
-   "tipologie": [],
+   "prezzo": 18,
+   "tipologie": [
+    "bonus"
+   ],
    "bonus": [
     0,
     0,
@@ -1094,8 +1105,10 @@
   {
    "id": "loredana-berte",
    "nome": "Loredana Bertè",
-   "prezzo": 15,
-   "tipologie": [],
+   "prezzo": 11,
+   "tipologie": [
+    "cuore"
+   ],
    "bonus": [
     0,
     0,
@@ -1120,8 +1133,11 @@
   {
    "id": "centomilacarie",
    "nome": "centomilacarie",
-   "prezzo": 15,
-   "tipologie": [],
+   "prezzo": 13,
+   "tipologie": [
+    "cuore",
+    "tmydau9tr"
+   ],
    "bonus": [
     0,
     0,
@@ -1146,8 +1162,10 @@
   {
    "id": "gaia",
    "nome": "Gaia",
-   "prezzo": 15,
-   "tipologie": [],
+   "prezzo": 12,
+   "tipologie": [
+    "bonus"
+   ],
    "bonus": [
     0,
     0,
@@ -1172,8 +1190,10 @@
   {
    "id": "tamango",
    "nome": "Tamango",
-   "prezzo": 15,
-   "tipologie": [],
+   "prezzo": 16,
+   "tipologie": [
+    "bonus"
+   ],
    "bonus": [
     0,
     0,
@@ -1198,8 +1218,10 @@
   {
    "id": "annalisa",
    "nome": "Annalisa",
-   "prezzo": 15,
-   "tipologie": [],
+   "prezzo": 19,
+   "tipologie": [
+    "cap"
+   ],
    "bonus": [
     0,
     0,
@@ -1224,8 +1246,10 @@
   {
    "id": "fresh-mula",
    "nome": "FreshMula",
-   "prezzo": 15,
-   "tipologie": [],
+   "prezzo": 12,
+   "tipologie": [
+    "tmydau9tr"
+   ],
    "bonus": [
     0,
     0,
@@ -1250,8 +1274,11 @@
   {
    "id": "paola-e-chiara",
    "nome": "Paola & Chiara",
-   "prezzo": 15,
-   "tipologie": [],
+   "prezzo": 14,
+   "tipologie": [
+    "cuore",
+    "bonus"
+   ],
    "bonus": [
     0,
     0,
@@ -1276,8 +1303,10 @@
   {
    "id": "alfa",
    "nome": "Alfa",
-   "prezzo": 15,
-   "tipologie": [],
+   "prezzo": 16,
+   "tipologie": [
+    "alto"
+   ],
    "bonus": [
     0,
     0,
@@ -1302,8 +1331,10 @@
   {
    "id": "sarah-toscano",
    "nome": "Sarah Toscano",
-   "prezzo": 15,
-   "tipologie": [],
+   "prezzo": 17,
+   "tipologie": [
+    "bonus"
+   ],
    "bonus": [
     0,
     0,
@@ -1329,7 +1360,9 @@
    "id": "ghali",
    "nome": "Ghali",
    "prezzo": 15,
-   "tipologie": [],
+   "tipologie": [
+    "outs"
+   ],
    "bonus": [
     0,
     0,
@@ -1354,8 +1387,10 @@
   {
    "id": "california",
    "nome": "California",
-   "prezzo": 15,
-   "tipologie": [],
+   "prezzo": 14,
+   "tipologie": [
+    "cuore"
+   ],
    "bonus": [
     0,
     0,
@@ -1381,7 +1416,9 @@
    "id": "tananai",
    "nome": "Tananai",
    "prezzo": 15,
-   "tipologie": [],
+   "tipologie": [
+    "outs"
+   ],
    "bonus": [
     0,
     0,
@@ -1406,8 +1443,10 @@
   {
    "id": "emma-nolde",
    "nome": "Emma Nolde",
-   "prezzo": 15,
-   "tipologie": [],
+   "prezzo": 12,
+   "tipologie": [
+    "tmydau9tr"
+   ],
    "bonus": [
     0,
     0,
@@ -1432,8 +1471,11 @@
   {
    "id": "settembre",
    "nome": "SETTEMBRE",
-   "prezzo": 15,
-   "tipologie": [],
+   "prezzo": 17,
+   "tipologie": [
+    "outs",
+    "fan"
+   ],
    "bonus": [
     0,
     0,
@@ -1458,8 +1500,10 @@
   {
    "id": "jalisse",
    "nome": "Jalisse",
-   "prezzo": 15,
-   "tipologie": [],
+   "prezzo": 14,
+   "tipologie": [
+    "cuore"
+   ],
    "bonus": [
     0,
     0,
@@ -1484,8 +1528,10 @@
   {
    "id": "rose-villain",
    "nome": "Rose Villain",
-   "prezzo": 15,
-   "tipologie": [],
+   "prezzo": 13,
+   "tipologie": [
+    "cuore"
+   ],
    "bonus": [
     0,
     0,
@@ -1510,8 +1556,11 @@
   {
    "id": "22simba",
    "nome": "22simba",
-   "prezzo": 15,
-   "tipologie": [],
+   "prezzo": 16,
+   "tipologie": [
+    "fan",
+    "outs"
+   ],
    "bonus": [
     0,
     0,
@@ -1537,7 +1586,10 @@
    "id": "the-kolors",
    "nome": "The Kolors",
    "prezzo": 15,
-   "tipologie": [],
+   "tipologie": [
+    "bonus",
+    "tmydau9tr"
+   ],
    "bonus": [
     0,
     0,
@@ -1563,7 +1615,9 @@
    "id": "diodato",
    "nome": "Diodato",
    "prezzo": 15,
-   "tipologie": [],
+   "tipologie": [
+    "outs"
+   ],
    "bonus": [
     0,
     0,
@@ -1588,8 +1642,11 @@
   {
    "id": "lumiero",
    "nome": "Lumiero",
-   "prezzo": 15,
-   "tipologie": [],
+   "prezzo": 13,
+   "tipologie": [
+    "alto",
+    "tmydau9tr"
+   ],
    "bonus": [
     0,
     0,
@@ -1614,8 +1671,10 @@
   {
    "id": "achille-lauro",
    "nome": "Achille Lauro",
-   "prezzo": 15,
-   "tipologie": [],
+   "prezzo": 19,
+   "tipologie": [
+    "cap"
+   ],
    "bonus": [
     0,
     0,
@@ -1640,8 +1699,11 @@
   {
    "id": "primogenito",
    "nome": "Primogenito",
-   "prezzo": 15,
-   "tipologie": [],
+   "prezzo": 11,
+   "tipologie": [
+    "cuore",
+    "alto"
+   ],
    "bonus": [
     0,
     0,
@@ -1666,8 +1728,11 @@
   {
    "id": "santamarea",
    "nome": "Santamarea",
-   "prezzo": 15,
-   "tipologie": [],
+   "prezzo": 11,
+   "tipologie": [
+    "cuore",
+    "alto"
+   ],
    "bonus": [
     0,
     0,
